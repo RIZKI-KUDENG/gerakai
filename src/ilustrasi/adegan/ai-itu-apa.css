@@ -1,0 +1,38 @@
+/* Adegan "AI itu apa": gerak tokoh, surat, dan layang-layang memakai bawaan tokoh.css. */
+
+.surat-tanya { fill: var(--aksen); }
+.tanda-surat { fill: none; stroke: #fff; stroke-width: 4; }
+.angka { fill: none; stroke: var(--tinta); stroke-width: 7.5; }
+
+/* 5 dan 4 muncul terbalik sebagai 1954, lalu bertukar menjadi 1945 (meniru L dan O di depan.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .main .g-satu { animation-name: angka-1; }
+  .main .g-sembilan { animation-name: angka-9; }
+  .main .g-lima { animation-name: angka-5; }
+  .main .g-empat { animation-name: angka-4; }
+}
+
+@keyframes angka-1 {
+  0%, 28% { transform: scale(0); }
+  31% { transform: scale(1.14) rotate(-10deg); }
+  34% { transform: none; }
+}
+@keyframes angka-9 {
+  0%, 32.5% { transform: scale(0); }
+  35.5% { transform: scale(1.14) rotate(10deg); }
+  38.5% { transform: none; }
+}
+@keyframes angka-5 {
+  0%, 37% { transform: translate(-58.8px, -6.7px) rotate(-7deg) scale(0); }
+  40% { transform: translate(-58.8px, -6.7px) rotate(-17deg) scale(1.14); }
+  43%, 79% { transform: translate(-58.8px, -6.7px) rotate(-7deg); }
+  82% { transform: translate(-26px, 50px) rotate(-12deg); }
+  86% { transform: none; }
+}
+@keyframes angka-4 {
+  0%, 41.5% { transform: translate(57.5px, 13.8px) rotate(7deg) scale(0); }
+  44.5% { transform: translate(57.5px, 13.8px) rotate(17deg) scale(1.14); }
+  47.5%, 79% { transform: translate(57.5px, 13.8px) rotate(7deg); }
+  82% { transform: translate(30px, -48px) rotate(12deg); }
+  86% { transform: none; }
+}

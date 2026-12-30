@@ -1,0 +1,49 @@
+/* Adegan "Workflow dasar": gerak tokoh, surat, dan layang-layang memakai bawaan tokoh.css. */
+
+.surat-rencana { fill: var(--aksen); }
+.goresan-rencana { fill: none; stroke: #fff; stroke-width: 4; }
+.tanda-hasil { fill: none; stroke: var(--tinta); stroke-width: 6.5; }
+.g-silang { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .main .g-b1 { animation-name: b-1; }
+  .main .g-b2 { animation-name: b-2; }
+  .main .g-b3 { animation-name: b-3; }
+  .main .g-b4 { animation-name: b-4; }
+  .main .g-silang { animation-name: silang; }
+  .main .g-centang-3 { animation-name: centang-3; }
+}
+
+/* Muncul bertahap: 1 dan 2 selesai, 3 salah lalu dibalik saat diperbaiki, 4 muncul setelahnya */
+@keyframes b-1 {
+  0%, 28% { transform: scale(0); }
+  31% { transform: scale(1.14) rotate(-10deg); }
+  34% { transform: none; }
+}
+@keyframes b-2 {
+  0%, 34% { transform: scale(0); }
+  37% { transform: scale(1.14) rotate(10deg); }
+  40% { transform: none; }
+}
+@keyframes b-3 {
+  0%, 40% { transform: scale(0); }
+  43% { transform: scale(1.14) rotate(-10deg); }
+  46%, 79% { transform: none; }
+  81.5% { transform: scaleX(0); }
+  84% { transform: none; }
+}
+@keyframes b-4 {
+  0%, 84% { transform: scale(0); }
+  87% { transform: scale(1.14) rotate(10deg); }
+  90% { transform: none; }
+}
+
+/* Isi bendera ketiga berganti tepat saat bendera setipis garis */
+@keyframes silang {
+  0%, 81.4% { opacity: 1; }
+  81.6% { opacity: 0; }
+}
+@keyframes centang-3 {
+  0%, 81.4% { opacity: 0; }
+  81.6% { opacity: 1; }
+}
