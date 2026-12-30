@@ -1,0 +1,101 @@
+/*
+ * Sela "Masih ada, tapi terlewat": sandal di teras.
+ * 0-26   baru tiga pasang; sandal pembaca langsung terambil, lalu ditaruh lagi
+ * 26-46  tamu berdatangan, yang terambil sandal lain
+ * 46-60  sandal yang salah dijatuhkan; milik pembaca bergoyang di tempatnya
+ * 60-86  sandal tamu dipinggirkan, yang benar langsung terambil
+ * Arah, panjang benang, dan jarak layang-layang memakai persen yang sama. Tiga letaknya:
+ *   pulang -55.1deg 297px, sandal pembaca -31.4deg 403px, sandal yang salah -44.8deg 380px
+ * Sandal di lantai dan yang tergantung ditukar saat letaknya sama (10, 26, 38, 46, 74).
+ */
+
+/* Pose akhir */
+.kd .g-arah { transform: rotate(-55.1deg); }
+.kd .g-benang { transform: scaleX(2.974); }
+.kd .g-jarak { transform: translateX(297.4px) rotate(55.1deg); }
+.kd .g-tamu { transform: translateX(460px); }
+.kd .g-punya, .kd .g-salah, .kd .g-keliru { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kd.main .g-arah { animation-name: kd-arah; }
+  .kd.main .g-benang { animation-name: kd-benang; }
+  .kd.main .g-jarak { animation-name: kd-jarak; }
+  .kd.main .g-punya { animation-name: kd-punya; }
+  .kd.main .g-dapat { animation-name: kd-dapat; }
+  .kd.main .g-salah { animation-name: kd-salah; }
+  .kd.main .g-keliru { animation-name: kd-keliru; }
+  .kd.main .g-tamu { animation-name: kd-tamu; animation-delay: calc(var(--ke) * -0.07s); }
+}
+
+@keyframes kd-arah {
+  0%, 3% { transform: rotate(-55.1deg); }
+  9.5%, 10.5% { transform: rotate(-31.4deg); }
+  17%, 20% { transform: rotate(-55.1deg); }
+  25.5%, 27% { transform: rotate(-31.4deg); }
+  37.5%, 38.5% { transform: rotate(-44.8deg); }
+  45%, 49% { transform: rotate(-55.1deg); }
+  51% { transform: rotate(-49deg); }
+  54%, 67% { transform: rotate(-55.1deg); }
+  73.5%, 74.5% { transform: rotate(-31.4deg); }
+  82% { transform: rotate(-55.1deg); }
+}
+@keyframes kd-benang {
+  0%, 3% { transform: scaleX(2.974); }
+  9.5%, 10.5% { transform: scaleX(4.03); }
+  17%, 20% { transform: scaleX(2.974); }
+  25.5%, 27% { transform: scaleX(4.03); }
+  37.5%, 38.5% { transform: scaleX(3.804); }
+  45%, 49% { transform: scaleX(2.974); }
+  51% { transform: scaleX(2.8); }
+  54%, 67% { transform: scaleX(2.974); }
+  73.5%, 74.5% { transform: scaleX(4.03); }
+  82% { transform: scaleX(2.974); }
+}
+@keyframes kd-jarak {
+  0%, 3% { transform: translateX(297.4px) rotate(55.1deg); }
+  9.5%, 10.5% { transform: translateX(403px) rotate(31.4deg); }
+  17%, 20% { transform: translateX(297.4px) rotate(55.1deg); }
+  25.5%, 27% { transform: translateX(403px) rotate(31.4deg); }
+  37.5%, 38.5% { transform: translateX(380.4px) rotate(44.8deg); }
+  45%, 49% { transform: translateX(297.4px) rotate(55.1deg); }
+  51% { transform: translateX(280px) rotate(37deg); }
+  54%, 67% { transform: translateX(297.4px) rotate(55.1deg); }
+  73.5%, 74.5% { transform: translateX(403px) rotate(31.4deg); }
+  82% { transform: translateX(297.4px) rotate(55.1deg); }
+}
+@keyframes kd-punya {
+  0%, 10% { opacity: 1; }
+  10.1%, 26% { opacity: 0; }
+  26.1%, 51% { opacity: 1; transform: none; }
+  53% { transform: rotate(-12deg); }
+  55% { transform: rotate(10deg); }
+  57% { transform: rotate(-6deg); }
+  59%, 74% { opacity: 1; transform: none; }
+  74.1% { opacity: 0; }
+}
+@keyframes kd-dapat {
+  0%, 10% { opacity: 0; }
+  10.1%, 26% { opacity: 1; }
+  26.1%, 74% { opacity: 0; }
+  74.1% { opacity: 1; }
+}
+@keyframes kd-salah {
+  0%, 30% { opacity: 1; transform: scale(0); }
+  33%, 38% { opacity: 1; transform: none; }
+  38.1%, 45.9% { opacity: 0; transform: translate(-100px, 24px); }
+  46% { opacity: 1; transform: translate(-100px, 24px); }
+  49%, 60% { opacity: 1; transform: translate(-174px, 88px); }
+  65% { opacity: 1; transform: translate(-174px, 230px); }
+  65.1% { opacity: 0; }
+}
+@keyframes kd-keliru {
+  0%, 38% { opacity: 0; }
+  38.1%, 45.9% { opacity: 1; }
+  46% { opacity: 0; }
+}
+/* Tamu terakhir datang dan pergi sekitar 5 persen lebih awal daripada yang pertama */
+@keyframes kd-tamu {
+  0%, 32% { transform: scale(0); }
+  35%, 65% { transform: none; }
+  70% { transform: translateX(460px); }
+}

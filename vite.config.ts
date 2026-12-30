@@ -18,6 +18,7 @@ export default defineConfig({
         'bab-kalau-ai-salah': 'bab/kalau-ai-salah/index.html',
         'bab-model-llm': 'bab/model-llm/index.html',
         'bab-token': 'bab/token/index.html',
+        'bab-konteks': 'bab/konteks/index.html',
       },
       output: {
         manualChunks(id) {

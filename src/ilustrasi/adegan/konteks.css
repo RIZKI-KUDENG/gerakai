@@ -1,0 +1,90 @@
+/*
+ * Pembuka "Konteks": kertas di kaca jendela.
+ * 0-26   syarat ditempel di tempat pertama, AI menjawab
+ * 26-46  kacanya penuh, semua tergeser satu tempat, syarat keluar ke dinding
+ * 46-60  jawabannya bergambar cabai; pembaca menemukan syaratnya di dinding
+ * 60-86  syarat diambil, ditempel lagi di tempat terakhir, jawabannya cocok
+ * Jarak antartempat: dinding ke tempat pertama 126, lalu 117. Tangan ada di 222 366.
+ * Semua kertas bergeser pada persen yang sama (35-41 dan 65-71) supaya tidak saling menindih.
+ */
+
+/* Pose akhir */
+.kt .g-jawab { transform-origin: 376px -210px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kt.main .g-benang { animation-name: kt-benang; }
+  .kt.main .g-jawab { animation-name: kt-jawab; }
+  .kt.main .g-syarat { animation-name: kt-syarat; }
+  .kt.main .g-kertas-1 { animation-name: kt-kertas-1; }
+  .kt.main .g-kertas-2 { animation-name: kt-kertas-2; }
+  .kt.main .g-kertas-3 { animation-name: kt-kertas-3; }
+  .kt.main .g-kepala { animation-name: kt-kepala; }
+  .kt.main .g-senyum { animation-name: kt-senyum; }
+  .kt.main .g-kaget { animation-name: kt-kaget; }
+}
+
+@keyframes kt-benang {
+  0%, 12% { transform: none; }
+  15% { transform: rotate(2.5deg); }
+  19% { transform: rotate(-1.5deg); }
+  23%, 38% { transform: none; }
+  41% { transform: rotate(2.5deg); }
+  44%, 49% { transform: none; }
+  52% { transform: rotate(2.5deg); }
+  56% { transform: rotate(-2deg); }
+  59%, 74% { transform: none; }
+  77% { transform: rotate(2.5deg); }
+  81% { transform: none; }
+}
+@keyframes kt-jawab {
+  0%, 77% { transform: scale(0); }
+  82% { transform: scale(1.08); }
+  85% { transform: none; }
+}
+@keyframes kt-syarat {
+  0%, 2% { transform: translate(-376px, 96px) scale(0); }
+  5% { transform: translate(-376px, 80px) scale(0.7); }
+  12%, 35% { transform: translateX(-234px); }
+  41%, 53% { transform: translateX(-360px) rotate(-5deg); }
+  55% { transform: translateX(-360px) rotate(-14deg); }
+  57% { transform: translateX(-360px) rotate(3deg); }
+  59%, 61% { transform: translateX(-360px) rotate(-5deg); }
+  66%, 67% { transform: translate(-366px, 74px) scale(0.7); }
+  75% { transform: none; }
+}
+@keyframes kt-kertas-1 {
+  0%, 18% { transform: translateX(243px) rotate(5deg) scale(0); }
+  22%, 35% { transform: translateX(243px) rotate(5deg); }
+  41%, 65% { transform: translateX(126px) rotate(5deg); }
+  71% { transform: none; }
+}
+@keyframes kt-kertas-2 {
+  0%, 25% { transform: translate(-142px, 96px) scale(0); }
+  27% { transform: translate(-142px, 80px) scale(0.7); }
+  34%, 35% { transform: translateX(234px); }
+  41%, 65% { transform: translateX(117px); }
+  71% { transform: none; }
+}
+@keyframes kt-kertas-3 {
+  0%, 40% { transform: translateX(117px) scale(0); }
+  44%, 65% { transform: translateX(117px); }
+  71% { transform: none; }
+}
+@keyframes kt-kepala {
+  0%, 2% { transform: rotate(5deg); }
+  12%, 44% { transform: rotate(-3deg); }
+  50% { transform: rotate(-6deg); }
+  56%, 66% { transform: rotate(7deg); }
+  76% { transform: rotate(-4deg); }
+  90% { transform: none; }
+}
+@keyframes kt-senyum {
+  0%, 46% { opacity: 1; }
+  47%, 77% { opacity: 0; }
+  78% { opacity: 1; }
+}
+@keyframes kt-kaget {
+  0%, 46% { opacity: 0; }
+  47%, 77% { opacity: 1; }
+  78% { opacity: 0; }
+}

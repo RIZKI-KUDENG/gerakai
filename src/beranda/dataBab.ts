@@ -60,4 +60,11 @@ export const IKON_BAB: Record<string, PathIkon[]> = {
     { className: 'w', d: 'M24 62 74 66 72 90 22 86Z' },
     { className: 'p', d: 'M36 20 60 22M34 28 52 30M34 74 62 77' },
   ],
+  konteks: [
+    { className: 't', d: 'M48 0V96' },
+    { className: 'w', d: 'M10 10H86V86H10Z' },
+    { className: 'k', d: 'M19 19H77V46H19ZM19 53H77V77H19Z' },
+    { className: 'm', d: 'M24 50H45V72H24ZM51 50H72V72H51Z' },
+    { className: 't', d: 'M48 0V10M48 86V96M19 49.500H77' },
+  ],
 };

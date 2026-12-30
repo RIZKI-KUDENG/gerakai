@@ -107,6 +107,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#b93ad0',
     warnaTeks: '#a832bf',
   },
+  {
+    slug: 'konteks',
+    nomor: 10,
+    judul: 'Konteks',
+    ringkas: 'Apa saja yang dibaca AI sebelum menjawab, dan kenapa ia bisa lupa.',
+    jenjang: 'menengah',
+    warna: '#0a8f64',
+    warnaTeks: '#08805a',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {
