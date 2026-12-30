@@ -1,42 +1,44 @@
-import { useCallback, useEffect, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { aturGiliran, ikutGiliran, mintaGiliran, type Peserta } from './giliran';
 
-const MEDIA_KURANGI_GERAK = '(prefers-reduced-motion: reduce)';
-
-function bacaKurangiGerak(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia(MEDIA_KURANGI_GERAK).matches;
-}
+const media = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
- * Pemutar cerita di halaman depan. Geraknya seluruhnya CSS; hook ini hanya mengurus kapan ia jalan:
- * sekali putar, jeda saat di luar layar atau tab tersembunyi, lalu benar-benar diam.
+ * Pemutar satu cerita. Geraknya seluruhnya CSS; hook ini hanya mengurus kapan ia jalan: sekali
+ * putar, jeda saat di luar layar, tab tersembunyi, atau bukan gilirannya, lalu benar-benar diam.
  */
 export function usePemutarCerita(panggungRef: RefObject<SVGSVGElement | null>) {
-  const [kurangiGerak, setKurangiGerak] = useState<boolean>(bacaKurangiGerak);
-  const [bermain, setBermain] = useState<boolean>(() => !bacaKurangiGerak());
-  const [dijeda, setDijeda] = useState<boolean>(false);
-  const [terlihat, setTerlihat] = useState<boolean>(true);
-  const [tabTersembunyi, setTabTersembunyi] = useState<boolean>(() =>
-    typeof document !== 'undefined' ? document.hidden : false,
-  );
-
-  const selesai = useCallback(() => {
-    setBermain(false);
-    setDijeda(false);
-  }, []);
+  const [kurangiGerak, setKurangiGerak] = useState(media.matches);
+  const [bermain, setBermain] = useState(!media.matches);
+  const [dijeda, setDijeda] = useState(false);
+  const [terlihat, setTerlihat] = useState(false);
+  const [giliran, setGiliran] = useState(false);
+  const refPeserta = useRef<Peserta | null>(null);
 
   useEffect(() => {
     const panggung = panggungRef.current;
     if (!panggung) return;
 
-    const media = window.matchMedia(MEDIA_KURANGI_GERAK);
+    const peserta: Peserta = {
+      elemen: panggung,
+      rasio: 0,
+      siap: false,
+      kabari(dapatGiliran, tampak) {
+        setGiliran(dapatGiliran);
+        setTerlihat(tampak);
+      },
+    };
+    refPeserta.current = peserta;
+    const keluar = ikutGiliran(peserta);
 
-    const saatAnimationEnd = (e: AnimationEvent) => {
-      if (e.animationName === 'benang') selesai();
+    const selesai = () => {
+      setBermain(false);
+      setDijeda(false);
     };
 
-    const saatVisibilityChange = () => {
-      setTabTersembunyi(document.hidden);
+    // Benang selalu bergerak sampai akhir cerita, apa pun nama @keyframes-nya di adegan itu.
+    const saatAnimationEnd = (e: AnimationEvent) => {
+      if ((e.target as Element).classList.contains('g-benang')) selesai();
     };
 
     const saatPreferensiGerakBerubah = () => {
@@ -44,48 +46,38 @@ export function usePemutarCerita(panggungRef: RefObject<SVGSVGElement | null>) {
       if (media.matches) selesai();
     };
 
-    const pengamat = new IntersectionObserver(
-      ([entry]) => {
-        setTerlihat(entry.isIntersecting);
-      },
-      { threshold: 0.4 },
-    );
-
     panggung.addEventListener('animationend', saatAnimationEnd);
-    document.addEventListener('visibilitychange', saatVisibilityChange);
     media.addEventListener('change', saatPreferensiGerakBerubah);
-    pengamat.observe(panggung);
-
-    // Sinkronkan state jika preferensi atau visibilitas berubah sebelum effect berjalan.
-    setKurangiGerak(media.matches);
-    setTabTersembunyi(document.hidden);
-    if (media.matches) selesai();
 
     return () => {
       panggung.removeEventListener('animationend', saatAnimationEnd);
-      document.removeEventListener('visibilitychange', saatVisibilityChange);
       media.removeEventListener('change', saatPreferensiGerakBerubah);
-      pengamat.disconnect();
+      keluar();
     };
-  }, [panggungRef, selesai]);
+  }, [panggungRef]);
 
-  const tekanTombol = useCallback(() => {
-    if (bermain) {
-      setDijeda((sebelumnya) => !sebelumnya);
-    } else {
-      setDijeda(false);
-      setBermain(true);
-    }
-  }, [bermain]);
+  const siap = bermain && !dijeda;
 
-  const sedangBermain = bermain && !kurangiGerak;
-  const sedangDijeda = sedangBermain && (dijeda || !terlihat || tabTersembunyi);
-  const labelTombol = !sedangBermain ? 'Putar ulang' : dijeda ? 'Lanjutkan' : 'Jeda';
+  useEffect(() => {
+    if (!refPeserta.current) return;
+    refPeserta.current.siap = siap;
+    aturGiliran();
+  }, [siap]);
+
+  // Terlihat dan belum selesai, tetapi cerita lain sedang jalan.
+  const menunggu = siap && terlihat && !giliran;
+
+  const tekanTombol = () => {
+    const akanJalan = !siap || menunggu;
+    setBermain(true);
+    setDijeda(!akanJalan);
+    if (akanJalan && refPeserta.current) mintaGiliran(refPeserta.current);
+  };
 
   return {
-    sedangBermain,
-    sedangDijeda,
-    labelTombol,
+    sedangBermain: bermain,
+    sedangDijeda: bermain && !(siap && giliran),
+    labelTombol: !bermain ? 'Putar ulang' : dijeda ? 'Lanjutkan' : menunggu ? 'Putar' : 'Jeda',
     sembunyikanTombol: kurangiGerak,
     tekanTombol,
   };

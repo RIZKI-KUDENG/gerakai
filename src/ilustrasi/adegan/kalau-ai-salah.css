@@ -1,0 +1,234 @@
+/*
+ * Adegan "Kalau AI salah": berdiri memegang gulungan, badan tertarik lalu condong menahan.
+ * 0-26   layang-layang menukik, benang kusut, tangan dekat memegang kepala
+ * 26-46  berhenti: badan condong ke belakang, benang ditahan
+ * 46-60  menggulung dengan tiga tarikan
+ * 60-86  surat baru dipasang (62-69), layang-layang terbang lagi (69-81), hasilnya benar (82)
+ * 86-100 berkacak pinggang
+ */
+
+.gulungan { fill: var(--aksen); }
+.lilitan { fill: none; stroke: #fff; stroke-width: 3; }
+.kusut { fill: none; stroke: var(--tinta); stroke-width: 2.6; }
+.tanda-benar { fill: none; stroke: var(--tinta); stroke-width: 7; }
+
+/* Pose akhir */
+.ks .g-lengan-jauh { transform: rotate(-50deg); }
+.ks .g-siku-jauh { transform: rotate(-95deg); }
+.ks .g-benang { transform: rotate(120deg); }
+.ks .g-tali { transform: scaleX(1.2); }
+.ks .g-jarak { transform: translate(42.8px); }
+.ks .g-lengan-dekat { transform: rotate(28deg); }
+.ks .g-siku-dekat { transform: rotate(-70deg); }
+.ks .g-kopi { transform: rotate(42deg); }
+.ks .g-kepala { transform: rotate(-7deg); }
+.ks .g-surat-1 { transform: translateY(20px) scale(0); }
+.ks .g-kusut { transform: scale(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ks.main .g-tubuh { animation-name: ks-tubuh; }
+  .ks.main .g-lengan-jauh { animation-name: ks-lengan-jauh; }
+  .ks.main .g-siku-jauh { animation-name: ks-siku-jauh; }
+  .ks.main .g-benang { animation-name: ks-benang; }
+  .ks.main .g-tali { animation-name: ks-tali; }
+  .ks.main .g-jarak { animation-name: ks-jarak; }
+  .ks.main .g-lengan-dekat { animation-name: ks-lengan-dekat; }
+  .ks.main .g-siku-dekat { animation-name: ks-siku-dekat; }
+  .ks.main .g-kopi { animation-name: ks-kopi; }
+  .ks.main .g-kepala { animation-name: ks-kepala; }
+  .ks.main .g-mata { animation-name: ks-mata; }
+  .ks.main .g-alis { animation-name: ks-alis; }
+  .ks.main .g-senyum { animation-name: ks-senyum; }
+  .ks.main .g-kaget { animation-name: ks-kaget; }
+  .ks.main .g-layang { animation-name: ks-layang; }
+  .ks.main .g-ekor { animation-name: ks-ekor; }
+  .ks.main .g-surat-1 { animation-name: ks-surat-1; }
+  .ks.main .g-kusut { animation-name: ks-kusut; }
+  .ks.main .g-surat-2 { animation-name: ks-surat-2; }
+  .ks.main .g-gulungan { animation-name: ks-gulungan; }
+  .ks.main .g-benar { animation-name: ks-benar; }
+}
+
+@keyframes ks-tubuh {
+  0%, 2% { transform: rotate(0deg); }
+  13%, 24% { transform: rotate(4deg); }
+  30%, 44% { transform: rotate(-7deg); }
+  48% { transform: rotate(-4deg); }
+  50% { transform: rotate(-9deg); }
+  52.5% { transform: rotate(-4deg); }
+  54.5% { transform: rotate(-9deg); }
+  57% { transform: rotate(-4deg); }
+  59% { transform: rotate(-8deg); }
+  63%, 68% { transform: rotate(2deg); }
+  73% { transform: rotate(-4deg); }
+  82% { transform: rotate(0deg); }
+}
+@keyframes ks-lengan-jauh {
+  0%, 2% { transform: rotate(-44deg); }
+  13% { transform: rotate(-32deg); }
+  24% { transform: rotate(-32deg); }
+  30%, 46% { transform: rotate(4deg); }
+  60% { transform: rotate(4deg); }
+  64%, 68% { transform: rotate(-3deg); }
+  82% { transform: rotate(-45deg); }
+}
+@keyframes ks-siku-jauh {
+  0%, 2% { transform: rotate(-99deg); }
+  13% { transform: rotate(-87deg); }
+  24% { transform: rotate(-87deg); }
+  30%, 46% { transform: rotate(-122deg); }
+  60% { transform: rotate(-122deg); }
+  64%, 68% { transform: rotate(-116deg); }
+  82% { transform: rotate(-99deg); }
+}
+@keyframes ks-benang {
+  0%, 2% { transform: rotate(113deg); }
+  13% { transform: rotate(119deg); }
+  24% { transform: rotate(125deg); }
+  30%, 46% { transform: rotate(130deg); }
+  60% { transform: rotate(103deg); }
+  64%, 68% { transform: rotate(89deg); }
+  82% { transform: rotate(118deg); }
+}
+@keyframes ks-tali {
+  0%, 2% { transform: scaleX(1.2); }
+  14%, 48% { transform: scaleX(1.36); }
+  50%, 52.5% { transform: scaleX(1.1); }
+  54.5%, 57% { transform: scaleX(0.86); }
+  59%, 68% { transform: scaleX(0.66); }
+  81% { transform: scaleX(1.2); }
+}
+@keyframes ks-jarak {
+  0%, 2% { transform: translate(42.8px); }
+  14%, 48% { transform: translate(77px); }
+  50%, 52.5% { transform: translate(21.4px); }
+  54.5%, 57% { transform: translate(-30px); }
+  59%, 68% { transform: translate(-72.8px); }
+  81% { transform: translate(42.8px); }
+}
+@keyframes ks-lengan-dekat {
+  0%, 4% { transform: rotate(-3deg); }
+  9% { transform: rotate(-24deg); }
+  15%, 24% { transform: rotate(128deg); }
+  28% { transform: rotate(-24deg); }
+  32%, 45% { transform: rotate(-54deg); }
+  48% { transform: rotate(-66deg); }
+  50% { transform: rotate(0deg); }
+  52.5% { transform: rotate(-66deg); }
+  54.5% { transform: rotate(0deg); }
+  57% { transform: rotate(-67deg); }
+  59.5% { transform: rotate(0deg); }
+  63%, 68% { transform: rotate(-54deg); }
+  80% { transform: rotate(-3deg); }
+}
+@keyframes ks-siku-dekat {
+  0%, 4% { transform: rotate(-89deg); }
+  9% { transform: rotate(35deg); }
+  15%, 24% { transform: rotate(83deg); }
+  28% { transform: rotate(35deg); }
+  32%, 45% { transform: rotate(-34deg); }
+  48% { transform: rotate(-21deg); }
+  50% { transform: rotate(-99deg); }
+  52.5% { transform: rotate(-26deg); }
+  54.5% { transform: rotate(-99deg); }
+  57% { transform: rotate(-29deg); }
+  59.5% { transform: rotate(-99deg); }
+  63%, 68% { transform: rotate(-34deg); }
+  80% { transform: rotate(-82deg); }
+}
+@keyframes ks-kopi {
+  0%, 4% { transform: rotate(92deg); }
+  9% { transform: rotate(-12deg); }
+  15%, 24% { transform: rotate(-211deg); }
+  28% { transform: rotate(-12deg); }
+  32%, 45% { transform: rotate(88deg); }
+  48% { transform: rotate(87deg); }
+  50% { transform: rotate(99deg); }
+  52.5% { transform: rotate(92deg); }
+  54.5% { transform: rotate(99deg); }
+  57% { transform: rotate(96deg); }
+  59.5% { transform: rotate(99deg); }
+  63%, 68% { transform: rotate(88deg); }
+  80% { transform: rotate(85deg); }
+}
+@keyframes ks-kepala {
+  0%, 3% { transform: rotate(-8deg); }
+  13%, 24% { transform: rotate(8deg); }
+  30%, 44% { transform: rotate(3deg); }
+  50%, 59% { transform: rotate(-2deg); }
+  63%, 68% { transform: rotate(8deg); }
+  80%, 88% { transform: rotate(-9deg); }
+}
+@keyframes ks-mata {
+  0%, 3% { transform: translate(2px, -3px); }
+  13%, 44% { transform: translate(3px, 2px); }
+  60% { transform: translate(3px, 0px); }
+  63%, 68% { transform: translate(1px, 4px); }
+  80% { transform: translate(2px, -3px); }
+}
+@keyframes ks-alis {
+  0%, 8% { transform: none; }
+  11%, 58% { transform: translateY(-4px); }
+  61% { transform: none; }
+}
+@keyframes ks-senyum {
+  0%, 8% { opacity: 1; }
+  9%, 60% { opacity: 0; }
+  61% { opacity: 1; }
+}
+@keyframes ks-kaget {
+  0%, 8% { opacity: 0; }
+  9%, 60% { opacity: 1; }
+  61% { opacity: 0; }
+}
+@keyframes ks-layang {
+  0%, 2% { transform: none; }
+  7% { transform: rotate(50deg); }
+  10% { transform: rotate(20deg); }
+  16%, 20% { transform: rotate(112deg); }
+  24% { transform: rotate(88deg); }
+  28% { transform: rotate(108deg); }
+  34%, 48% { transform: rotate(98deg); }
+  59% { transform: rotate(10deg); }
+  63%, 68% { transform: none; }
+  74% { transform: rotate(-14deg); }
+  82% { transform: none; }
+  90% { transform: rotate(-5deg); }
+}
+@keyframes ks-ekor {
+  0%, 2% { transform: none; }
+  16% { transform: rotate(46deg); }
+  22% { transform: rotate(24deg); }
+  30%, 48% { transform: rotate(40deg); }
+  60% { transform: none; }
+  76% { transform: rotate(14deg); }
+  84% { transform: none; }
+  92% { transform: rotate(6deg); }
+}
+@keyframes ks-surat-1 {
+  0%, 8% { transform: none; }
+  16% { transform: translateY(20px) scale(0); }
+}
+@keyframes ks-kusut {
+  0%, 9% { transform: scale(0); }
+  18%, 46% { transform: scale(1.35); }
+  50% { transform: translateX(-20px) scale(0.8); }
+  54.5% { transform: translateX(-50px) scale(0.45); }
+  59% { transform: translateX(-70px) scale(0); }
+}
+@keyframes ks-surat-2 {
+  0%, 62% { transform: translate(-46px, 0) scale(0); }
+  65%, 69% { transform: translate(-10px, 0) scale(1); }
+  82% { transform: none; }
+}
+@keyframes ks-gulungan {
+  0%, 2% { transform: none; }
+  14%, 48% { transform: rotate(200deg); }
+  59%, 68% { transform: rotate(-700deg); }
+  82% { transform: rotate(0deg); }
+}
+@keyframes ks-benar {
+  0%, 82% { transform: scale(0); }
+  85% { transform: scale(1.14) rotate(-6deg); }
+  88% { transform: none; }
+}

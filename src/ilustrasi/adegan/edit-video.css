@@ -1,0 +1,187 @@
+/*
+ * Adegan "Praktik edit video": berdiri seperti sutradara, papan adegan di tangan dekat.
+ * 0-26   papan diketuk, surat naik
+ * 26-46  tiga potongan film keluar satu per satu
+ * 46-60  menunjuk potongan yang tertukar
+ * 60-86  papan diketuk lagi (74), potongan kedua dan ketiga bertukar (76-85)
+ * 86-100 papan diangkat
+ */
+
+.bunga { fill: var(--aksen); }
+.batang { fill: none; stroke: var(--tinta); stroke-width: 4; }
+.setrip { fill: none; stroke: #fff; stroke-width: 5; }
+.ev .g-klap { transform-origin: -34px -45px; }
+
+/* Pose akhir */
+.ev .g-lengan-jauh { transform: rotate(-52deg); }
+.ev .g-siku-jauh { transform: rotate(-95deg); }
+.ev .g-benang { transform: rotate(113deg); }
+.ev .g-lengan-dekat { transform: rotate(96deg); }
+.ev .g-siku-dekat { transform: rotate(85deg); }
+.ev .g-kopi { transform: rotate(-195deg); }
+.ev .g-kepala { transform: rotate(-10deg); }
+.ev .g-klap { transform: rotate(-24deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ev.main .g-lengan-jauh { animation-name: ev-lengan-jauh; }
+  .ev.main .g-siku-jauh { animation-name: ev-siku-jauh; }
+  .ev.main .g-benang { animation-name: ev-benang; }
+  .ev.main .g-lengan-dekat { animation-name: ev-lengan-dekat; }
+  .ev.main .g-siku-dekat { animation-name: ev-siku-dekat; }
+  .ev.main .g-kopi { animation-name: ev-kopi; }
+  .ev.main .g-kepala { animation-name: ev-kepala; }
+  .ev.main .g-mata { animation-name: ev-mata; }
+  .ev.main .g-alis { animation-name: ev-alis; }
+  .ev.main .g-senyum { animation-name: ev-senyum; }
+  .ev.main .g-kaget { animation-name: ev-kaget; }
+  .ev.main .g-klap { animation-name: ev-klap; }
+  .ev.main .g-layang { animation-name: ev-layang; }
+  .ev.main .g-ekor { animation-name: ev-ekor; }
+  .ev.main .g-surat-1 { animation-name: ev-surat-1; }
+  .ev.main .g-surat-2 { animation-name: ev-surat-2; }
+  .ev.main .g-film-1 { animation-name: ev-film-1; }
+  .ev.main .g-film-2 { animation-name: ev-film-2; }
+  .ev.main .g-film-3 { animation-name: ev-film-3; }
+}
+
+@keyframes ev-lengan-jauh {
+  0%, 3% { transform: rotate(-47deg); }
+  8%, 12% { transform: rotate(-13deg); }
+  19%, 47% { transform: rotate(-47deg); }
+  51%, 58% { transform: rotate(-47deg); }
+  63%, 67% { transform: rotate(-13deg); }
+  73%, 86% { transform: rotate(-47deg); }
+}
+@keyframes ev-siku-jauh {
+  0%, 3% { transform: rotate(-99deg); }
+  8%, 12% { transform: rotate(-116deg); }
+  19%, 47% { transform: rotate(-99deg); }
+  51%, 58% { transform: rotate(-122deg); }
+  63%, 67% { transform: rotate(-116deg); }
+  73%, 86% { transform: rotate(-99deg); }
+}
+@keyframes ev-benang {
+  0%, 3% { transform: rotate(112deg); }
+  8%, 12% { transform: rotate(94deg); }
+  19%, 47% { transform: rotate(112deg); }
+  51%, 58% { transform: rotate(131deg); }
+  63%, 67% { transform: rotate(94deg); }
+  73%, 86% { transform: rotate(112deg); }
+}
+@keyframes ev-lengan-dekat {
+  0%, 3% { transform: rotate(-6deg); }
+  7%, 14% { transform: rotate(-18deg); }
+  21%, 44% { transform: rotate(19deg); }
+  48%, 58% { transform: rotate(-52deg); }
+  63%, 70% { transform: rotate(-6deg); }
+  73%, 86% { transform: rotate(-22deg); }
+  91% { transform: rotate(-19deg); }
+}
+@keyframes ev-siku-dekat {
+  0%, 3% { transform: rotate(-93deg); }
+  7%, 14% { transform: rotate(-106deg); }
+  21%, 44% { transform: rotate(-49deg); }
+  48%, 58% { transform: rotate(-20deg); }
+  63%, 70% { transform: rotate(-93deg); }
+  73%, 86% { transform: rotate(-106deg); }
+  91% { transform: rotate(29deg); }
+}
+@keyframes ev-kopi {
+  0%, 3% { transform: rotate(99deg); }
+  7%, 14% { transform: rotate(118deg); }
+  21%, 44% { transform: rotate(12deg); }
+  48%, 58% { transform: rotate(110deg); }
+  63%, 70% { transform: rotate(99deg); }
+  73%, 86% { transform: rotate(122deg); }
+  91% { transform: rotate(-19deg); }
+}
+@keyframes ev-kepala {
+  0%, 2% { transform: rotate(-4deg); }
+  7%, 12% { transform: rotate(8deg); }
+  20%, 28% { transform: rotate(-10deg); }
+  44% { transform: rotate(-3deg); }
+  49%, 58% { transform: rotate(3deg); }
+  63%, 68% { transform: rotate(8deg); }
+  74%, 88% { transform: rotate(-6deg); }
+}
+@keyframes ev-mata {
+  0%, 3% { transform: translate(1px, -1px); }
+  7%, 14% { transform: translate(1px, 4px); }
+  20% { transform: translate(2px, -3px); }
+  30%, 58% { transform: translate(3px, 0px); }
+  62%, 70% { transform: translate(1px, 4px); }
+  75%, 88% { transform: translate(3px, -1px); }
+}
+@keyframes ev-alis {
+  0%, 46% { transform: none; }
+  49%, 70% { transform: translateY(-4px); }
+  73% { transform: none; }
+}
+@keyframes ev-senyum {
+  0%, 46% { opacity: 1; }
+  47%, 72% { opacity: 0; }
+  73% { opacity: 1; }
+}
+@keyframes ev-kaget {
+  0%, 46% { opacity: 0; }
+  47%, 72% { opacity: 1; }
+  73% { opacity: 0; }
+}
+@keyframes ev-klap {
+  0%, 6% { transform: rotate(-24deg); }
+  8.5%, 16% { transform: none; }
+  20%, 71% { transform: rotate(-24deg); }
+  73.5%, 78% { transform: none; }
+  84% { transform: rotate(-24deg); }
+}
+@keyframes ev-layang {
+  0%, 24% { transform: none; }
+  26% { transform: scale(1.1); }
+  29% { transform: rotate(-10deg); }
+  33% { transform: rotate(6deg); }
+  36% { transform: rotate(-10deg); }
+  40% { transform: rotate(6deg); }
+  43% { transform: rotate(-8deg); }
+  47%, 74% { transform: none; }
+  76% { transform: scale(1.1); }
+  80% { transform: rotate(-5deg); }
+  85% { transform: none; }
+}
+@keyframes ev-ekor {
+  0%, 27% { transform: none; }
+  31% { transform: rotate(5deg); }
+  38% { transform: rotate(-4deg); }
+  44% { transform: rotate(4deg); }
+  49%, 88% { transform: none; }
+  93% { transform: rotate(3deg); }
+  97% { transform: rotate(-1deg); }
+}
+@keyframes ev-surat-1 {
+  0%, 10% { transform: translate(-122px, 0) scale(0); }
+  13%, 17% { transform: translate(-74px, 0) scale(1); }
+  25% { transform: none; }
+}
+@keyframes ev-surat-2 {
+  0%, 63% { transform: translate(-58px, 0) scale(0); }
+  66%, 69% { transform: translate(-10px, 0) scale(1); }
+  75% { transform: none; }
+}
+@keyframes ev-film-1 {
+  0%, 27% { transform: scale(0); }
+  30% { transform: scale(1.14) rotate(-6deg); }
+  33% { transform: none; }
+}
+@keyframes ev-film-2 {
+  0%, 38% { transform: translate(80px) scale(0); }
+  41% { transform: translate(80px) scale(1.14) rotate(6deg); }
+  44%, 76% { transform: translate(80px); }
+  80.5% { transform: translate(40px, 74px) rotate(-6deg); }
+  85% { transform: none; }
+}
+@keyframes ev-film-3 {
+  0%, 32.5% { transform: translate(-80px) scale(0); }
+  35.5% { transform: translate(-80px) scale(1.14) rotate(-6deg); }
+  38.5%, 76% { transform: translate(-80px); }
+  80.5% { transform: translate(-40px, -66px) rotate(6deg); }
+  85% { transform: none; }
+}

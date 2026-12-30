@@ -1,44 +1,15 @@
-import { useRef, type ReactNode } from 'react';
-import { Panggung } from './Panggung';
-import { usePemutarCerita } from './usePemutarCerita';
-import './tokoh.css';
+import { KerangkaCerita, type CeritaProps } from './KerangkaCerita';
+import './gerak-bawaan.css';
 
-type Langkah = { judul: string; teks: string };
+const KOPI = (
+  <>
+    <path className="gagang" d="M-6-18H2Q9-18 9-8T1 4H-6" />
+    <path className="gelas" d="M-36-28H-5L-8 14H-33Z" />
+    <path className="kopi" d="M-33.500-16H-7.500L-9.500 11.500H-31.500Z" />
+  </>
+);
 
-type CeritaProps = {
-  label: string;
-  /** Empat keterangan. Waktunya diatur `langkah-1` sampai `langkah-4` di tokoh.css. */
-  langkah: [Langkah, Langkah, Langkah, Langkah];
-  surat: ReactNode;
-  bendera: ReactNode;
-};
-
-/** Satu ilustrasi lengkap: gambar, keterangan, dan tombol putar. */
-export function Cerita({ label, langkah, surat, bendera }: CeritaProps) {
-  const refPanggung = useRef<SVGSVGElement | null>(null);
-  const { sedangBermain, sedangDijeda, labelTombol, sembunyikanTombol, tekanTombol } =
-    usePemutarCerita(refPanggung);
-
-  const kelas = ['cerita', sedangBermain ? 'main' : '', sedangDijeda ? 'jeda' : '']
-    .filter(Boolean)
-    .join(' ');
-
-  return (
-    <figure className={kelas}>
-      <Panggung refPanggung={refPanggung} label={label} surat={surat} bendera={bendera} />
-
-      <figcaption>
-        <ol className="langkah">
-          {langkah.map(({ judul, teks }, i) => (
-            <li key={judul} className={`l-${i + 1}`}>
-              <b>{judul}</b> {teks}
-            </li>
-          ))}
-        </ol>
-        <button className="putar" type="button" hidden={sembunyikanTombol} onClick={tekanTombol}>
-          {labelTombol}
-        </button>
-      </figcaption>
-    </figure>
-  );
+/** Satu ilustrasi lengkap dengan gerak bawaan: duduk mengetik sambil ngopi. */
+export function Cerita({ kelas = '', tangan = KOPI, ...isi }: CeritaProps) {
+  return <KerangkaCerita kelas={`bawaan ${kelas}`.trim()} tangan={tangan} {...isi} />;
 }
