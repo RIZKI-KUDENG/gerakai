@@ -181,9 +181,9 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagia
 | 7 `kalau-ai-salah` (`ks`) | berdiri, badan condong | menarik benang | benang kusut digulung lalu diulur lagi | gulungan benang |
 | 7 sela `iuran` (`ki`) | close-up tangan | memasangkan amplop, lalu mencoret | amplop mengisi baris, satu baris tetap kosong | alat coret |
 | 7 sela `ralat` (`kr`) | tanpa tokoh | tidak ada | surat ralat mampir ke tiga rumah, jarum jam berputar | surat ralat |
-| 8 `model-llm` (`md`) | setengah badan di balik meja | memegang tali | lima syarat di satu tali, dua jatuh, layang-layang kecil diganti yang besar | label ukuran S, M, L |
-| 8 sela `kios` (`mk`) | close-up tangan | memegang benang | satu layang-layang diambil dari kios, diberi kaca pembesar, mencari sendiri di papan pengumuman | label ukuran |
-| 8 sela `ganti` (`mg`) | close-up tangan dan ponsel | jempol naik ke label model | layang-layang di ujung benang bertukar, ponselnya tetap | label ukuran |
+| 8 `model-llm` (`md`) | setengah badan di jendela | tidak ada | motor melesat, dua dari lima kardusnya jatuh di polisi tidur; pikap lewat pelan dan utuh | label ukuran S, M, L |
+| 8 sela `kios` (`mk`) | dermaga, close-up tangan | mengambil mesin, lalu mengangkat ikan | satu mesin tempel dipasang di perahu, perahunya melaut sendiri dan pulang membawa ikan | label ukuran |
+| 8 sela `ganti` (`mg`) | close-up tangan dan ponsel | jempol naik ke label, lalu ke pilihan model | label di atas obrolan berbalik, jawabannya memendek, ponselnya tetap | label ukuran |
 | 9 `token` (`tk`) | setengah badan di balik meja dapur | tidak ada | pisau mengiris lontong bertulisan, irisannya dihitung | huruf di lontong |
 | 9 sela `balasan` (`tb`) | gerbang tol, close-up tangan | memasang angka 1 di mobil | mobil lewat bergiliran, palang naik turun, lembar uang di papan hilang | mobil kiriman |
 | 9 sela `batas` (`tt`) | spanduk di antara tiang, close-up tangan | menarik kain sambungan | kuas menulis sampai kainnya habis, lalu melanjutkan di kain baru | tepi kain sambungan |
@@ -315,12 +315,12 @@ Batas gambar berlaku untuk tiap adegan, bukan untuk jumlah adegan dalam satu hal
 | Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 12 kB | bab 9,2 sampai 11,0 kB (naik setelah navbar masuk) |
 | Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,8 kB | 4,7 kB, hampir penuh |
 | Gerak bawaan (`Cerita`), sekali per halaman yang memakainya | 1,5 kB | 1,3 kB |
-| Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 4 1,9; bab 5 2,0; bab 6 2,0; bab 7 2,0; bab 8 2,0; bab 9 1,7; bab 10 1,7 kB |
+| Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 4 1,9; bab 5 2,0; bab 6 2,0; bab 7 2,0; bab 8 2,1 (termasuk label ukuran yang dipakai kelima gambarnya); bab 9 1,7; bab 10 1,7 kB |
 | Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`, `potongan`), sekali per halaman | 6 kB | 5,5 kB; ditambah `pilih` 0,4, `urut` 0,5, `setuju` 0,5 bila dipakai |
-| Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,5 sampai 2,0; interaktif 0,7 sampai 1,1 kB; huruf untuk gambar bab 9 0,8 kB, dimuat sekali |
-| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 32 kB | bab 2 28,5; bab 3 25,5; bab 4 28,3; bab 6 26,8; bab 8 27,0; bab 9 27,7; bab 10 26,8 kB |
-| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 18; bab 4 27; bab 5 19; bab 6 30; bab 7 28; bab 9 23; bab 10 15; sela 11 sampai 23; interaktif 12 sampai 33 |
-| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 46; bab 4 53; bab 5 46; bab 6 53; bab 7 47; bab 9 45; bab 10 38; sela 20 sampai 55; interaktif 29 sampai 58 |
+| Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,5 sampai 2,0; interaktif 0,7 sampai 1,3 kB; huruf untuk gambar bab 9 0,8 kB, dimuat sekali |
+| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 32 kB | bab 2 28,5; bab 3 25,5; bab 4 28,3; bab 6 26,8; bab 8 28,2; bab 9 27,7; bab 10 26,8 kB |
+| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 18; bab 4 27; bab 5 19; bab 6 30; bab 7 28; bab 8 20; bab 9 23; bab 10 15; sela 11 sampai 23; interaktif 12 sampai 33 |
+| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 46; bab 4 53; bab 5 46; bab 6 53; bab 7 47; bab 8 41; bab 9 45; bab 10 38; sela 20 sampai 55; interaktif 26 sampai 58 |
 | Adegan yang bergerak bersamaan | 1 | 1 |
 | Berkas huruf | 1 | 47 kB |
 | Dependensi baru, permintaan ke domain lain, gambar bitmap | 0 | 0 |

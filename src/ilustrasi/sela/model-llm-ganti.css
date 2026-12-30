@@ -1,105 +1,71 @@
 /*
- * Sela "Aplikasinya sama, modelnya bisa berganti".
- * 0-26   pertanyaan dijawab lengkap oleh L, bilah jatah menyusut
- * 26-46  jatah habis, L pergi dan S datang di benang yang sama, jawabannya pendek
+ * Sela "Aplikasinya sama, modelnya bisa berganti": semua terjadi di satu ponsel.
+ * 0-26   pertanyaan pertama dijawab lengkap oleh L, bilah jatah menyusut
+ * 26-46  jatah habis, label di atas berbalik jadi S, jawabannya pendek
  * 46-60  jempol naik ke label model
- * 60-86  jatah terisi lagi, L dipilih, jawabannya lengkap
+ * 60-90  jatah terisi lagi, pilihan model terbuka, L ditekan, jawabannya lengkap
  */
 
 /* Pose akhir */
-.mg .g-jatah { transform: scaleX(0.8); transform-origin: 184px 0; }
+.mg .g-jatah { transform: scaleX(0.75); transform-origin: 228px 0; }
 .mg .g-label-2 { transform: scaleX(0); }
-.mg .g-kecil { transform: translate(230px, 60px); }
-.mg .g-singkat { transform: scale(0); }
+.mg .g-menu { transform: scaleY(0); }
 .mg .g-cek { transform-origin: 0 16px; }
-.mg [class^='g-tanya'] { transform-box: fill-box; transform-origin: 100% 100%; }
-.mg [class^='g-jawab'], .mg .g-singkat { transform-box: fill-box; transform-origin: 0 0; }
+.mg [class^='g-tanya'] { transform-origin: 578px 50px; }
+.mg [class^='g-jawab'] { transform-origin: 150px 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mg.main .g-benang { animation-name: mg-benang; }
-  .mg.main .g-besar { animation-name: mg-besar; }
-  .mg.main .g-kecil { animation-name: mg-kecil; }
   .mg.main .g-tangan { animation-name: mg-tangan; }
   .mg.main .g-jatah { animation-name: mg-jatah; }
   .mg.main .g-cek { animation-name: mg-cek; }
   .mg.main .g-label-1 { animation-name: mg-label-1; }
   .mg.main .g-label-2 { animation-name: mg-label-2; }
-  .mg.main .g-tanya-1 { animation-name: mg-tanya-1; }
-  .mg.main .g-tanya-2 { animation-name: mg-tanya-2; }
-  .mg.main .g-jawab-1 { animation-name: mg-jawab-1; }
-  .mg.main .g-jawab-2 { animation-name: mg-jawab-2; }
-  .mg.main .g-singkat { animation-name: mg-singkat; }
+  .mg.main .g-menu { animation-name: mg-menu; }
+  .mg.main [class^='g-tanya'], .mg.main [class^='g-jawab'] { animation-name: mg-isi; }
+  .mg.main .g-tanya-1 { animation-delay: -8.2s; }
+  .mg.main .g-jawab-1 { animation-delay: -7.4s; }
+  .mg.main .g-tanya-2 { animation-delay: -4.7s; }
+  .mg.main .g-jawab-2 { animation-delay: -4.1s; }
+  .mg.main .g-tanya-3 { animation-delay: -0.5s; }
 }
 
-@keyframes mg-benang {
-  0%, 6% { transform: none; }
-  11% { transform: rotate(-5deg); }
-  17% { transform: rotate(4deg); }
-  23%, 27% { transform: none; }
-  32%, 34% { transform: rotate(9deg); }
-  40% { transform: rotate(-3deg); }
-  45%, 65% { transform: none; }
-  69%, 70% { transform: rotate(9deg); }
-  77% { transform: rotate(-5deg); }
-  83% { transform: rotate(2deg); }
-  88% { transform: none; }
-}
-@keyframes mg-besar {
-  0%, 27% { transform: none; }
-  34%, 67% { transform: translate(130px, -250px) rotate(24deg); }
-  75% { transform: none; }
-}
-@keyframes mg-kecil {
-  0%, 31% { transform: translate(230px, 60px); }
-  39%, 64% { transform: none; }
-  70% { transform: translate(230px, 60px); }
+@keyframes mg-isi {
+  0%, 83% { transform: scale(0); }
+  87% { transform: none; }
 }
 @keyframes mg-tangan {
-  0%, 46% { transform: none; }
-  52%, 59% { transform: translateY(-264px); }
-  61% { transform: translate(5px, -264px); }
-  63%, 66% { transform: translateY(-264px); }
-  73% { transform: none; }
+  0%, 45% { transform: none; }
+  51%, 64% { transform: translate(36px, -252px); }
+  68%, 69% { transform: translate(36px, -176px); }
+  70% { transform: translate(42px, -176px); }
+  71%, 73% { transform: translate(36px, -176px); }
+  78% { transform: none; }
 }
 @keyframes mg-jatah {
   0%, 9% { transform: none; }
-  26%, 58% { transform: scaleX(0); }
-  62%, 76% { transform: none; }
-  84% { transform: scaleX(0.8); }
+  28%, 59% { transform: scaleX(0); }
+  63%, 83% { transform: none; }
+  90% { transform: scaleX(0.75); }
 }
 @keyframes mg-cek {
-  0%, 51% { transform: none; }
-  54% { transform: scale(1.35); }
-  58% { transform: none; }
+  0%, 29% { transform: none; }
+  32% { transform: scale(1.35); }
+  35%, 51% { transform: none; }
+  54% { transform: scale(1.3); }
+  57% { transform: none; }
 }
 @keyframes mg-label-1 {
-  0%, 34% { transform: none; }
-  35.5%, 63% { transform: scaleX(0); }
-  64.5% { transform: none; }
+  0%, 30% { transform: none; }
+  31.5%, 71.5% { transform: scaleX(0); }
+  73% { transform: none; }
 }
 @keyframes mg-label-2 {
-  0%, 35.5% { transform: scaleX(0); }
-  37%, 61.5% { transform: none; }
-  63% { transform: scaleX(0); }
+  0%, 31.5% { transform: scaleX(0); }
+  33%, 70% { transform: none; }
+  71.5% { transform: scaleX(0); }
 }
-@keyframes mg-tanya-1 {
-  0%, 2% { transform: scale(0); }
-  6% { transform: none; }
-}
-@keyframes mg-jawab-1 {
-  0%, 10% { transform: scale(0); }
-  16% { transform: none; }
-}
-@keyframes mg-tanya-2 {
-  0%, 36% { transform: scale(0); }
-  40% { transform: none; }
-}
-@keyframes mg-singkat {
-  0%, 41% { transform: scale(0); }
-  45%, 65% { transform: none; }
-  68% { transform: scale(0); }
-}
-@keyframes mg-jawab-2 {
-  0%, 77% { transform: scale(0); }
-  83% { transform: none; }
+@keyframes mg-menu {
+  0%, 61% { transform: scaleY(0); }
+  64%, 73% { transform: none; }
+  76% { transform: scaleY(0); }
 }

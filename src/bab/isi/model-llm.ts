@@ -40,7 +40,7 @@ const bab: Bab = {
     { jenis: 'subjudul', teks: 'Lihat dulu tugasnya' },
     {
       jenis: 'pilih',
-      judul: 'Ganti tugasnya, lihat siapa yang sampai',
+      judul: 'Ganti tugasnya, lihat mana yang sampai',
       gambar: 'model-llm-tugas',
       pilihan: [
         {
@@ -72,24 +72,24 @@ const bab: Bab = {
     { jenis: 'subjudul', teks: 'Mulai kecil atau langsung besar' },
     {
       jenis: 'urut',
-      judul: 'Susun langkahnya, lihat sisa benangnya',
+      judul: 'Susun langkahnya, lihat sisa airnya',
       gambar: 'model-llm-urutan',
-      awal: 'Benangnya masih penuh. Ketuk langkah yang pertama.',
+      awal: 'Anggap air galon ini jatahmu. Ketuk langkah yang pertama.',
       potongan: [
         {
           nama: 'Model kecil',
           isi: 'Kerjakan dengan model kecil.',
-          akibat: 'Benangnya cuma terpakai sedikit.',
+          akibat: 'Airnya cuma terpakai segelas.',
         },
         {
           nama: 'Cek hasilnya',
           isi: 'Cek hasilnya.',
-          akibat: 'Mengecek tidak memakai benang, cuma waktumu.',
+          akibat: 'Mengecek tidak memakai air, cuma waktumu.',
         },
         {
           nama: 'Model besar',
           isi: 'Kerjakan dengan model besar.',
-          akibat: 'Benangnya terpakai banyak.',
+          akibat: 'Airnya terpakai sepanci.',
         },
       ],
       selesai: {

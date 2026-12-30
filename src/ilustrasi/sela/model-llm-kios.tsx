@@ -1,88 +1,99 @@
+import { Label, type Ukuran } from '../adegan/model-llm';
 import { CeritaLepas } from '../KerangkaCerita';
-import { LayangLabel } from '../adegan/model-llm';
 import { Ikon } from '../ikon';
 import { Tangan } from '../potongan';
 import './model-llm-kios.css';
 
-/** Satu lengkung tepi terpal, dari kanan ke kiri. */
-const LENGKUNG = 'a26.700 20 0 0 1-53.400 0';
+/** Mesin tempel berskala `s`; penjepitnya di `0 0`, baling-balingnya di kiri bawah. */
+function Mesin({ ukuran, s }: { ukuran: Ukuran; s: number }) {
+  return (
+    <>
+      <g transform={`scale(${s})`}>
+        <path className="tinta" d="M-26 54c-16-4-16-28-4-30 8 8 8 22 4 30 4 8 4 22-4 30-12-2-12-26 4-30Z" />
+        <path className="kertas muda" d="M-11-14H13V44Q26 46 26 54T12 64L4 80H-4V64H-24V44H-11Z" />
+        <path className="surat benda" d="M4-14H24V18H4Z" />
+        <path className="kertas" d="M-32-14V-40Q-32-78 4-78H16Q34-78 34-60V-14Z" />
+        <path className="bangku" d="M36-38H56M-32-22H34" />
+      </g>
+      <g transform={`translate(${54 * s} ${-38 * s}) scale(.850)`}>
+        <Label ukuran={ukuran} />
+      </g>
+    </>
+  );
+}
 
-/** Kios LLM: satu layang-layang dipilih, diberi alat, lalu mencari sendiri. */
+/** Ikan menggantung, ekornya di `0 0`. */
+function Ikan() {
+  return (
+    <>
+      <path className="kertas" d="M0 14C28 30 26 74 0 94-26 74-28 30 0 14ZM0 18-17-6Q0 2 17-6Z" />
+      <path className="goresan" d="M0 28V52M-9 34V46M9 34V46M5 74v.1M5 74h.1" />
+    </>
+  );
+}
+
+/** Rak mesin tempel: satu dipilih, dipasang di perahu berjaring, lalu melaut sendiri. */
 export default function SelaModelLlmKios() {
   return (
     <CeritaLepas
       kelas="mk"
       tinggi={420}
-      label="Kios bertulisan LLM menggantung layang-layang berlabel S, M, dan L. Pembaca mengambil yang M: itulah modelnya. Setelah diberi kaca pembesar, ia mencari sendiri di papan pengumuman, pulang membawa catatan, lalu pembaca mengeceknya."
+      label="Rak bertulisan LLM memajang tiga mesin tempel perahu berlabel S, M, dan L. Pembaca memilih satu, yang M: itulah modelnya. Setelah dipasang di perahu yang membawa jaring, perahunya melaut sendiri dan pulang membawa ikan, lalu pembaca mengecek ikannya."
       langkah={[
-        { judul: 'LLM', teks: 'Ini jenisnya.' },
-        { judul: 'Model', teks: 'Pilih satu.' },
-        { judul: 'Agent', teks: 'Diberi alat.' },
-        { judul: 'Baca', teks: 'Cek catatannya.' },
+        { judul: 'LLM', teks: 'Jenis mesinnya.' },
+        { judul: 'Model', teks: 'Pilih satu mesin.' },
+        { judul: 'Agent', teks: 'Melaut sendiri.' },
+        { judul: 'Cek', teks: 'Ikannya sesuai?' },
       ]}
     >
-      <path className="dinding" d="M0 0H680V384H0Z" />
-      <path className="kayu" d="M0 384H680V420H0Z" />
+      <path className="dinding" d="M0 0H680V262H0Z" />
+      <path className="benda" d="M0 262H680V420H0Z" />
+      <path className="surat kayu" d="M20 284H42V430H20ZM270 284H292V430H270ZM-9 262H322V286H-9Z" />
 
-      {/* Papan pengumuman RT */}
-      <path className="surat kayu" d="M588 262H606V384H588ZM526 126H668V266H526Z" />
-      <path className="surat" d="M538 140H592V190H538ZM538 202H592V252H538ZM606 146H656V212H606Z" />
-      <path className="ikon tipis" d="M548 156H582M548 172H570M548 218H582M548 234H574M616 164H646M616 180H646M616 196H634" />
-
-      <path className="bangku" d="M30 60V384M374 60V384M30 150H374" />
-      <g className="g-papan">
-        <path className="surat" d="M137 82H267V138H137Z" />
-        <path className="ikon" d="M159 94V126H177M193 94V126H211M225 126V94L237 112 249 94V126" />
-      </g>
-      <path className="surat" d={`M38 14H364L388 56${LENGKUNG.repeat(7)}Z`} />
-      <path
-        className="surat kayu"
-        d={`M271 14H317L334.600 56${LENGKUNG}ZM178 14H224L227.800 56${LENGKUNG}ZM84 14H131L121 56${LENGKUNG}Z`}
-      />
-      <path className="benang" d="M74 150v28M170 150v20M286 150v10" />
-      <g transform="translate(74 210)">
-        <g className="g-ayun-1">
-          <LayangLabel ukuran="S" s={0.55} />
+      <path className="bangku" d="M16 14V262M312 14V262M4 14H324M16 150H312M40 14V28M112 14V28" />
+      <g transform="translate(76 28)">
+        <g className="g-papan">
+          <path className="surat" d="M-60 0H60V56H-60Z" />
+          <path className="ikon" d="M-40 12V44H-22M-10 12V44H8M20 44V12L31 29 42 12V44" />
         </g>
       </g>
-      <g transform="translate(286 222)">
-        <g className="g-ayun-3">
-          <LayangLabel ukuran="L" s={1.1} />
-        </g>
+      <g transform="translate(50 150)">
+        <g className="g-rak-1"><Mesin ukuran="S" s={0.6} /></g>
+      </g>
+      <path className="goresan putus g-bekas" d="M112 138V118Q112 88 141 88H151Q165 88 165 102V138" />
+      <g transform="translate(232 150)">
+        <g className="g-rak-3"><Mesin ukuran="L" s={1.05} /></g>
       </g>
 
-      {/* Benang dan layang-layang M berputar di tangan; jaraknya diatur panjang benang */}
-      <g transform="translate(474 384)">
-        <g className="g-arah">
-          <path className="benang g-benang" d="M0 0H100" />
-          <g className="g-jarak">
-            <g className="g-ayun-2">
-              <LayangLabel ukuran="M" s={0.8} />
-              <g className="g-alat">
-                <path className="benang" d="M-38-8v24" />
-                <g transform="translate(-34 32) scale(1.300)">
-                  <Ikon nama="cari" />
-                </g>
-              </g>
-            </g>
-            <g transform="translate(16 136)">
-              <g className="g-catatan">
-                <path className="kertas muda" d="M-42-28H42V28H-42Z" />
-                <path className="ikon" d="M-28-10H20M-28 8H-2" />
-                <g transform="translate(24 12)">
-                  <g className="g-cek">
-                    <Ikon nama="centang" />
-                  </g>
-                </g>
-              </g>
-            </g>
+      {/* Ikan yang dicek: ikut perahu, lalu diangkat tangan */}
+      <g transform="translate(410 118)">
+        <g className="g-ikan">
+          <g className="g-ada"><Ikan /></g>
+        </g>
+      </g>
+      <g transform="translate(372 268)">
+        <g className="g-perahu">
+          <path className="bangku" d="M70 10 114-108" />
+          <path className="surat" d="M112-108Q114-24 160-20 206-24 208-108ZM112-108a48 13 0 1 0 96 0a48 13 0 1 0-96 0" />
+          <path className="goresan" d="M130-98Q134-42 152-21M190-98Q186-42 168-21M160-95V-20M114-78Q160-58 206-78M122-52Q160-34 198-52" />
+          <g className="g-ada">
+            <g transform="translate(92 -8) rotate(-84)"><Ikan /></g>
+            <g transform="translate(212 -20) rotate(80)"><Ikan /></g>
           </g>
+          <g className="g-mesin"><Mesin ukuran="M" s={0.8} /></g>
+          <path className="surat kayu" d="M0 0H206Q262-6 292-34 280 44 232 60H14Z" />
         </g>
       </g>
-      <g transform="translate(474 384)">
+      <path className="benda" d="M322 316H680V420H322Z" />
+      <path className="ikon putih" d="M350 346q14-10 28 0t28 0 28 0M520 334q14-10 28 0t28 0 28 0M440 388q14-10 28 0t28 0 28 0M80 340q14-10 28 0t28 0M160 392q14-10 28 0t28 0" />
+
+      <g transform="translate(352 168) scale(1.700)">
+        <g className="g-centang"><Ikon nama="centang" kelas="ikon sedang" /></g>
+      </g>
+      <g transform="translate(410 118)">
         <g className="g-tangan">
-          <g transform="translate(5 -8) rotate(-52) scale(.800)">
-            <Tangan pose="genggam" lengan={10} />
+          <g transform="rotate(140) scale(.800 -.800)">
+            <Tangan pose="genggam" />
           </g>
         </g>
       </g>
