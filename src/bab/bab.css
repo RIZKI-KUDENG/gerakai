@@ -71,7 +71,6 @@ body {
 
 .nav-bab a:focus-visible,
 .b-tombol-salin:focus-visible,
-.b-banding-tombol:focus-visible,
 .b-latihan-contoh summary:focus-visible,
 .b-rincian summary:focus-visible {
   outline: 3px solid var(--tinta);
@@ -286,73 +285,6 @@ h1 {
 
 .b-prompt-isi code {
   font-family: inherit;
-}
-
-/* Banding: kabur vs jelas */
-
-.b-banding {
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-top: 1px solid var(--garis);
-  border-bottom: 1px solid var(--garis);
-}
-
-.b-banding-alih {
-  display: inline-flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--garis);
-}
-
-.b-banding-tombol {
-  min-height: 2.75rem;
-  padding: 0.5rem 1.1rem;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-  background: none;
-  color: var(--tinta-lembut);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.b-banding-tombol:hover {
-  color: var(--tinta);
-}
-
-.b-banding-tombol[aria-pressed='true'] {
-  color: var(--aksen-teks);
-  border-bottom-color: var(--aksen);
-}
-
-.b-banding-isi {
-  margin-top: 1.1rem;
-  max-width: 36em;
-}
-
-.b-banding-teks {
-  color: var(--tinta);
-  font-size: 1.125rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.b-banding-keterangan {
-  margin-top: 0.45rem;
-  font-size: 0.975rem;
-  color: var(--tinta-lembut);
-}
-
-.b-banding-alasan {
-  margin-top: 1.25rem;
-}
-
-.b-banding-alasan-judul {
-  font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
 }
 
 /* Catatan */

@@ -5,7 +5,6 @@ export type Blok =
   | { jenis: 'langkah'; butir: { judul: string; teks: string }[] }
   | { jenis: 'istilah'; kata: string; arti: string }
   | { jenis: 'prompt'; judul: string; isi: string }
-  | { jenis: 'banding'; kabur: string; jelas: string; alasan: string[] }
   | { jenis: 'catatan'; teks: string }
   | { jenis: 'cerita'; teks: string }
   /** Penjelasan tambahan yang dibuka bila perlu. */

@@ -1,0 +1,94 @@
+/*
+ * Sela "LLM, model, dan agent": kios layang-layang.
+ * 0-26   papan LLM terbuka, ketiga ukuran berayun
+ * 26-46  tangan mengambil yang M, gantungannya kosong
+ * 46-62  diberi kaca pembesar, lalu mencari di dua lembar pengumuman; tangan tetap diam
+ * 62-88  pulang membawa catatan, lalu catatannya diperiksa
+ * Panjang benang (scaleX) dan jarak layang-layang (translateX) selalu sama pada persen yang sama,
+ * dan rotate di g-jarak melawan g-arah supaya layang-layangnya tegak.
+ */
+
+/* Pose akhir */
+.mk .g-arah { transform: rotate(-95deg); }
+.mk .g-benang { transform: scaleX(2.13); }
+.mk .g-jarak { transform: translateX(213px) rotate(95deg); }
+.mk [class^='g-ayun'] { transform-origin: 0 -60px; }
+.mk .g-papan { transform-origin: 0 82px; }
+.mk .g-alat { transform-origin: -38px -8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk.main .g-papan { animation-name: mk-papan; }
+  .mk.main .g-ayun-1 { animation-name: mk-ayun; }
+  .mk.main .g-ayun-2 { animation-name: mk-ayun; animation-delay: -0.3s; }
+  .mk.main .g-ayun-3 { animation-name: mk-ayun; animation-delay: -0.6s; }
+  .mk.main .g-tangan { animation-name: mk-tangan; }
+  .mk.main .g-arah { animation-name: mk-arah; }
+  .mk.main .g-benang { animation-name: mk-benang; }
+  .mk.main .g-jarak { animation-name: mk-jarak; }
+  .mk.main .g-alat { animation-name: mk-alat; }
+  .mk.main .g-catatan { animation-name: mk-catatan; }
+  .mk.main .g-cek { animation-name: mk-cek; }
+}
+
+@keyframes mk-papan {
+  0%, 2% { transform: scaleY(0); }
+  8% { transform: scaleY(1.06); }
+  11% { transform: none; }
+}
+@keyframes mk-ayun {
+  0%, 10% { transform: none; }
+  13% { transform: rotate(9deg); }
+  17% { transform: rotate(-8deg); }
+  21% { transform: rotate(5deg); }
+  25% { transform: none; }
+}
+@keyframes mk-tangan {
+  0%, 26% { transform: translate(-70px, 110px); }
+  31% { transform: none; }
+}
+@keyframes mk-arah {
+  0%, 36% { transform: rotate(-151deg); }
+  40% { transform: rotate(-164deg); }
+  43% { transform: rotate(-150deg); }
+  47%, 51% { transform: rotate(-95deg); }
+  56%, 58% { transform: rotate(-62deg); }
+  61%, 64% { transform: rotate(-55deg); }
+  73% { transform: rotate(-95deg); }
+}
+@keyframes mk-benang {
+  0%, 31% { transform: scaleX(0); }
+  35%, 36% { transform: scaleX(3.48); }
+  40% { transform: scaleX(1.95); }
+  43% { transform: scaleX(1.3); }
+  47%, 51% { transform: scaleX(2.13); }
+  56%, 58% { transform: scaleX(2.78); }
+  61%, 64% { transform: scaleX(2.28); }
+  73%, 92% { transform: scaleX(2.13); }
+}
+@keyframes mk-jarak {
+  0%, 36% { transform: translateX(348px) rotate(151deg); }
+  40% { transform: translateX(195px) rotate(164deg); }
+  43% { transform: translateX(130px) rotate(150deg); }
+  47%, 51% { transform: translateX(213px) rotate(95deg); }
+  56%, 58% { transform: translateX(278px) rotate(62deg); }
+  61%, 64% { transform: translateX(228px) rotate(55deg); }
+  73% { transform: translateX(213px) rotate(95deg); }
+}
+@keyframes mk-alat {
+  0%, 46% { transform: scale(0); }
+  49% { transform: scale(1.2); }
+  51% { transform: none; }
+  54% { transform: rotate(-14deg); }
+  57% { transform: rotate(8deg); }
+  60% { transform: none; }
+}
+@keyframes mk-catatan {
+  0%, 61% { transform: translate(-54px, -104px) scale(0); }
+  64%, 73% { transform: translate(-50px, -54px) scale(0.75); }
+  79% { transform: none; }
+}
+@keyframes mk-cek {
+  0%, 83% { transform: scale(0); }
+  86% { transform: scale(1.3); }
+  88% { transform: none; }
+}

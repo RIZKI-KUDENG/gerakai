@@ -18,6 +18,7 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 
 ### Menengah
 
+8. **Model dan LLM** — Beda LLM, model, dan agent, dan kapan model kecil sudah cukup.
 9. **Token** — Cara AI memotong tulisan, dan kenapa itu menentukan biaya dan batas.
 
 ## Menjalankan

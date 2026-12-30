@@ -1,0 +1,121 @@
+/*
+ * Pembuka "Model dan LLM": lima syarat di satu tali.
+ * 0-26   layang-layang kecil naik, lima syarat digantung satu per satu
+ * 26-46  talinya turun, dua syarat jatuh ke meja
+ * 46-60  pembaca melihat yang jatuh
+ * 60-86  yang kecil digantung di pasak, yang besar mengangkat kelimanya
+ * Benda yang pindah dari tali ke meja atau pasak punya dua gambar, ditukar saat letaknya sama.
+ * Sudut tali harus diam di 13deg (35-41), 10deg (47-66), dan 22deg (71-73) saat pertukaran itu.
+ */
+
+/* Pose akhir */
+.md .g-benang { transform: rotate(-8deg); }
+.md .g-besar { transform: rotate(8deg); }
+.md .g-kecil, .md [class^='g-jatuh'] { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .md.main .g-benang { animation-name: md-benang; }
+  .md.main .g-kecil { animation-name: md-kecil; }
+  .md.main .g-simpan { animation-name: md-simpan; }
+  .md.main .g-besar { animation-name: md-besar; }
+  .md.main .g-lembar-0 { animation-name: md-lembar; }
+  .md.main .g-lembar-1 { animation-name: md-lembar; animation-delay: -0.2s; }
+  .md.main .g-lembar-2 { animation-name: md-lembar; animation-delay: -0.4s; }
+  .md.main .g-lembar-3 { animation-name: md-lembar-3; }
+  .md.main .g-lembar-4 { animation-name: md-lembar-4; }
+  .md.main .g-jatuh-3 { animation-name: md-jatuh-3; }
+  .md.main .g-jatuh-4 { animation-name: md-jatuh-4; }
+  .md.main .g-kepala { animation-name: md-kepala; }
+  .md.main .g-senyum { animation-name: md-senyum; }
+  .md.main .g-kaget { animation-name: md-kaget; }
+}
+
+@keyframes md-benang {
+  0%, 1% { transform: rotate(24deg); }
+  9% { transform: rotate(-5deg); }
+  23%, 27% { transform: rotate(2deg); }
+  35%, 41% { transform: rotate(13deg); }
+  44% { transform: rotate(8deg); }
+  47%, 66% { transform: rotate(10deg); }
+  71%, 73% { transform: rotate(22deg); }
+  81% { transform: rotate(-11deg); }
+  86% { transform: rotate(-7deg); }
+  90% { transform: rotate(-8deg); }
+}
+@keyframes md-kecil {
+  0%, 26% { opacity: 1; transform: none; }
+  29% { transform: rotate(-12deg); }
+  32% { transform: rotate(10deg); }
+  35% { transform: rotate(-8deg); }
+  38%, 61% { opacity: 1; transform: none; }
+  61.1% { opacity: 0; }
+}
+@keyframes md-simpan {
+  0%, 61% { opacity: 0; transform: translate(-5px, -72px) rotate(10deg); }
+  61.1% { opacity: 1; transform: translate(-5px, -72px) rotate(10deg); }
+  66% { opacity: 1; transform: rotate(-6deg); }
+  69% { transform: none; }
+}
+@keyframes md-besar {
+  0%, 61% { transform: translate(210px, -90px) rotate(14deg); }
+  68% { transform: rotate(-10deg); }
+  73% { transform: rotate(-14deg); }
+}
+@keyframes md-lembar {
+  0%, 18% { transform: translate(var(--tangan)) scale(0); }
+  19% { transform: translate(var(--tangan)) scale(0.8); }
+  23% { transform: none; }
+}
+@keyframes md-lembar-3 {
+  0%, 12% { transform: translate(var(--tangan)) scale(0); }
+  13% { transform: translate(var(--tangan)) scale(0.8); }
+  17%, 30% { transform: none; }
+  33% { transform: rotate(9deg); }
+  35%, 36% { opacity: 1; transform: none; }
+  36.1%, 72% { opacity: 0; }
+  72.1% { opacity: 1; }
+}
+@keyframes md-lembar-4 {
+  0%, 10% { transform: translate(var(--tangan)) scale(0); }
+  11% { transform: translate(var(--tangan)) scale(0.8); }
+  15%, 31% { transform: none; }
+  34% { transform: rotate(9deg); }
+  37%, 38% { opacity: 1; transform: none; }
+  38.1%, 72% { opacity: 0; }
+  72.1% { opacity: 1; }
+}
+@keyframes md-jatuh-3 {
+  0%, 36% { opacity: 0; transform: translate(2px, -67px) rotate(-17deg); }
+  36.1% { opacity: 1; transform: translate(2px, -67px) rotate(-17deg); }
+  41%, 50% { opacity: 1; transform: translateX(-12px) rotate(16deg); }
+  52% { transform: translateX(-12px) rotate(6deg); }
+  54%, 67% { transform: translateX(-12px) rotate(16deg); }
+  71%, 72% { opacity: 1; transform: translate(0, -29px) rotate(-8deg); }
+  72.1% { opacity: 0; }
+}
+@keyframes md-jatuh-4 {
+  0%, 38% { opacity: 0; transform: translate(-17px, -97px) rotate(-25deg); }
+  38.1% { opacity: 1; transform: translate(-17px, -97px) rotate(-25deg); }
+  43%, 53% { opacity: 1; transform: rotate(-12deg); }
+  55% { transform: rotate(-2deg); }
+  57%, 67% { transform: rotate(-12deg); }
+  71%, 72% { opacity: 1; transform: translate(-16px, -49px) rotate(-16deg); }
+  72.1% { opacity: 0; }
+}
+@keyframes md-kepala {
+  0%, 2% { transform: rotate(5deg); }
+  10%, 34% { transform: rotate(-4deg); }
+  42%, 66% { transform: rotate(8deg); }
+  81% { transform: rotate(-6deg); }
+  90% { transform: none; }
+}
+@keyframes md-senyum {
+  0%, 39% { opacity: 1; }
+  40%, 76% { opacity: 0; }
+  77% { opacity: 1; }
+}
+@keyframes md-kaget {
+  0%, 39% { opacity: 0; }
+  40%, 76% { opacity: 1; }
+  77% { opacity: 0; }
+}

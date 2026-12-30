@@ -90,6 +90,15 @@ export const daftarBab: InfoBab[] = [
     warnaTeks: '#864bf7',
   },
   {
+    slug: 'model-llm',
+    nomor: 8,
+    judul: 'Model dan LLM',
+    ringkas: 'Beda LLM, model, dan agent, dan kapan model kecil sudah cukup.',
+    jenjang: 'menengah',
+    warna: '#0b86c4',
+    warnaTeks: '#0b74aa',
+  },
+  {
     slug: 'token',
     nomor: 9,
     judul: 'Token',

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { GambarBab } from './muatGambar';
 import type { Blok } from './tipe';
 
@@ -85,65 +85,6 @@ function BlokPrompt({ judul, isi }: { judul: string; isi: string }) {
   );
 }
 
-function BlokBanding({
-  kabur,
-  jelas,
-  alasan,
-}: {
-  kabur: string;
-  jelas: string;
-  alasan: string[];
-}) {
-  const [pilihan, setPilihan] = useState<'kabur' | 'jelas'>('kabur');
-  const panelId = useId();
-  const isKabur = pilihan === 'kabur';
-
-  return (
-    <section className="b-banding" aria-label="Perbandingan perintah kabur dan jelas">
-      <div className="b-banding-alih" role="group" aria-label="Pilih contoh perintah">
-        <button
-          type="button"
-          className="b-banding-tombol"
-          aria-pressed={isKabur}
-          aria-controls={panelId}
-          onClick={() => setPilihan('kabur')}
-        >
-          Kabur
-        </button>
-        <button
-          type="button"
-          className="b-banding-tombol"
-          aria-pressed={!isKabur}
-          aria-controls={panelId}
-          onClick={() => setPilihan('jelas')}
-        >
-          Jelas
-        </button>
-      </div>
-
-      <div id={panelId} className="b-banding-isi">
-        <p className="b-banding-teks">{isKabur ? kabur : jelas}</p>
-        <p className="b-banding-keterangan">
-          {isKabur
-            ? 'Terlalu umum, jadi AI harus menebak banyak hal.'
-            : 'Tujuan, konteks, dan batasannya sudah jelas.'}
-        </p>
-      </div>
-
-      {alasan.length > 0 && (
-        <div className="b-banding-alasan">
-          <p className="b-banding-alasan-judul">Kenapa versi jelas lebih baik:</p>
-          <ul className="b-daftar">
-            {alasan.map((butir, i) => (
-              <li key={i}>{butir}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </section>
-  );
-}
-
 export function KomponenBlok({ blok, gambar }: { blok: Blok; gambar: GambarBab }) {
   switch (blok.jenis) {
     case 'paragraf':
@@ -183,11 +124,6 @@ export function KomponenBlok({ blok, gambar }: { blok: Blok; gambar: GambarBab }
 
     case 'prompt':
       return <BlokPrompt judul={blok.judul} isi={blok.isi} />;
-
-    case 'banding':
-      return (
-        <BlokBanding kabur={blok.kabur} jelas={blok.jelas} alasan={blok.alasan} />
-      );
 
     case 'catatan':
       return (
