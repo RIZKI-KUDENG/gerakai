@@ -46,7 +46,7 @@ export const daftarBab: InfoBab[] = [
     slug: 'web-sederhana',
     nomor: 5,
     judul: 'Praktik membuat web sederhana',
-    ringkas: 'Dari catatan ide sampai halaman yang bisa dibuka orang lain.',
+    ringkas: 'Dari catatan ide sampai halaman yang terbuka di browsermu.',
     warna: '#2f6bff',
     warnaTeks: '#2e67f3',
   },

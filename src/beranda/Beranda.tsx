@@ -58,7 +58,6 @@ export function Beranda() {
 
       <h2>Tujuh bab, dibaca berurutan</h2>
       <DaftarBab />
-      <p className="kabar">Isi tiap bab masih disiapkan.</p>
     </main>
   );
 }
