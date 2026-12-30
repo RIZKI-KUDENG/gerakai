@@ -9,7 +9,7 @@ export default function HubungkanAplikasiKail() {
     <CeritaLepas
       kelas="hi"
       tinggi={420}
-      label="Sebuah pesan asing mengeluarkan kail yang menyangkut layang-layang dan menyeretnya bersama daftar nomor anggota. Portal turun dan menahannya. Tangan yang memegang benang menarik layang-layang kembali, dan pesan asing itu dicoret."
+      label="Sebuah pesan asing mengeluarkan kail yang menyangkut layang-layang dan menyeretnya bersama daftar nomor anggota. Palang jatuh, dan daftar itu tertahan di sisinya. Tangan yang memegang benang menarik layang-layang kembali, dan pesan asing itu dicoret."
       langkah={[
         { judul: 'Pesan asing', teks: 'Ada suruhan nyelip.' },
         { judul: 'AI terkecoh', teks: 'Nomornya dibawa.' },
@@ -62,14 +62,15 @@ export default function HubungkanAplikasiKail() {
           <path className="ikon" d="M-300-60V-34q0 12-11 12t-11-11l7 5" />
         </g>
       </g>
-      <path className="bangku" d="M452 382V232" />
-      <path className="surat benda" d="M434 340H470V382H434Z" />
-      <g transform="translate(452 250)">
-        <g className="g-portal">
-          <path className="surat aksen" d="M16-13H-206V13H16Z" />
-          <path className="ikon putih" d="M-30-6-42 6M-80-6-92 6M-130-6-142 6M-180-6-192 6" />
-        </g>
+      {/* Palang jatuh di antara dua tiang, jadi sisinya benar-benar menghalangi */}
+      <g className="g-portal">
+        <path className="surat aksen" d="M482 40H514V380H482Z" />
+        <path
+          className="ikon putih"
+          d="M491 88 505 74M491 158 505 144M491 228 505 214M491 298 505 284M491 368 505 354"
+        />
       </g>
+      <path className="bangku" d="M480 0V382M516 0V382" />
       <g transform="translate(54 330)">
         <g className="g-tangan">
           <path className="benang" d="M-6 0Q-34 10-40 44" />

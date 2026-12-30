@@ -16,7 +16,8 @@ export default function HubungkanAplikasiKurir() {
         { judul: 'Mengalir', teks: 'Satu lubang saja.' },
       ]}
     >
-      <path className="dinding" d="M0 0H680V420H0Z" />
+      <path className="dinding" d="M0 0H680V388H0Z" />
+      <path className="kayu" d="M0 388H680V420H0Z" />
       <path
         className="surat benda"
         d="M46 40H172Q184 40 184 52V368Q184 380 172 380H46Q34 380 34 368V52Q34 40 46 40Z"

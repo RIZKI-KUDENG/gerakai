@@ -5,25 +5,22 @@ const bab: Bab = {
   nomor: 4,
   judul: 'Praktik edit video',
   ringkas: 'Buat video pendek dari naskah sampai revisi, dengan AI membantu di tiap tahap.',
-  menitBaca: 5,
+  menitBaca: 4,
   isi: [
     {
       jenis: 'paragraf',
-      teks: 'Jangan berharap satu perintah langsung menghasilkan video yang pas. Ada alat yang bisa membuat klip dari teks, tapi video yang bercerita tentang usahamu atau acaramu butuh bahan asli dan pilihanmu. AI berguna sebagai asisten di tiap tahap.',
-    },
-    {
-      jenis: 'cerita',
-      teks: 'Penulis panduan ini pernah membuat video peluncuran sebuah aplikasi pelabuhan. Ada naskah, suara buatan AI, serta ratusan foto dan video sebagai bahan. Videonya melewati beberapa kali revisi.',
-    },
-    {
-      jenis: 'paragraf',
-      teks: 'Untuk latihan, ambil yang kecil: video 30 sampai 60 detik. Misalnya mengenalkan warung, atau merangkum acara keluarga. Kamu butuh ponsel dan satu aplikasi edit video. Pakai aplikasi apa saja yang sudah kamu punya.',
+      teks: 'Mulai dari video 30 sampai 60 detik, misalnya mengenalkan warung. AI membantu di tiap tahap, tapi bahan asli dan pilihannya tetap darimu.',
     },
     { jenis: 'subjudul', teks: '1. Naskah' },
     {
       jenis: 'istilah',
       kata: 'Naskah',
-      arti: 'Tulisan berisi apa yang akan diucapkan dan apa yang terlihat di layar.',
+      arti: 'Tulisan berisi apa yang diucapkan dan apa yang terlihat.',
+    },
+    { jenis: 'adegan', nama: 'edit-video-naskah' },
+    {
+      jenis: 'paragraf',
+      teks: 'Baca keras sambil melihat jam. Memotong naskah jauh lebih gampang daripada memotong video yang sudah jadi.',
     },
     {
       jenis: 'prompt',
@@ -33,78 +30,110 @@ Fakta yang boleh dipakai hanya ini: [tulis faktanya].
 Buat tabel: nomor adegan, lama dalam detik, gambar yang tampil, kalimat yang diucapkan. Kalimatnya pendek dan enak dibaca keras. Jangan menambah klaim yang tidak ada di faktaku.`,
     },
     {
-      jenis: 'paragraf',
-      teks: 'Baca naskahnya dengan suara keras sambil melihat jam. Kalimat yang membuatmu tersandung perlu diganti. Kalau kepanjangan, potong sekarang. Memotong naskah jauh lebih gampang daripada memotong video yang sudah disusun.',
-    },
-    { jenis: 'subjudul', teks: 'Contoh isi naskah' },
-    {
-      jenis: 'paragraf',
-      teks: 'Supaya terbayang, ini potongan naskah untuk video warung soto karangan.',
-    },
-    {
-      jenis: 'daftar',
-      butir: [
-        'Adegan 1, 5 detik. Gambar: kuah mengepul. Suara: "Lapar pagi-pagi?"',
-        'Adegan 2, 8 detik. Gambar: tangan menuang kuah ke mangkuk. Suara: "Soto ayam kami dimasak sejak subuh."',
-        'Adegan 3, 6 detik. Gambar: papan nama warung. Suara: "Mampir, di sebelah pos ronda."',
+      jenis: 'urut',
+      judul: 'Susun videonya, lalu lihat penontonnya',
+      gambar: 'edit-video-layar',
+      awal: 'Layarnya masih kosong. Ketuk potongan yang mau tampil duluan.',
+      potongan: [
+        {
+          nama: 'Papan nama',
+          isi: '"Mampir, di sebelah pos ronda."',
+          akibat: 'Penonton tahu tempatnya.',
+        },
+        {
+          nama: 'Kuah mengepul',
+          isi: '"Lapar pagi-pagi?"',
+          akibat: 'Penonton mulai menelan ludah.',
+        },
+        {
+          nama: 'Tuang kuah',
+          isi: '"Soto ayam kami dimasak sejak subuh."',
+          akibat: 'Penonton tahu apa yang dijual.',
+        },
       ],
+      selesai: {
+        '120': 'Lapar dulu, baru alamatnya. Penonton tahu harus ke mana.',
+        '210': 'Sapaan "Lapar?" baru muncul setelah sotonya lewat.',
+        '012': 'Alamatnya lewat duluan. Penonton bertanya: tadi di mana?',
+        '021': 'Diajak mampir duluan. Penonton bertanya: ini warung apa?',
+        '102': 'Diajak mampir sebelum melihat soto. Akhirnya lupa alamat.',
+        '201': 'Sapaan "Lapar?" jadi penutup. Penonton menunggu lanjutannya.',
+      },
     },
     {
-      jenis: 'paragraf',
-      teks: 'Tiap baris punya satu gambar dan satu kalimat. Kalau satu adegan butuh dua kalimat panjang, pecah jadi dua adegan. Lihat juga apakah gambarnya bisa kamu ambil sendiri. Kalau AI menulis "rekaman dari udara" dan kamu tidak punya alatnya, minta diganti.',
+      jenis: 'rincian',
+      judul: 'Kalau adegannya terasa penuh',
+      teks: [
+        'Tiap adegan cukup satu gambar dan satu kalimat. Kalau butuh dua kalimat panjang, pecah jadi dua adegan.',
+        'Kalau AI menulis "rekaman dari udara" dan kamu tidak punya alatnya, minta diganti.',
+      ],
     },
     { jenis: 'subjudul', teks: '2. Suara' },
     {
-      jenis: 'paragraf',
-      teks: 'Kamu bisa merekam suara sendiri atau memakai suara buatan AI.',
-    },
-    {
       jenis: 'istilah',
       kata: 'Voice over',
-      arti: 'Suara narasi yang diputar di atas gambar. Pembicaranya tidak harus terlihat.',
+      arti: 'Suara narasi di atas gambar. Pembicaranya tidak harus terlihat.',
     },
+    { jenis: 'adegan', nama: 'edit-video-suara' },
     {
       jenis: 'paragraf',
-      teks: 'Kalau memakai suara AI, dengarkan sampai habis. Nama orang, nama tempat, singkatan, dan angka sering dibaca aneh. Akali dengan menulisnya seperti cara diucapkan, misalnya "er te lima" untuk "RT 5". Jangan meniru suara orang lain tanpa izin.',
+      teks: 'Rekam sendiri atau pakai suara AI. Dengarkan sampai habis, terutama nama dan angka. Jangan meniru suara orang lain tanpa izin.',
     },
     { jenis: 'subjudul', teks: '3. Kumpulkan bahan' },
-    {
-      jenis: 'paragraf',
-      teks: 'Buat daftar gambar yang dibutuhkan dari tabel naskah, lalu potret atau rekam yang belum ada. Kumpulkan semuanya dalam satu folder. Beri nama sesuai nomor adegan, misalnya "03-dapur". Ini menghemat banyak waktu saat menyusun.',
-    },
     {
       jenis: 'prompt',
       judul: 'Daftar gambar yang harus diambil',
       isi: `Ini naskah videoku: [tempel naskah].
 Buat daftar foto dan rekaman yang perlu aku ambil dengan ponsel, urut per adegan. Untuk tiap bahan, beri saran sudut pengambilan yang mudah dilakukan orang biasa.`,
     },
+    { jenis: 'subjudul', teks: '4. Susun lapis demi lapis' },
+    {
+      jenis: 'racik',
+      judul: 'Tambahkan lapisannya',
+      gambar: 'edit-video-lapis',
+      sisa: 'Lapisannya belum lengkap. Mulai dari suara lebih gampang.',
+      awal: 'Detik 1 sampai 5.',
+      bahan: [
+        {
+          nama: 'Suara',
+          isi: 'Terdengar: "Lapar pagi-pagi?"',
+          akibat: 'Suara jadi patokan panjang adegan.',
+        },
+        {
+          nama: 'Gambar',
+          isi: 'Terlihat: kuah soto mengepul.',
+          akibat: 'Gambarnya cocok dengan kalimatnya.',
+        },
+        {
+          nama: 'Teks',
+          isi: 'Tertulis: "Soto ayam, buka jam 6".',
+          akibat: 'Yang menonton tanpa suara tetap paham.',
+        },
+        {
+          nama: 'Musik',
+          isi: 'Musik pelan di belakang.',
+          akibat: 'Kecilkan sampai narasinya tetap jelas.',
+        },
+      ],
+      lengkap: 'Empat lapis untuk lima detik. Berikutnya tinggal mengulang.',
+    },
     {
       jenis: 'catatan',
       teks: 'Minta izin sebelum menampilkan wajah orang, apalagi anak-anak. Pakai musik yang memang boleh kamu pakai.',
     },
-    { jenis: 'subjudul', teks: '4. Susun' },
     {
-      jenis: 'langkah',
-      butir: [
-        { judul: 'Pasang suara', teks: 'Masukkan voice over lebih dulu. Suara jadi patokan panjang tiap adegan.' },
-        { judul: 'Tempel gambar', teks: 'Taruh foto atau rekaman di atas kalimat yang cocok.' },
-        { judul: 'Tambah teks', teks: 'Tulis kata kunci di layar. Banyak orang menonton tanpa suara.' },
-        { judul: 'Musik terakhir', teks: 'Kecilkan sampai kalimat narasi tetap jelas.' },
+      jenis: 'rincian',
+      judul: 'Bingung mencari tombol atau bahan?',
+      teks: [
+        'Tanya AI dengan menyebut nama aplikasimu dan apa yang mau kamu lakukan. Jawabannya bisa mengacu ke tampilan lama. Kalau menunya tidak ada, kirim tangkapan layar.',
+        'Beri nama tiap foto dan rekaman sesuai nomor adegannya, misalnya "03-dapur".',
       ],
     },
+    { jenis: 'subjudul', teks: '5. Tonton, lalu revisi' },
+    { jenis: 'adegan', nama: 'edit-video-tonton' },
     {
       jenis: 'paragraf',
-      teks: 'Bingung mencari tombol? Tanya AI dengan menyebut nama aplikasimu dan apa yang mau kamu lakukan. Jawabannya bisa mengacu ke tampilan lama. Kalau menu yang disebut tidak ada, kirim tangkapan layar dan bilang menunya tidak ketemu.',
-    },
-    { jenis: 'subjudul', teks: '5. Tonton ulang' },
-    {
-      jenis: 'paragraf',
-      teks: 'Tonton dari awal tanpa berhenti, di ponsel, seperti penonton biasa. Setelah itu tonton lagi dan catat tiap masalah beserta detiknya. Coba juga tonton tanpa suara. Kalau bisa, minta satu orang lain menonton dan tanya apa yang ia tangkap.',
-    },
-    { jenis: 'subjudul', teks: '6. Revisi' },
-    {
-      jenis: 'paragraf',
-      teks: 'AI biasanya tidak melihat hasil editanmu, jadi ceritakan masalahnya dengan jelas. Perbaiki yang paling mengganggu dulu, lalu tonton lagi. Beberapa putaran itu wajar.',
+      teks: 'Tonton di ponsel seperti penonton biasa, lalu catat masalah beserta detiknya. AI biasanya tidak melihat hasil editanmu, jadi ceritakan. Beberapa putaran itu wajar.',
     },
     {
       jenis: 'prompt',
@@ -112,20 +141,19 @@ Buat daftar foto dan rekaman yang perlu aku ambil dengan ponsel, urut per adegan
       isi: `Ini catatanku setelah menonton videoku: [tempel catatan beserta detiknya].
 Urutkan dari yang paling mengganggu penonton. Untuk tiap masalah, sarankan perbaikan yang bisa kulakukan di [nama aplikasi edit].`,
     },
-    { jenis: 'subjudul', teks: 'Daftar cek sebelum video dibagikan' },
+    {
+      jenis: 'cerita',
+      teks: 'Penulis panduan ini pernah membuat video peluncuran sebuah aplikasi pelabuhan. Ada naskah, suara buatan AI, serta ratusan foto dan video sebagai bahan. Videonya melewati beberapa kali revisi.',
+    },
+    { jenis: 'subjudul', teks: 'Cek sebelum dibagikan' },
     {
       jenis: 'daftar',
       butir: [
-        'Nama, tanggal, alamat, dan angka di layar sudah benar.',
-        'Teks tidak tertutup tombol aplikasi tempat video akan diunggah.',
-        'Tidak ada data pribadi yang ikut terekam, seperti pelat nomor atau isi layar ponsel.',
+        'Nama, tanggal, alamat, dan angkanya benar.',
+        'Tidak ada pelat nomor atau isi layar ponsel yang ikut terekam.',
         'Semua orang yang tampil sudah mengizinkan.',
-        'Ukuran video cocok, tegak untuk status ponsel atau mendatar untuk layar lebar.',
+        'Tegak untuk status ponsel, mendatar untuk layar lebar. Tentukan sebelum memotret.',
       ],
-    },
-    {
-      jenis: 'paragraf',
-      teks: 'Tentukan ukuran tegak atau mendatar sejak sebelum memotret. Mengubahnya di akhir sering membuat bagian penting terpotong.',
     },
     {
       jenis: 'latihan',
@@ -136,7 +164,8 @@ Urutkan dari yang paling mengganggu penonton. Untuk tiap masalah, sarankan perba
         'Ikuti urutan: suara, gambar, teks, musik.',
         'Tonton ulang dan lakukan minimal satu revisi.',
       ],
-      contoh: 'Topik: tanaman di teras. Adegan 1 (7 detik) foto seluruh teras, adegan 2 sampai 4 foto dekat tiap tanaman, adegan 5 rekaman sedang menyiram. Revisi: teks di detik 12 terlalu kecil, jadi diperbesar.',
+      contoh:
+        'Topik: tanaman di teras. Adegan 1 (7 detik) foto seluruh teras, adegan 2 sampai 4 foto dekat tiap tanaman, adegan 5 rekaman sedang menyiram. Revisi: teks di detik 12 terlalu kecil, jadi diperbesar.',
     },
   ],
 };

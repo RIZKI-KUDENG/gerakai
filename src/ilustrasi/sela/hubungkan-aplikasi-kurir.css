@@ -1,7 +1,7 @@
 /*
  * Ponsel berdiri seperti stopkontak dinding, dari depan; tangan datang dari bawah.
  * 0-33 tangan mengantar dua kertas satu per satu.
- * 33-66 tangan mengambil colokan toska dan memasangnya di lubang tengah.
+ * 33-66 tangan mengambil colokan toska di meja dan memasangnya di lubang tengah.
  * 66-100 kertas kuning mengalir lewat kabel tanpa tangan; dua lubang lain tetap kosong.
  */
 
@@ -31,8 +31,7 @@
   18% { transform: none; }
   24% { transform: translate(290px, -30px); }
   25% { transform: translate(290px, -30px); }
-  31% { transform: translate(40px, 20px); }
-  40% { transform: translate(72px, 194px); }
+  33%, 36% { transform: translate(102px, 104px); }
   48% { transform: translate(24px, -46px); }
   50% { transform: translate(24px, -46px); }
   56% { transform: translate(-11px, -46px); }
@@ -49,7 +48,7 @@
   25.5% { transform: translate(332px, -140px) scale(0); }
 }
 @keyframes hk-colok {
-  0%, 40% { transform: translate(80px, 240px); }
+  0%, 36% { transform: translate(110px, 150px); }
   48%, 50% { transform: translate(32px, 0); }
   56% { transform: translate(-3px, 0); }
   58% { transform: none; }

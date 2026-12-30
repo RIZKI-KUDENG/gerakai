@@ -153,16 +153,29 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagia
 | Bab | Pose | Tangan dekat | Yang bergerak khas | Warna bab pada |
 | --- | --- | --- | --- | --- |
 | Beranda (`hl`) | duduk | kopi | huruf bertukar | tidak ada |
-| 1 `ai-itu-apa` (`ai`) | duduk | kopi | angka berbalik | surat pertanyaan |
+| 1 `ai-itu-apa` (`ai`) | duduk di balik meja warung mi | menukar sendok dengan sumpit | sendok dari tumpukan contoh tertinggi jatuh ke mi | kartu sumpit |
+| 1 sela `dapur` (`ad`) | tanpa tokoh, penampang warung | tidak ada | loket lalu pintu dibuka, layang-layang makin jauh | kertas pesanan |
+| 1 sela `peta` (`ap`) | tanpa tokoh, peta dari atas | tidak ada | rute berhenti di sungai, lalu memutar lewat jembatan | penanda posisi pembaca |
 | 2 `cara-menyuruh-ai` (`mj`) | setengah badan di kios jahit | memberi pesanan, memegang pita ukur, lalu jempol | baju menelan badan, lalu mengecil sampai pas | surat pesanan dan pita ukur |
 | 2 sela `bahan` (`mb`) | close-up tangan | menempel baris | kartu terisi dan berbalik | surat perintah |
 | 2 sela `tanya` (`mt`) | close-up tangan | memegang benang | kertas naik turun di benang | surat jawaban |
 | 2 sela `percakapan` (`mp`) | close-up tangan | menyodorkan koreksi, lalu jempol | baris bertukar, kertas memendek | catatan koreksi |
-| 3 `workflow-dasar` (`wd`) | duduk | kopi | bendera dicoret lalu dicentang | surat rencana |
+| 3 `workflow-dasar` (`wd`) | setengah badan di balik meja ruang tamu | mengangkat rencana | menara piring runtuh, lalu empat kali angkut | surat rencana |
+| 3 sela `kulkas` (`wk`) | close-up tangan | mencabut dan menempel kertas | kertas menempel di pintu kulkas | catatan pantangan |
+| 3 sela `timbang` (`wt`) | tanpa tokoh | tidak ada | lengan timbangan jatuh, lalu rata | telur pengganti |
 | 4 `edit-video` (`ev`) | berdiri | papan adegan, diketuk | potongan film bertukar tempat | bunga di dalam film |
+| 4 sela `naskah` (`en`) | wajah dari dekat, membaca keras | tidak ada | pita naskah digunting di batas waktu | penanda dan batas waktu |
+| 4 sela `suara` (`es`) | wajah dari dekat, memakai penyuara telinga | tidak ada | gelombang patah menjadi tiga bukit | bilah kemajuan |
+| 4 sela `tonton` (`et`) | close-up tangan | memegang ponsel | bilah aplikasi menutup tulisan, tulisan ditarik naik | bilah kemajuan |
 | 5 `web-sederhana` (`ws`) | di balik pagar, lalu melongok dari lubang halaman | memegang benang | bagian halaman dipasang, potongan jam menutup lubang | tombol halaman |
+| 5 sela `simpan` (`sw`) | close-up tangan | membalik label akhiran file | mesin fotokopi mengeluarkan kode, lalu halaman | label .html |
+| 5 sela `lebar` (`sl`) | tanpa tokoh | tidak ada | tepi jendela menutup seperti gorden, isi menjadi satu kolom | tombol halaman |
 | 6 `hubungkan-aplikasi` (`ha`) | berdiri | telapak menahan, lalu jempol | pesan meluncur, tertahan jepitan, masuk ponsel | surat persetujuan |
+| 6 sela `kurir` (`hk`) | close-up tangan | mengantar kertas, lalu mencolokkan | kertas mengalir di kabel | colokan |
+| 6 sela `kail` (`hi`) | close-up tangan | menarik benang | layang-layang terseret, daftar membentur palang, lalu pulang | palang |
 | 7 `kalau-ai-salah` (`ks`) | berdiri, badan condong | menarik benang | benang kusut digulung lalu diulur lagi | gulungan benang |
+| 7 sela `iuran` (`ki`) | close-up tangan | memasangkan amplop, lalu mencoret | amplop mengisi baris, satu baris tetap kosong | alat coret |
+| 7 sela `ralat` (`kr`) | tanpa tokoh | tidak ada | surat ralat mampir ke tiga rumah, jarum jam berputar | surat ralat |
 
 ### Struktur grup
 Urutan di berkas menentukan yang di depan:
@@ -292,7 +305,7 @@ Batas gambar berlaku untuk tiap adegan, bukan untuk jumlah adegan dalam satu hal
 | Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 4 1,9; bab 5 2,0; bab 6 2,0; bab 7 2,0 kB |
 | Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`, `potongan`), sekali per halaman | 5,5 kB | 5,0 kB; ditambah `pilih` 0,4, `urut` 0,5, `setuju` 0,5 bila dipakai |
 | Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,6 sampai 1,8; interaktif 0,7 sampai 1,0 kB |
-| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 30 kB | bab 2 28,5 kB |
+| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 30 kB | bab 2 28,5; bab 3 25,5; bab 4 28,3; bab 6 26,8 kB |
 | Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 18; bab 4 27; bab 5 19; bab 6 30; bab 7 28; sela 15 sampai 19; interaktif 12 sampai 33 |
 | Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 46; bab 4 53; bab 5 46; bab 6 53; bab 7 47; sela 33 sampai 34; interaktif 29 sampai 56 |
 | Adegan yang bergerak bersamaan | 1 | 1 |

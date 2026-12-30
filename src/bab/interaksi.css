@@ -119,16 +119,18 @@
   cursor: pointer;
 }
 
-.b-racik button:disabled {
-  border-color: var(--tinta-lembut);
-  border-style: dashed;
-  color: var(--tinta-lembut);
-  cursor: default;
-}
-
 .b-racik button[aria-pressed='true'] {
   background: var(--tinta);
   color: #fff;
+}
+
+/* Sesudah aria-pressed supaya tombol yang terkunci tidak tetap gelap */
+.b-racik button:disabled {
+  border-color: var(--tinta-lembut);
+  border-style: dashed;
+  background: #fff;
+  color: var(--tinta-lembut);
+  cursor: default;
 }
 
 /* Kata samar di dalam kalimat */
