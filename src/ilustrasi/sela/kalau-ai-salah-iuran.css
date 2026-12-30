@@ -1,0 +1,86 @@
+/* Sela "Hitung ulang sendiri": amplop iuran dipasangkan satu per satu ke nama di daftar. */
+
+/* Pose akhir */
+.ki .g-salah { opacity: 0; }
+.ki .g-tangan { transform: translate(480px, 210px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ki.main .g-salah { animation-name: ki-salah; }
+  .ki.main .g-benar { animation-name: ki-benar; }
+  .ki.main .g-amplop-1 { animation-name: ki-amplop-1; }
+  .ki.main .g-amplop-2 { animation-name: ki-amplop-2; }
+  .ki.main .g-amplop-3 { animation-name: ki-amplop-3; }
+  .ki.main .g-amplop-4 { animation-name: ki-amplop-4; }
+  .ki.main .g-amplop-5 { animation-name: ki-amplop-5; }
+  .ki.main .g-kosong { animation-name: ki-kosong; }
+  .ki.main .g-tangan { animation-name: ki-tangan; }
+  .ki.main .g-coret { animation-name: ki-coret; }
+  .ki.main .g-layang { animation-name: ki-layang; }
+  .ki.main .g-benang { animation-name: ki-benang; }
+}
+
+@keyframes ki-salah {
+  0%, 80% { opacity: 1; }
+  81% { opacity: 0; }
+}
+@keyframes ki-benar {
+  0%, 81% { transform: scale(0); }
+  85% { transform: scale(1.2); }
+  88% { transform: none; }
+}
+@keyframes ki-amplop-1 {
+  0%, 20% { transform: translate(264px, 240px) scale(0); }
+  22% { transform: translate(240px, 180px) scale(1); }
+  26% { transform: none; }
+}
+@keyframes ki-amplop-2 {
+  0%, 24% { transform: translate(264px, 190px) scale(0); }
+  26% { transform: translate(240px, 130px) scale(1); }
+  30% { transform: none; }
+}
+@keyframes ki-amplop-3 {
+  0%, 28% { transform: translate(264px, 140px) scale(0); }
+  30% { transform: translate(240px, 80px) scale(1); }
+  34% { transform: none; }
+}
+@keyframes ki-amplop-4 {
+  0%, 32% { transform: translate(264px, 90px) scale(0); }
+  34% { transform: translate(240px, 30px) scale(1); }
+  38% { transform: none; }
+}
+@keyframes ki-amplop-5 {
+  0%, 38% { transform: translate(264px, -10px) scale(0); }
+  40% { transform: translate(240px, -70px) scale(1); }
+  45% { transform: none; }
+}
+@keyframes ki-kosong {
+  0%, 46% { transform: scale(0); }
+  50% { transform: scale(1.15); }
+  53% { transform: none; }
+}
+@keyframes ki-tangan {
+  0%, 56% { transform: translate(480px, 210px); }
+  63%, 65% { transform: translate(-206px, 0); }
+  74% { transform: none; }
+  82% { transform: translate(480px, 210px); }
+}
+@keyframes ki-coret {
+  0%, 65% { transform: scaleX(0); }
+  74% { transform: none; }
+}
+@keyframes ki-layang {
+  0%, 3% { transform: none; }
+  7% { transform: scale(1.12); }
+  11% { transform: rotate(-8deg); }
+  16%, 50% { transform: none; }
+  54% { transform: rotate(16deg); }
+  60%, 82% { transform: rotate(12deg); }
+  88% { transform: none; }
+}
+@keyframes ki-benang {
+  0%, 3% { transform: none; }
+  8% { transform: scaleY(1.3); }
+  14%, 50% { transform: none; }
+  54%, 82% { transform: scaleY(0.6); }
+  90% { transform: none; }
+}

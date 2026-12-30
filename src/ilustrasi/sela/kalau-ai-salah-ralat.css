@@ -1,0 +1,86 @@
+/* Sela "Kalau sudah telanjur terkirim": surat ralat menyusul ke tiga rumah di gang. */
+
+/* Pose akhir */
+.kr .g-jarum-1, .kr .g-jarum-2, .kr .g-jarum-3 { transform: rotate(270deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .kr.main .g-layang { animation-name: kr-layang; }
+  .kr.main .g-sebar-1 { animation-name: kr-sebar-1; }
+  .kr.main .g-sebar-2 { animation-name: kr-sebar-2; }
+  .kr.main .g-sebar-3 { animation-name: kr-sebar-3; }
+  .kr.main .g-ralat { animation-name: kr-ralat; }
+  .kr.main .g-jarum-1 { animation-name: kr-jarum-1; }
+  .kr.main .g-jarum-2 { animation-name: kr-jarum-2; }
+  .kr.main .g-jarum-3 { animation-name: kr-jarum-3; }
+  .kr.main .g-lampu-1 { animation-name: kr-lampu-1; }
+  .kr.main .g-lampu-2 { animation-name: kr-lampu-2; }
+  .kr.main .g-lampu-3 { animation-name: kr-lampu-3; }
+  .kr.main .g-benang { animation-name: kr-benang; }
+}
+
+@keyframes kr-layang {
+  0%, 2% { transform: none; }
+  6% { transform: scale(1.15); }
+  10% { transform: none; }
+  14% { transform: scale(1.15); }
+  18% { transform: none; }
+  22% { transform: scale(1.15); }
+  27% { transform: none; }
+  38% { transform: rotate(20deg); }
+  46%, 88% { transform: rotate(14deg); }
+  94% { transform: none; }
+}
+@keyframes kr-sebar-1 {
+  0%, 5% { transform: translate(-36px, -210px) scale(0); }
+  14% { transform: none; }
+}
+@keyframes kr-sebar-2 {
+  0%, 13% { transform: translate(-246px, -210px) scale(0); }
+  22% { transform: none; }
+}
+@keyframes kr-sebar-3 {
+  0%, 21% { transform: translate(-456px, -210px) scale(0); }
+  30% { transform: none; }
+}
+@keyframes kr-ralat {
+  0%, 38% { transform: translateX(-690px); }
+  48%, 53% { transform: translateX(-496px); }
+  61%, 66% { transform: translateX(-286px); }
+  74%, 79% { transform: translateX(-76px); }
+  88% { transform: none; }
+}
+@keyframes kr-jarum-1 {
+  0%, 48% { transform: rotate(210deg); }
+  53% { transform: rotate(276deg); }
+  55% { transform: rotate(270deg); }
+}
+@keyframes kr-jarum-2 {
+  0%, 61% { transform: rotate(210deg); }
+  66% { transform: rotate(276deg); }
+  68% { transform: rotate(270deg); }
+}
+@keyframes kr-jarum-3 {
+  0%, 74% { transform: rotate(210deg); }
+  79% { transform: rotate(276deg); }
+  81% { transform: rotate(270deg); }
+}
+@keyframes kr-lampu-1 {
+  0%, 53% { transform: scale(1, 0); }
+  57% { transform: none; }
+}
+@keyframes kr-lampu-2 {
+  0%, 66% { transform: scale(1, 0); }
+  70% { transform: none; }
+}
+@keyframes kr-lampu-3 {
+  0%, 79% { transform: scale(1, 0); }
+  83% { transform: none; }
+}
+@keyframes kr-benang {
+  0%, 2% { transform: none; }
+  8% { transform: scaleY(1.4); }
+  24% { transform: scaleY(0.8); }
+  32%, 90% { transform: none; }
+  94% { transform: scaleY(1.4); }
+  97% { transform: none; }
+}
