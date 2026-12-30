@@ -1,3 +1,4 @@
+import { Navigasi } from '../komponen/Navigasi';
 import { CeritaHalo } from './CeritaHalo';
 import { DaftarBab } from './DaftarBab';
 import { KreditPembuat } from '../komponen/KreditPembuat';
@@ -5,7 +6,7 @@ import { KreditPembuat } from '../komponen/KreditPembuat';
 export function Beranda() {
   return (
     <main>
-      <p className="nama">GerakAI</p>
+      <Navigasi />
       <h1>
         <span>Kerja bareng AI,</span> <span>kamu yang pegang benangnya</span>
       </h1>

@@ -1,3 +1,4 @@
+import { Navigasi } from '../komponen/Navigasi';
 import { useEffect, useState, type ComponentType } from 'react';
 import { KreditPembuat } from '../komponen/KreditPembuat';
 import { KomponenBlok } from './KomponenBlok';
@@ -82,12 +83,7 @@ export function HalamanBab({ slug }: { slug: string }) {
         Langsung ke isi bab
       </a>
 
-      <header className="kepala-situs">
-        <a className="tautan-depan" href="/">
-          <span aria-hidden="true">←</span>
-          <span>GerakAI</span>
-        </a>
-      </header>
+      <Navigasi slug={slug} />
 
       <main id="isi-bab" tabIndex={-1}>
         <article className="artikel-bab">
