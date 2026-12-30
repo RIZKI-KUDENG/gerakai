@@ -64,7 +64,8 @@ export function HalamanBab({ slug }: { slug: string }) {
 
       <header className="kepala-situs">
         <a className="tautan-depan" href="/">
-          <span aria-hidden="true">← </span>GerakAI
+          <span aria-hidden="true">←</span>
+          <span>GerakAI</span>
         </a>
       </header>
 

@@ -76,6 +76,7 @@ body {
 .tautan-depan {
   display: inline-flex;
   align-items: center;
+  gap: 0.45rem;
   min-height: 2.75rem;
   color: var(--tinta);
   font-weight: 700;
@@ -236,8 +237,7 @@ h1 {
 
 .b-istilah {
   max-width: 36em;
-  padding: 1rem 0 1rem 1.25rem;
-  border-left: 3px solid var(--aksen);
+  padding: 0;
 }
 
 .b-istilah dt {
@@ -380,9 +380,10 @@ h1 {
 
 .b-catatan {
   max-width: 36em;
-  padding: 0.95rem 1.25rem;
-  background: var(--latar-halus);
-  border-left: 3px solid var(--aksen);
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--garis);
+  border-bottom: 1px solid var(--garis);
+  color: var(--tinta);
   text-wrap: pretty;
 }
 
@@ -390,8 +391,8 @@ h1 {
 
 .b-cerita {
   max-width: 36em;
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 2px solid var(--garis);
+  padding: 0.1rem 0 0.1rem 1.5rem;
+  font-style: italic;
   color: var(--tinta-lembut);
   text-wrap: pretty;
 }

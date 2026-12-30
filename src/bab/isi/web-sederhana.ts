@@ -44,17 +44,14 @@ Syarat: semua tampilan ada di dalam file itu, tanpa gambar atau alat dari luar. 
       teks: 'Buat folder baru bernama "undangan". Salin seluruh kode dari jawaban AI. Biasanya ada tombol salin di pojok kotak kode. Lalu ikuti sesuai komputermu.',
     },
     {
-      jenis: 'langkah',
-      butir: [
-        {
-          judul: 'Windows',
-          teks: 'Buka Notepad, tempel kodenya, pilih Save As. Pilih folder "undangan", ketik nama index.html, ubah "Save as type" menjadi "All files", lalu simpan.',
-        },
-        {
-          judul: 'Mac',
-          teks: 'Buka TextEdit dan buat dokumen baru. Pilih menu Format, lalu Make Plain Text. Tempel kodenya, simpan di folder "undangan" dengan nama index.html. Kalau ditanya soal akhiran, pilih memakai .html.',
-        },
-      ],
+      jenis: 'istilah',
+      kata: 'Windows',
+      arti: 'Buka Notepad, tempel kodenya, pilih Save As. Pilih folder "undangan", ketik nama index.html, ubah "Save as type" menjadi "All files", lalu simpan.',
+    },
+    {
+      jenis: 'istilah',
+      kata: 'Mac',
+      arti: 'Buka TextEdit dan buat dokumen baru. Pilih menu Format, lalu Make Plain Text. Tempel kodenya, simpan di folder "undangan" dengan nama index.html. Kalau ditanya soal akhiran, pilih memakai .html.',
     },
     {
       jenis: 'catatan',
