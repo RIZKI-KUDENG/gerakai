@@ -1,5 +1,6 @@
 import { CeritaHalo } from './CeritaHalo';
 import { DaftarBab } from './DaftarBab';
+import { KreditPembuat } from '../komponen/KreditPembuat';
 
 export function Beranda() {
   return (
@@ -17,6 +18,8 @@ export function Beranda() {
 
       <h2>Tujuh bab, dibaca berurutan</h2>
       <DaftarBab />
+
+      <KreditPembuat />
     </main>
   );
 }
