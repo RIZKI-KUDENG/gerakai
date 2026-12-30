@@ -4,69 +4,75 @@ const bab: Bab = {
   slug: 'workflow-dasar',
   nomor: 3,
   judul: 'Workflow dasar',
-  ringkas: 'Rencanakan, kerjakan, periksa, perbaiki. Satu contoh dari awal sampai selesai: menyiapkan acara keluarga.',
-  menitBaca: 5,
+  ringkas:
+    'Rencanakan, kerjakan, periksa, perbaiki. Satu contoh dari awal sampai selesai: menyiapkan acara keluarga.',
+  menitBaca: 4,
   isi: [
     {
       jenis: 'istilah',
       kata: 'Workflow',
-      arti: 'Alur kerja. Urutan langkah yang kamu ikuti dari mulai sampai selesai.',
-    },
-    {
-      jenis: 'paragraf',
-      teks: 'Untuk hal kecil, satu pertanyaan sudah cukup. Untuk pekerjaan yang punya banyak bagian, minta semuanya sekaligus biasanya menghasilkan jawaban yang dangkal dan susah dicek. Lebih enak dipecah. Ini alur yang bisa kamu pakai untuk hampir apa saja.',
+      arti: 'Alur kerja. Urutan langkah dari mulai sampai selesai.',
     },
     {
       jenis: 'langkah',
       butir: [
-        {
-          judul: 'Rencanakan',
-          teks: 'Ceritakan tujuanmu dan minta AI menyusun daftar langkah. Belum perlu ada hasil. Baca rencananya, coret yang tidak perlu, tambahkan yang terlewat.',
-        },
-        {
-          judul: 'Kerjakan',
-          teks: 'Minta AI mengerjakan satu bagian dulu. Setelah bagian itu beres, baru lanjut.',
-        },
-        {
-          judul: 'Periksa',
-          teks: 'Baca hasilnya dengan teliti. Cocokkan nama, angka, tanggal, dan apa saja yang bisa berakibat kalau salah.',
-        },
-        {
-          judul: 'Perbaiki',
-          teks: 'Sebutkan apa yang salah dan apa yang kamu mau. Lalu periksa lagi. Berhenti kalau hasilnya sudah cukup untuk keperluanmu.',
-        },
+        { judul: 'Rencanakan', teks: 'Minta daftar langkahnya dulu, lalu coret dan tambah.' },
+        { judul: 'Kerjakan', teks: 'Satu bagian saja sampai beres.' },
+        { judul: 'Periksa', teks: 'Cocokkan nama, angka, dan tanggal.' },
+        { judul: 'Perbaiki', teks: 'Sebut yang salah, lalu periksa lagi.' },
       ],
     },
-    { jenis: 'subjudul', teks: 'Contoh: acara kumpul keluarga' },
+    { jenis: 'subjudul', teks: 'Rencanakan: kumpul keluarga' },
+    { jenis: 'adegan', nama: 'workflow-dasar-kulkas' },
     {
       jenis: 'paragraf',
-      teks: 'Misalnya kamu kebagian mengurus acara kumpul keluarga. Ada 20 orang, di rumah, hari Minggu siang. Dana patungan Rp1.000.000. Kita jalankan alurnya.',
+      teks: 'Misalnya kamu mengurus makan siang untuk 20 orang dengan dana Rp1.000.000. Minta rencananya dulu. Membaca daftarnya membuatmu ingat hal yang AI tidak tahu.',
     },
-    { jenis: 'subjudul', teks: 'Rencanakan' },
     {
       jenis: 'prompt',
       judul: 'Minta rencana dulu',
       isi: `Aku mengurus acara kumpul keluarga di rumah, hari Minggu jam 11 sampai 3 sore. Yang datang 20 orang, 5 di antaranya anak-anak dan 2 lansia. Dana Rp1.000.000.
 Jangan kerjakan apa pun dulu. Buat daftar hal yang harus disiapkan, urut dari yang paling perlu dikerjakan lebih awal. Tanyakan kalau ada keterangan yang kurang.`,
     },
+    { jenis: 'subjudul', teks: 'Kerjakan satu bagian dulu' },
     {
-      jenis: 'paragraf',
-      teks: 'Anggap AI memberi daftar: konfirmasi tamu, menu, belanja, tempat duduk, hiburan anak, dan dekorasi. Kamu membacanya lalu sadar dekorasi tidak perlu. Kamu juga ingat ada tante yang tidak bisa makan udang. Sampaikan dua hal itu.',
+      jenis: 'geser',
+      judul: 'Geser: kapan kamu mulai memeriksa?',
+      gambar: 'workflow-dasar-udang',
+      kendali: 'Seberapa awal kamu memeriksa',
+      ujung: ['Di akhir', 'Dari awal'],
+      tahap: [
+        {
+          perintah: 'Susun menu, daftar belanja, jadwal masak, dan undangan sekaligus.',
+          akibat: 'Ada tante yang pantang udang. Keempatnya harus diulang.',
+        },
+        {
+          perintah: 'Susun menu, daftar belanja, dan jadwal masak dulu. Undangan nanti.',
+          akibat: 'Undangan selamat. Tiga bagian lain tetap harus diulang.',
+        },
+        {
+          perintah: 'Susun menu dan daftar belanja dulu. Jadwal dan undangan nanti.',
+          akibat: 'Tinggal menu dan belanja yang diulang.',
+        },
+        {
+          perintah: 'Susun menunya dulu. Yang lain menunggu sampai menunya kusetujui.',
+          akibat: 'Udangnya ketahuan di menu. Cukup satu bagian yang diganti.',
+        },
+      ],
     },
-    { jenis: 'subjudul', teks: 'Kerjakan' },
     {
-      jenis: 'paragraf',
-      teks: 'Sekarang ambil satu bagian: menu. Tulis "Susun menu makan siang untuk 20 orang, tanpa udang, ada yang empuk untuk lansia. Sertakan daftar belanja dan perkiraan jumlahnya." Belanja, jadwal, dan pesan undangan menyusul setelah menu disetujui.',
+      jenis: 'rincian',
+      judul: 'Kapan boleh langsung saja',
+      teks: [
+        'Mengubah satu kalimat jadi lebih sopan cukup diminta langsung. Pakai alur lengkap kalau bagiannya saling bergantung, atau kalau salahnya merepotkan: uang keluar, orang lain terlibat, atau pesan yang tidak bisa ditarik.',
+        'Kalau kamu sendiri belum bisa membayangkan hasil jadinya, mulai dari rencana.',
+      ],
     },
-    { jenis: 'subjudul', teks: 'Periksa' },
+    { jenis: 'subjudul', teks: 'Periksa, lalu perbaiki' },
+    { jenis: 'adegan', nama: 'workflow-dasar-timbang' },
     {
       jenis: 'paragraf',
-      teks: 'Di sini kamu yang paling berperan. AI tidak tahu harga di pasar dekat rumahmu, jadi perkiraan biayanya bisa jauh meleset. Cek beberapa harga utama sendiri. Hitung ulang totalnya dengan kalkulator. Tanya diri sendiri: apakah nasi sebanyak itu cukup? Apakah kompor di rumah sanggup?',
-    },
-    { jenis: 'subjudul', teks: 'Perbaiki' },
-    {
-      jenis: 'paragraf',
-      teks: 'Ternyata ayam lebih mahal dari perkiraan. Kamu tidak perlu mulai dari nol. Cukup beri tahu apa yang berubah.',
+      teks: 'AI tidak tahu harga di pasar dekat rumahmu. Cek sendiri beberapa harga utama. Kalau ada yang meleset, beri tahu apa yang berubah dan apa yang harus tetap.',
     },
     {
       jenis: 'prompt',
@@ -75,58 +81,55 @@ Jangan kerjakan apa pun dulu. Buat daftar hal yang harus disiapkan, urut dari ya
 Ubah menunya supaya muat di dana. Sayur dan nasi jangan diubah. Tunjukkan apa saja yang kamu ganti dan hitungan totalnya.`,
     },
     {
-      jenis: 'paragraf',
-      teks: 'Setelah menu pas, lanjutkan ke pesan untuk grup keluarga. Baca sekali lagi sebelum dikirim, terutama hari, jam, dan alamat. Selesai.',
-    },
-    {
       jenis: 'catatan',
       teks: 'Hasil hitungan AI tetap perlu diulang. Penjumlahan yang terlihat rapi pun bisa salah.',
     },
     {
       jenis: 'paragraf',
-      teks: 'Putaran periksa dan perbaiki ini yang membuat benang layang-layangmu tetap di tangan. Kalau kamu lewati, AI yang menentukan hasil akhirnya, padahal kamu yang menanggung akibatnya.',
+      teks: 'Putaran ini yang membuat benang layang-layangmu tetap di tangan. Kalau dilewati, AI yang menentukan hasilnya, padahal kamu yang menanggung akibatnya.',
     },
-    { jenis: 'subjudul', teks: 'Kenapa tidak sekaligus saja' },
+    { jenis: 'subjudul', teks: 'Kalau tidak selesai-selesai' },
     {
-      jenis: 'paragraf',
-      teks: 'Bayangkan kamu minta menu, belanja, jadwal, dan undangan dalam satu perintah. Jawabannya panjang sekali. Kalau menunya ternyata keliru, daftar belanja dan jadwal yang dibuat dari menu itu ikut keliru. Kamu harus membaca semuanya lagi.',
-    },
-    {
-      jenis: 'paragraf',
-      teks: 'Dengan dipecah, kesalahan ketahuan saat masih kecil. Menu dicek dulu, baru daftar belanja dibuat dari menu yang sudah benar. Kamu juga lebih mungkin membaca dengan teliti karena bagiannya pendek.',
-    },
-    { jenis: 'subjudul', teks: 'Kapan boleh lompat' },
-    {
-      jenis: 'paragraf',
-      teks: 'Tidak semua hal perlu empat langkah. Mengubah satu kalimat jadi lebih sopan cukup diminta langsung. Pakai alur lengkap kalau pekerjaannya punya beberapa bagian yang saling bergantung, atau kalau salahnya merepotkan: uang keluar, orang lain terlibat, atau pesan yang tidak bisa ditarik.',
-    },
-    {
-      jenis: 'paragraf',
-      teks: 'Tanda lain: kalau kamu sendiri belum bisa membayangkan hasil jadinya, mulai dari rencana. Membaca daftar langkah sering membantu kamu tahu apa yang sebenarnya kamu mau.',
-    },
-    { jenis: 'subjudul', teks: 'Kalau macet di tengah jalan' },
-    {
-      jenis: 'paragraf',
-      teks: 'Kadang putaran periksa dan perbaiki tidak selesai-selesai. Menu diganti, harganya kelewat. Harga diturunkan, porsinya kurang. Biasanya itu tanda bahwa permintaanmu saling bertabrakan.',
-    },
-    {
-      jenis: 'paragraf',
-      teks: 'Berhenti sebentar, lalu tentukan mana yang paling penting. Misalnya dana tidak boleh lewat, sedangkan jumlah lauk boleh berkurang. Tulis urutan itu ke AI. Kalau semua syarat dianggap sama penting, ia akan menebak sendiri mana yang dikorbankan.',
+      jenis: 'pilih',
+      judul: 'Pilih mana yang paling penting',
+      gambar: 'workflow-dasar-tamu',
+      pilihan: [
+        {
+          nama: 'Semua penting',
+          isi: 'Dana jangan lewat, lauknya tiga macam, dan porsinya cukup untuk 20 orang.',
+          akibat: 'AI memilih sendiri, dan enam orang tidak kebagian.',
+        },
+        {
+          nama: 'Dana',
+          isi: 'Yang utama dana jangan lewat dan porsi cukup untuk 20 orang. Lauk boleh dua macam.',
+          akibat: 'Semua kebagian dan dananya cukup. Lauknya berkurang satu.',
+        },
+        {
+          nama: 'Lauk',
+          isi: 'Yang utama lauk tiga macam dan porsi cukup untuk 20 orang. Kalau dana lewat, tulis berapa kurangnya.',
+          akibat: 'Semua kebagian tiga lauk. Kamu tahu patungannya harus ditambah.',
+        },
+      ],
     },
     {
-      jenis: 'paragraf',
-      teks: 'Kamu juga boleh mengerjakan sebagian dengan tangan. Mengganti satu kata di pesan undangan lebih cepat daripada meminta AI menulis ulang semuanya.',
+      jenis: 'rincian',
+      judul: 'Boleh dikerjakan sendiri',
+      teks: [
+        'Mengganti satu kata di pesan undangan lebih cepat daripada meminta AI menulis ulang semuanya.',
+      ],
     },
     {
       jenis: 'latihan',
-      tugas: 'Pakai alur ini untuk satu urusanmu minggu ini, misalnya rencana bersih-bersih rumah atau jadwal belajar.',
+      tugas:
+        'Pakai alur ini untuk satu urusanmu minggu ini, misalnya rencana bersih-bersih rumah atau jadwal belajar.',
       petunjuk: [
         'Minta rencananya saja dulu, lalu ubah minimal satu hal.',
         'Kerjakan satu bagian.',
         'Temukan minimal satu hal yang tidak cocok dengan keadaanmu.',
         'Minta perbaikan dengan menyebut bagian yang salah.',
       ],
-      contoh: 'Urusan: jadwal bersih-bersih. AI menaruh semua pekerjaan berat di hari Sabtu. Setelah diperiksa, ternyata Sabtu pagi ada urusan lain. Perbaikannya: "Pindahkan cuci karpet ke Minggu, dan hari kerja maksimal 20 menit."',
+      contoh:
+        'Urusan: jadwal bersih-bersih. AI menaruh semua pekerjaan berat di hari Sabtu. Setelah diperiksa, ternyata Sabtu pagi ada urusan lain. Perbaikannya: "Pindahkan cuci karpet ke Minggu, dan hari kerja maksimal 20 menit."',
     },
   ],
 };

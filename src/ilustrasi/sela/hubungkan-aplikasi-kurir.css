@@ -1,0 +1,91 @@
+/*
+ * Ponsel berdiri seperti stopkontak dinding, dari depan; tangan datang dari bawah.
+ * 0-33 tangan mengantar dua kertas satu per satu.
+ * 33-66 tangan mengambil colokan toska dan memasangnya di lubang tengah.
+ * 66-100 kertas kuning mengalir lewat kabel tanpa tangan; dua lubang lain tetap kosong.
+ */
+
+/* Pose akhir */
+.hk .g-tangan { transform: translate(40px, 220px); }
+.hk .g-jari { transform: translate(40px, 220px); }
+.hk .g-salin { transform: scale(0); }
+.hk .g-alir-1 { transform: translate(150px, 34px); }
+.hk .g-alir-2 { transform: translate(262px, -12px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hk.main .g-tangan { animation-name: hk-tangan; }
+  .hk.main .g-jari { animation-name: hk-tangan; }
+  .hk.main .g-salin { animation-name: hk-salin; }
+  .hk.main .g-colok { animation-name: hk-colok; }
+  .hk.main .g-benang { animation-name: hk-benang; }
+  .hk.main .g-alir-1 { animation-name: hk-alir-1; }
+  .hk.main .g-alir-2 { animation-name: hk-alir-2; }
+  .hk.main .g-layang { animation-name: hk-layang; }
+}
+
+@keyframes hk-tangan {
+  0%, 2% { transform: none; }
+  9% { transform: translate(290px, -30px); }
+  11% { transform: translate(290px, -30px); }
+  17% { transform: none; }
+  18% { transform: none; }
+  24% { transform: translate(290px, -30px); }
+  25% { transform: translate(290px, -30px); }
+  31% { transform: translate(40px, 20px); }
+  40% { transform: translate(72px, 194px); }
+  48% { transform: translate(24px, -46px); }
+  50% { transform: translate(24px, -46px); }
+  56% { transform: translate(-11px, -46px); }
+  60% { transform: translate(-11px, -46px); }
+  68% { transform: translate(40px, 220px); }
+}
+@keyframes hk-salin {
+  0%, 2% { transform: none; }
+  9% { transform: translate(290px, -30px); }
+  11% { transform: translate(332px, -140px) scale(0); }
+  16% { transform: scale(0); }
+  17%, 18% { transform: none; }
+  24% { transform: translate(290px, -30px); }
+  25.5% { transform: translate(332px, -140px) scale(0); }
+}
+@keyframes hk-colok {
+  0%, 40% { transform: translate(80px, 240px); }
+  48%, 50% { transform: translate(32px, 0); }
+  56% { transform: translate(-3px, 0); }
+  58% { transform: none; }
+}
+@keyframes hk-benang {
+  0%, 47% { transform: scale(0); }
+  57% { transform: none; }
+  66% { transform: scaleY(1.12); }
+  72% { transform: scaleY(0.94); }
+  78% { transform: scaleY(1.1); }
+  86% { transform: none; }
+}
+@keyframes hk-alir-1 {
+  0%, 60% { transform: scale(0); }
+  64% { transform: translate(40px, 24px) scale(1); }
+  70% { transform: translate(150px, 40px); }
+  76% { transform: translate(260px, -10px); }
+  80% { transform: translate(336px, -60px) scale(0); }
+  81% { transform: scale(0); }
+  85% { transform: translate(40px, 24px) scale(1); }
+  93% { transform: translate(150px, 34px); }
+}
+@keyframes hk-alir-2 {
+  0%, 68% { transform: scale(0); }
+  72% { transform: translate(40px, 24px) scale(1); }
+  79% { transform: translate(150px, 40px); }
+  88% { transform: translate(262px, -12px); }
+}
+@keyframes hk-layang {
+  0%, 9% { transform: none; }
+  11% { transform: scale(1.08); }
+  14%, 24% { transform: none; }
+  26% { transform: scale(1.08); }
+  30% { transform: none; }
+  57% { transform: rotate(-10deg); }
+  62% { transform: none; }
+  80% { transform: scale(1.1); }
+  84% { transform: none; }
+}
