@@ -1,63 +1,88 @@
-import { KerangkaCerita } from '../KerangkaCerita';
-import { Surat } from '../Panggung';
+import { CeritaLepas } from '../KerangkaCerita';
+import { JariJepit, Tangan } from '../potongan';
 import './edit-video.css';
 
-/** Isi film: pot kosong, tunas, lalu bunga. Urutannya terbaca tanpa angka. */
-const POTONGAN = [
+/** Gambar tanaman di tiap lembar: pot kosong, tunas, lalu bunga. */
+const GAMBAR = [
   null,
-  <path className="batang" d="M0 10V-4Q-14-4-14-15 0-16 0-4 2-16 13-13 12-3 0-2" />,
+  <path className="batang" d="M0 10V-6Q-16-6-16-19 0-20 0-6 2-20 16-16 14-4 0-3" />,
   <>
-    <path className="batang" d="M0 10V-12M0 4Q12 4 13-6" />
+    <path className="batang" d="M0 10V-14M0 4Q14 4 15-7" />
     <path
       className="bunga"
-      d="M-4-20a7 7 0 1 1 8 0a7 7 0 1 1 3 9a7 7 0 1 1-14 0a7 7 0 1 1 3-9Z"
+      d="M-5-24a8 8 0 1 1 10 0a8 8 0 1 1 3 11a8 8 0 1 1-16 0a8 8 0 1 1 3-11Z"
     />
   </>,
 ];
 
+const POSISI = [140, 290, 440];
+
+/** Gambar bergerak di pojok buku tulis: urutan lembar menentukan tumbuhnya tanaman. */
 export default function AdeganEditVideo() {
   return (
-    <KerangkaCerita
+    <CeritaLepas
       kelas="ev"
-      label="Seseorang memegang papan adegan film dan menyuruh layang-layang membuat video. Tiga potongan film keluar salah urut: pot, bunga, baru tunas. Ia meminta ditukar, dan urutannya menjadi pot, tunas, bunga."
+      tinggi={440}
+      label="Buku tulis terbuka dengan gambar tanaman di pojok halamannya. Jempol membalik halaman, tetapi bunga muncul sebelum tunas. Lembar-lembarnya dibentangkan dan tangan memindahkan lembar bunga ke ujung, lalu jempol membalik lagi dan tanaman tumbuh mulus dari pot, tunas, sampai bunga."
       langkah={[
-        { judul: 'Suruh', teks: 'Buat video tanaman.' },
-        { judul: 'AI menyusun', teks: 'Pot, bunga, tunas.' },
-        { judul: 'Periksa', teks: 'Lho, bunganya dulu?' },
-        { judul: 'Tukar', teks: 'Tunas dulu, ya.' },
+        { judul: 'Balik', teks: 'Halaman di pojok.' },
+        { judul: 'Keliru', teks: 'Bunga duluan.' },
+        { judul: 'Pindah', teks: 'Bunga ke ujung.' },
+        { judul: 'Mulus', teks: 'Pot, tunas, bunga.' },
       ]}
-      berdiri
-      ekor="M0 0Q4 20 28 18H250"
-      tangan={
-        <>
-          <path className="tinta" d="M-34-42H26V0H-34Z" />
-          <path className="tinta g-klap" d="M-34-55H26V-45H-34Z" />
-          <path className="setrip" d="M-24-28H16M-24-16H2" />
-        </>
-      }
-      surat={
-        <>
-          <Surat ke={1}>
-            <path className="tinta" d="M129-4 147 6 129 16Z" transform="rotate(34 137 6)" />
-          </Surat>
-          <Surat ke={2}>
-            <path className="goresan" d="M58 3q15-12 30 0m0-7v7h-7M88 9q-15 12-30 0m0 7V9h7" />
-          </Surat>
-        </>
-      }
-      bendera={POTONGAN.map((isi, i) => (
-        <g key={i} transform={`translate(${68 + i * 80} 48)`}>
-          <g className={`g-film-${i + 1}`}>
-            <path
-              className={i === 1 ? 'kertas muda' : 'kertas'}
-              fillRule="evenodd"
-              d="M-38-42H38V42H-38ZM-30-37v6h9v-6ZM-10-37v6h9v-6ZM10-37v6h9v-6ZM-30 31v6h9v-6ZM-10 31v6h9v-6ZM10 31v6h9v-6Z"
-            />
-            {isi}
-            <path className="tinta" d="M-14 8H14L10 25H-10Z" />
+    >
+      {/* Dinding dan permukaan meja kayu */}
+      <path className="dinding" d="M0 0H680V116H0Z" />
+      <path className="kayu" d="M0 116H680V440H0Z" />
+      <path className="garis" d="M0 116H680" />
+
+      {/* Jari penahan di balik buku tulis */}
+      <g transform="translate(524 344)">
+        <g className="g-tangan">
+          <g transform="scale(-.900 .900) rotate(-20)">
+            <JariJepit />
+          </g>
+        </g>
+      </g>
+
+      {/* Buku tulis terbuka: sampul, tumpukan halaman, garis buku, dan lipatan tengah */}
+      <path className="surat benda" d="M44 54H534V394H44Z" />
+      <path className="surat" d="M60 70H524V384H60Z" />
+      <path className="surat" d="M56 66H520V380H56Z" />
+      <path className="surat" d="M52 62H516V376H52Z" />
+      <path className="garis" d="M284 62V376M276 112H292M276 220H292M276 328H292" />
+      <path
+        className="garis-tipis"
+        d="M74 106H264M74 144H264M74 182H264M304 106H494M304 144H494M304 182H494"
+      />
+
+      {/* Tiga lembar pojok buku tulis buatan AI: pot, tunas, bunga */}
+      {GAMBAR.map((isi, i) => (
+        <g key={i} transform={`translate(${POSISI[i]} 292) scale(1.250)`}>
+          <g className={`g-lbr-${i + 1}`}>
+            <path className={i === 1 ? 'kertas muda' : 'kertas'} d="M-54-62H54V62H-54Z" />
+            <path className="goresan" d="M-54-62H54V62H-54Z" />
+            <g transform="translate(0 8)">
+              {isi}
+              <path className="tinta" d="M-16 10H16L11 30H-11Z" />
+            </g>
           </g>
         </g>
       ))}
-    />
+
+      {/* Lembar yang melenting cepat saat jempol membalik */}
+      <g transform="translate(440 292) scale(1.250)">
+        <path className="kertas muda g-balik" d="M-54-62H54V62H-54Z" />
+      </g>
+
+      {/* Jempol pembaca di pojok kanan bawah buku */}
+      <g transform="translate(524 344)">
+        <g className="g-tangan">
+          <g transform="scale(-.900 .900) rotate(-20)">
+            <Tangan pose="jepit" lengan={12} />
+          </g>
+        </g>
+      </g>
+    </CeritaLepas>
   );
 }

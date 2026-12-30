@@ -1,44 +1,57 @@
-/* Sela "Tiga kata yang sering tertukar": dapur warung untuk model, chatbot, dan agent. */
+/*
+ * Sela "Tiga kata yang sering tertukar": warung di dekat pasar.
+ * 0-26   api dan wajan kuning memasak di dapur (model)
+ * 26-42  loket dibuka, pesanan masuk dan digantung di dapur (chatbot)
+ * 42-62  pintu belakang dibuka, sepeda ke pasar lalu pulang membawa sayur (agent)
+ * 62-86  sayurnya dimasak, hidangan keluar lewat loket, lalu diperiksa (kamu)
+ */
+
+.rangka-sepeda { fill: none; stroke: var(--kertas); stroke-width: 6; }
 
 /* Pose akhir */
 .ad .g-loket { transform: scaleY(0.12); }
-.ad .g-pesanan { transform: scale(0); }
 .ad .g-pintu { transform: scaleY(0.08); }
+.ad .g-arah { transform: scaleX(-1); }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ad.main .g-api { animation-name: ad-api; }
+  .ad.main .g-wajan { animation-name: ad-wajan; }
   .ad.main .g-uap { animation-name: ad-uap; }
-  .ad.main .g-juru { animation-name: ad-juru; }
   .ad.main .g-loket { animation-name: ad-loket; }
   .ad.main .g-pesanan { animation-name: ad-pesanan; }
   .ad.main .g-piring { animation-name: ad-piring; }
   .ad.main .g-pintu { animation-name: ad-pintu; }
-  .ad.main .g-keranjang { animation-name: ad-keranjang; }
+  .ad.main .g-sepeda { animation-name: ad-sepeda; }
+  .ad.main .g-arah { animation-name: ad-arah; }
   .ad.main .g-belanja { animation-name: ad-belanja; }
   .ad.main .g-cek { animation-name: ad-cek; }
-  .ad.main .g-benang { animation-name: ad-benang; }
 }
 
-@keyframes ad-uap {
-  0%, 2% { transform: scaleY(0); }
-  8% { transform: scaleY(1.2); }
-  13% { transform: scaleY(0.8); }
-  18% { transform: scaleY(1.2); }
-  24%, 64% { transform: none; }
-  70% { transform: scaleY(1.2); }
-  76% { transform: none; }
+@keyframes ad-api {
+  0%, 3% { transform: scaleY(0.7); }
+  8% { transform: scaleY(1.18); }
+  14% { transform: scaleY(0.82); }
+  20% { transform: scaleY(1.15); }
+  26%, 61% { transform: none; }
+  65% { transform: scaleY(1.2); }
+  69% { transform: none; }
 }
-@keyframes ad-juru {
-  0%, 2% { transform: none; }
-  6% { transform: rotate(-12deg); }
-  11% { transform: rotate(12deg); }
-  16% { transform: rotate(-12deg); }
-  22% { transform: none; }
-  34% { transform: rotate(-10deg); }
-  38%, 49% { transform: none; }
-  53% { transform: translate(80px, 70px) rotate(8deg); }
-  57% { transform: translate(330px, 90px) rotate(8deg); }
-  60% { transform: translate(330px, 90px) rotate(-8deg); }
-  66% { transform: translate(80px, 70px) rotate(-8deg); }
+@keyframes ad-wajan {
+  0%, 3% { transform: none; }
+  9% { transform: translateY(-4px) rotate(-8deg); }
+  15% { transform: translateY(-2px) rotate(7deg); }
+  21%, 61% { transform: none; }
+  64% { transform: translateY(-5px) rotate(-8deg); }
+  67% { transform: translateY(-3px) rotate(6deg); }
+  70% { transform: none; }
+}
+@keyframes ad-uap {
+  0%, 3% { transform: scaleY(0); }
+  9% { transform: scaleY(1.2); }
+  15% { transform: scaleY(0.85); }
+  21% { transform: scaleY(1.15); }
+  26%, 61% { transform: none; }
+  66% { transform: scaleY(1.25); }
   71% { transform: none; }
 }
 @keyframes ad-loket {
@@ -46,37 +59,36 @@
   30% { transform: scaleY(0.12); }
 }
 @keyframes ad-pesanan {
-  0%, 26% { transform: translate(-20px, 60px) scale(0); }
-  29% { transform: scale(1); }
-  34% { transform: translate(140px, -20px) scale(0.8); }
-  36% { transform: translate(230px, 20px) scale(0); }
-}
-@keyframes ad-piring {
-  0%, 38% { transform: translate(230px, -20px) scale(0); }
-  41% { transform: translate(140px, -10px) scale(0.8); }
-  45% { transform: none; }
+  0%, 25% { transform: translate(-138px, 126px) scale(0); }
+  28%, 31% { transform: translate(-138px, 126px); }
+  36% { transform: translate(-68px, 92px); }
+  41% { transform: none; }
 }
 @keyframes ad-pintu {
-  0%, 46% { transform: none; }
-  49% { transform: scaleY(0.08); }
+  0%, 41% { transform: none; }
+  44% { transform: scaleY(0.08); }
 }
-@keyframes ad-keranjang {
-  0%, 48% { transform: scale(0); }
-  51% { transform: none; }
+/* Digambar pada skala 1,4: 184px di sini sekitar 258 satuan */
+@keyframes ad-sepeda {
+  0%, 43% { transform: none; }
+  50.5%, 54.5% { transform: translateX(184px); }
+  62% { transform: none; }
+}
+@keyframes ad-arah {
+  0%, 53% { transform: scaleX(1); }
+  54.5% { transform: scaleX(-1); }
 }
 @keyframes ad-belanja {
-  0%, 58% { transform: scale(0); }
-  60% { transform: none; }
+  0%, 50.5% { transform: scale(0); }
+  52.5% { transform: none; }
+}
+@keyframes ad-piring {
+  0%, 68% { transform: translate(138px, -16px) scale(0); }
+  71% { transform: translate(70px, -16px); }
+  75% { transform: none; }
 }
 @keyframes ad-cek {
   0%, 78% { transform: scale(0); }
   82% { transform: scale(1.25); }
   85% { transform: none; }
-}
-@keyframes ad-benang {
-  0%, 30% { transform: none; }
-  34% { transform: scaleY(1.1); }
-  38%, 72% { transform: none; }
-  76% { transform: scaleY(0.8); }
-  82% { transform: none; }
 }
