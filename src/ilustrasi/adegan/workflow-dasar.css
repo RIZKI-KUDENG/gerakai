@@ -1,0 +1,171 @@
+/*
+ * Ruang tamu sebelum acara, dari depan. Kamu berdiri di balik meja bertaplak, terlihat sampai dada.
+ * 0-26 menara 20 piring masuk dari kanan sambil bergoyang, kamu menunggu.
+ * 26-46 runtuh, piring jatuh keluar bidang (tidak ada pecahan), kamu kaget.
+ * 46-60 kamu mengangkat rencana empat kotak dari balik meja.
+ * 60-100 empat kali angkut; tiap tumpukan mendarat, kepalamu mengangguk dan kotaknya dicentang.
+ */
+
+/* Pose akhir */
+.wd .g-menara { transform: scale(0); }
+.wd .g-mata { transform: translate(3px, 1px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wd.main .g-layang { animation-name: wd-layang; }
+  .wd.main .g-menara { animation-name: wd-menara; }
+  .wd.main .g-runtuh-1 { animation-name: wd-runtuh-1; }
+  .wd.main .g-runtuh-2 { animation-name: wd-runtuh-2; }
+  .wd.main .g-runtuh-3 { animation-name: wd-runtuh-3; }
+  .wd.main .g-runtuh-4 { animation-name: wd-runtuh-4; }
+  .wd.main .g-rencana { animation-name: wd-rencana; }
+  .wd.main .g-kepala { animation-name: wd-kepala; }
+  .wd.main .g-mata { animation-name: wd-mata; }
+  .wd.main .g-alis { animation-name: wd-alis; }
+  .wd.main .g-senyum { animation-name: wd-senyum; }
+  .wd.main .g-kaget { animation-name: wd-kaget; }
+  .wd.main .g-angkut-1 { animation-name: wd-angkut-1; }
+  .wd.main .g-angkut-2 { animation-name: wd-angkut-2; }
+  .wd.main .g-angkut-3 { animation-name: wd-angkut-3; }
+  .wd.main .g-angkut-4 { animation-name: wd-angkut-4; }
+  .wd.main .g-cek-1 { animation-name: wd-cek-1; }
+  .wd.main .g-cek-2 { animation-name: wd-cek-2; }
+  .wd.main .g-cek-3 { animation-name: wd-cek-3; }
+  .wd.main .g-cek-4 { animation-name: wd-cek-4; }
+  .wd.main .g-benang { animation-name: wd-benang; }
+}
+
+@keyframes wd-layang {
+  0% { transform: translate(260px, 0); }
+  14% { transform: translate(-30px, 0); }
+  20% { transform: translate(10px, 0) rotate(3deg); }
+  26% { transform: translate(-20px, 0) rotate(-3deg); }
+  31%, 46% { transform: none; }
+  52%, 56% { transform: translate(0, -64px); }
+  60%, 61% { transform: translate(-322px, -64px); }
+  65%, 66% { transform: translate(0, -64px); }
+  70%, 71% { transform: translate(-262px, -64px); }
+  75%, 76% { transform: translate(0, -64px); }
+  80%, 81% { transform: translate(-202px, -64px); }
+  85%, 86% { transform: translate(0, -64px); }
+  90%, 91% { transform: translate(-142px, -64px); }
+  96% { transform: none; }
+}
+@keyframes wd-menara {
+  0% { transform: translate(260px, 0); }
+  14% { transform: translate(-30px, 0) rotate(-4deg); }
+  20% { transform: translate(10px, 0) rotate(5deg); }
+  26% { transform: translate(-20px, 0) rotate(-7deg); }
+  31% { transform: rotate(9deg); }
+  45% { transform: rotate(9deg); }
+  46% { transform: scale(0); }
+}
+@keyframes wd-runtuh-1 {
+  0%, 34% { transform: none; }
+  40% { transform: translate(40px, 10px) rotate(20deg); }
+  45% { transform: translate(70px, 160px) rotate(40deg); }
+}
+@keyframes wd-runtuh-2 {
+  0%, 33% { transform: none; }
+  39% { transform: translate(-60px, 40px) rotate(-30deg); }
+  45% { transform: translate(-80px, 230px) rotate(-70deg); }
+}
+@keyframes wd-runtuh-3 {
+  0%, 32% { transform: none; }
+  38% { transform: translate(60px, 40px) rotate(30deg); }
+  45% { transform: translate(110px, 320px) rotate(100deg); }
+}
+@keyframes wd-runtuh-4 {
+  0%, 31% { transform: none; }
+  37% { transform: translate(-50px, 30px) rotate(-30deg); }
+  45% { transform: translate(-90px, 380px) rotate(-120deg); }
+}
+@keyframes wd-rencana {
+  0%, 46% { transform: translateY(128px); }
+  52% { transform: translateY(-6px); }
+  55% { transform: none; }
+}
+@keyframes wd-kepala {
+  0%, 4% { transform: none; }
+  14%, 26% { transform: rotate(-6deg); }
+  32% { transform: rotate(-10deg); }
+  40% { transform: rotate(8deg); }
+  46% { transform: rotate(4deg); }
+  54% { transform: none; }
+  60% { transform: rotate(5deg); }
+  66% { transform: rotate(-3deg); }
+  71% { transform: rotate(5deg); }
+  76% { transform: rotate(-3deg); }
+  81% { transform: rotate(5deg); }
+  86% { transform: rotate(-3deg); }
+  91% { transform: rotate(5deg); }
+  96% { transform: none; }
+}
+@keyframes wd-mata {
+  0%, 4% { transform: translate(2px, 0); }
+  14%, 31% { transform: translate(3px, -3px); }
+  40%, 46% { transform: translate(3px, 4px); }
+  54%, 92% { transform: translate(3px, 2px); }
+}
+@keyframes wd-alis {
+  0%, 30% { transform: none; }
+  33%, 50% { transform: translateY(-5px); }
+  54% { transform: none; }
+}
+@keyframes wd-senyum {
+  0%, 31% { opacity: 1; }
+  32%, 56% { opacity: 0; }
+  57% { opacity: 1; }
+}
+@keyframes wd-kaget {
+  0%, 31% { opacity: 0; }
+  32%, 56% { opacity: 1; }
+  57% { opacity: 0; }
+}
+@keyframes wd-angkut-1 {
+  0%, 55% { transform: translate(322px, -2px) scale(0); }
+  56% { transform: translate(322px, -2px); }
+  60% { transform: translate(0, -2px); }
+  62% { transform: none; }
+}
+@keyframes wd-angkut-2 {
+  0%, 65% { transform: translate(262px, -2px) scale(0); }
+  66% { transform: translate(262px, -2px); }
+  70% { transform: translate(0, -2px); }
+  72% { transform: none; }
+}
+@keyframes wd-angkut-3 {
+  0%, 75% { transform: translate(202px, -2px) scale(0); }
+  76% { transform: translate(202px, -2px); }
+  80% { transform: translate(0, -2px); }
+  82% { transform: none; }
+}
+@keyframes wd-angkut-4 {
+  0%, 85% { transform: translate(142px, -2px) scale(0); }
+  86% { transform: translate(142px, -2px); }
+  90% { transform: translate(0, -2px); }
+  92% { transform: none; }
+}
+@keyframes wd-cek-1 {
+  0%, 62% { transform: scale(0); }
+  64% { transform: none; }
+}
+@keyframes wd-cek-2 {
+  0%, 72% { transform: scale(0); }
+  74% { transform: none; }
+}
+@keyframes wd-cek-3 {
+  0%, 82% { transform: scale(0); }
+  84% { transform: none; }
+}
+@keyframes wd-cek-4 {
+  0%, 92% { transform: scale(0); }
+  95% { transform: none; }
+}
+@keyframes wd-benang {
+  0%, 30% { transform: none; }
+  36% { transform: scaleY(-0.8); }
+  42% { transform: none; }
+  95% { transform: none; }
+  97% { transform: scaleY(1.4); }
+  99% { transform: none; }
+}

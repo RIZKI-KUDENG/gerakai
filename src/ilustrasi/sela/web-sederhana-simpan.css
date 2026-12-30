@@ -1,0 +1,81 @@
+/* Sela "Simpan jadi file": mesin fotokopi browser memproses file .txt lalu .html. */
+
+/* Pose akhir */
+.sw .g-txt { opacity: 0; }
+.sw .g-kode { transform: translate(30px, 260px) rotate(30deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw.main .g-file { animation-name: sw-file; }
+  .sw.main .g-label { animation-name: sw-label; }
+  .sw.main .g-txt { animation-name: sw-txt; }
+  .sw.main .g-html { animation-name: sw-html; }
+  .sw.main .g-kode { animation-name: sw-kode; }
+  .sw.main .g-halaman { animation-name: sw-halaman; }
+  .sw.main .g-tangan { animation-name: sw-tangan; }
+  .sw.main .g-layang { animation-name: sw-layang; }
+  .sw.main .g-benang { animation-name: sw-benang; }
+}
+
+@keyframes sw-file {
+  0%, 2% { transform: translate(200px, -190px); }
+  10%, 14% { transform: none; }
+  21% { transform: translateY(150px); }
+  24%, 38% { transform: translateY(190px); }
+  45%, 62% { transform: none; }
+  69% { transform: translateY(150px); }
+  72%, 84% { transform: translateY(190px); }
+  91% { transform: none; }
+}
+@keyframes sw-label {
+  0%, 50% { transform: none; }
+  53% { transform: scaleX(0); }
+  56% { transform: scaleX(1.08); }
+  58% { transform: none; }
+}
+@keyframes sw-txt {
+  0%, 52.9% { opacity: 1; }
+  53.1% { opacity: 0; }
+}
+@keyframes sw-html {
+  0%, 52.9% { opacity: 0; }
+  53.1% { opacity: 1; }
+}
+@keyframes sw-kode {
+  0%, 25% { transform: translateX(-200px); }
+  34% { transform: translateX(6px); }
+  36%, 64% { transform: none; }
+  73% { transform: translate(30px, 260px) rotate(30deg); }
+}
+@keyframes sw-halaman {
+  0%, 73% { transform: translateX(-200px); }
+  82% { transform: translateX(6px); }
+  85% { transform: none; }
+}
+@keyframes sw-tangan {
+  0%, 40% { transform: translateX(-240px); }
+  48% { transform: translateX(4px); }
+  50% { transform: none; }
+  53% { transform: translate(10px, -6px) rotate(-10deg); }
+  57%, 60% { transform: none; }
+  66%, 90% { transform: translateX(-240px); }
+  97% { transform: none; }
+}
+@keyframes sw-layang {
+  0% { transform: translate(-40px, -20px); }
+  6% { transform: rotate(-14deg); }
+  12%, 36% { transform: none; }
+  40% { transform: rotate(18deg); }
+  46%, 84% { transform: none; }
+  88% { transform: scale(1.14); }
+  92% { transform: none; }
+}
+@keyframes sw-benang {
+  0%, 2% { transform: scale(0.2); }
+  10%, 14% { transform: none; }
+  18%, 40% { transform: scale(0); }
+  45%, 62% { transform: none; }
+  66%, 86% { transform: scale(0); }
+  92% { transform: none; }
+  95% { transform: scaleY(1.3); }
+  98% { transform: none; }
+}

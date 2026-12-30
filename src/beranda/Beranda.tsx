@@ -1,0 +1,22 @@
+import { CeritaHalo } from './CeritaHalo';
+import { DaftarBab } from './DaftarBab';
+
+export function Beranda() {
+  return (
+    <main>
+      <p className="nama">GerakAI</p>
+      <h1>
+        <span>Kerja bareng AI,</span> <span>kamu yang pegang benangnya</span>
+      </h1>
+      <p className="pengantar">
+        Panduan berbahasa Indonesia untuk mulai bekerja dengan AI, dari nol dan tanpa istilah yang
+        bikin pusing.
+      </p>
+
+      <CeritaHalo />
+
+      <h2>Tujuh bab, dibaca berurutan</h2>
+      <DaftarBab />
+    </main>
+  );
+}

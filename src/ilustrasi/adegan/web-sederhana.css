@@ -1,0 +1,121 @@
+/*
+ * Pembuka "Praktik membuat web sederhana": halaman undangan di depan pagar.
+ * 0-26   surat naik di benang
+ * 26-46  judul, alamat, dan tombol terpasang; kotak jam masih bolong
+ * 46-60  kamu pindah ke belakang halaman dan melongok dari lubangnya
+ * 60-86  surat kedua, kamu kembali ke kiri, potongan jam menutup lubang
+ * 86-100 diam pada halaman yang lengkap
+ */
+
+.halaman-web { fill: #fff; stroke: var(--tinta); stroke-width: 4; }
+
+/* Pose akhir */
+.ws .g-surat-1, .ws .g-surat-2 { transform: scale(0); transform-origin: 0 0; }
+.ws .g-mata { transform: translate(3px, -1px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ws.main .g-kamu { animation-name: ws-kamu; }
+  .ws.main .g-kepala { animation-name: ws-kepala; }
+  .ws.main .g-mata { animation-name: ws-mata; }
+  .ws.main .g-alis { animation-name: ws-alis; }
+  .ws.main .g-senyum { animation-name: ws-senyum; }
+  .ws.main .g-kaget { animation-name: ws-kaget; }
+  .ws.main .g-judul { animation-name: ws-judul; }
+  .ws.main .g-alamat { animation-name: ws-alamat; }
+  .ws.main .g-tombol { animation-name: ws-tombol; }
+  .ws.main .g-jam { animation-name: ws-jam; }
+  .ws.main .g-benang { animation-name: ws-benang; }
+  .ws.main .g-tangan { animation-name: ws-tangan; }
+  .ws.main .g-layang { animation-name: ws-layang; }
+  .ws.main .g-surat-1 { animation-name: ws-surat-1; }
+  .ws.main .g-surat-2 { animation-name: ws-surat-2; }
+}
+
+@keyframes ws-surat-1 {
+  0%, 5% { transform: translate(4px, 120px) scale(0); }
+  9%, 12% { transform: translate(6px, 84px) scale(1.2); }
+  18% { transform: translate(0, 0) scale(1.2); }
+  24% { transform: translate(-30px, -110px) scale(0); }
+}
+@keyframes ws-surat-2 {
+  0%, 60% { transform: translate(56px, 96px) scale(0); }
+  63%, 65% { transform: translate(44px, 50px) scale(1.2); }
+  72% { transform: translate(-30px, -110px) scale(0); }
+}
+@keyframes ws-judul {
+  0%, 25% { transform: translate(-282px, -26px) scale(0); }
+  30% { transform: scale(1.04); }
+  32% { transform: none; }
+}
+@keyframes ws-alamat {
+  0%, 31% { transform: translate(-374px, -142px) scale(0); }
+  36% { transform: scale(1.04); }
+  38% { transform: none; }
+}
+@keyframes ws-tombol {
+  0%, 37% { transform: translate(-282px, -276px) scale(0); }
+  42% { transform: scale(1.06); }
+  44% { transform: none; }
+}
+@keyframes ws-jam {
+  0%, 74% { transform: translate(-158px, -142px) scale(0); }
+  81% { transform: scale(1.06); }
+  84% { transform: none; }
+}
+@keyframes ws-kamu {
+  0%, 44% { transform: none; }
+  50% { transform: translate(214px, 0); }
+  53%, 65% { transform: translate(214px, -46px); }
+  68% { transform: translate(214px, 0); }
+  75% { transform: none; }
+}
+@keyframes ws-tangan {
+  0%, 43% { transform: none; }
+  46%, 70% { transform: translateY(150px); }
+  76% { transform: none; }
+}
+@keyframes ws-benang {
+  0%, 43% { transform: none; }
+  50%, 66% { transform: rotate(-13.4deg); }
+  76% { transform: none; }
+}
+@keyframes ws-kepala {
+  0%, 8% { transform: rotate(4deg); }
+  16%, 24% { transform: rotate(-7deg); }
+  44% { transform: none; }
+  55% { transform: rotate(-6deg); }
+  64% { transform: none; }
+}
+@keyframes ws-mata {
+  0%, 8% { transform: translate(2px, 3px); }
+  16%, 24% { transform: translate(-1px, -4px); }
+  54% { transform: translate(-3px, 2px); }
+  59% { transform: translate(3px, 2px); }
+  63%, 72% { transform: translate(-2px, -3px); }
+}
+@keyframes ws-alis {
+  0%, 46% { transform: none; }
+  50%, 64% { transform: translateY(-5px); }
+  67% { transform: none; }
+}
+@keyframes ws-senyum {
+  0%, 47% { opacity: 1; }
+  48%, 69% { opacity: 0; }
+  70% { opacity: 1; }
+}
+@keyframes ws-kaget {
+  0%, 47% { opacity: 0; }
+  48%, 69% { opacity: 1; }
+  70% { opacity: 0; }
+}
+@keyframes ws-layang {
+  0%, 22% { transform: none; }
+  25% { transform: scale(1.12); }
+  28% { transform: rotate(14deg); }
+  31% { transform: rotate(-6deg); }
+  35% { transform: rotate(14deg); }
+  42%, 71% { transform: none; }
+  74% { transform: scale(1.12); }
+  79% { transform: rotate(12deg); }
+  84% { transform: none; }
+}

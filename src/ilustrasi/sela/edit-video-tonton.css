@@ -1,0 +1,81 @@
+/*
+ * Layar ponsel dari dekat, dipegang tangan kanan.
+ * 0-33 video diputar, tulisan ada di bawah.
+ * 33-66 bilah aplikasi naik dari tepi bawah layar dan menutup tulisan, bilah kemajuan berhenti.
+ * 66-100 layang-layang menarik tulisan ke atas tombol, video lanjut sampai habis.
+ */
+
+/* Pose akhir */
+.et .g-tarik { transform: scale(1, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .et.main .g-ponsel { animation-name: et-ponsel; }
+  .et.main .g-jari { animation-name: et-jari; }
+  .et.main .g-tangan { animation-name: et-jari; }
+  .et.main .g-soto { animation-name: et-soto; }
+  .et.main .g-teks { animation-name: et-teks; }
+  .et.main .g-tombol { animation-name: et-tombol; }
+  .et.main .g-bulat { animation-name: et-bulat; }
+  .et.main .g-putar { animation-name: et-putar; }
+  .et.main .g-tarik { animation-name: et-tarik; }
+  .et.main .g-layang { animation-name: et-layang; }
+  .et.main .g-benang { animation-name: et-benang; }
+}
+
+@keyframes et-ponsel {
+  0%, 40% { transform: none; }
+  44% { transform: rotate(1.5deg); }
+  48% { transform: rotate(-1.5deg); }
+  52% { transform: none; }
+}
+@keyframes et-jari {
+  0%, 40% { transform: none; }
+  44% { transform: translate(0, 4px); }
+  48% { transform: translate(0, -4px); }
+  52% { transform: none; }
+}
+@keyframes et-soto {
+  0% { transform: scale(0.9); }
+  30% { transform: scale(1.06); }
+  60% { transform: scale(0.96); }
+  90% { transform: none; }
+}
+@keyframes et-teks {
+  0%, 66% { transform: translateY(90px); }
+  76% { transform: translateY(-8px); }
+  80% { transform: none; }
+}
+@keyframes et-tombol {
+  0%, 30% { transform: scaleY(0); }
+  37% { transform: scaleY(1.08); }
+  40% { transform: none; }
+}
+@keyframes et-bulat {
+  0%, 33% { transform: scale(0); }
+  39% { transform: scale(1.12); }
+  42% { transform: none; }
+}
+@keyframes et-putar {
+  0% { transform: scaleX(0); }
+  40% { transform: scaleX(0.45); }
+  66% { transform: scaleX(0.45); }
+  98% { transform: none; }
+}
+@keyframes et-tarik {
+  0%, 66% { transform: translateY(90px) scaleY(1.5); }
+  76% { transform: translateY(-8px) scaleY(0.96); }
+  80% { transform: scale(1, 1); }
+}
+@keyframes et-layang {
+  0%, 62% { transform: none; }
+  67% { transform: translateY(16px); }
+  74% { transform: translateY(-22px) rotate(-10deg); }
+  82% { transform: none; }
+}
+@keyframes et-benang {
+  0%, 62% { transform: none; }
+  68% { transform: scaleX(0.8); }
+  74% { transform: scaleX(1.1); }
+  82% { transform: none; }
+  98% { transform: none; }
+}

@@ -1,0 +1,88 @@
+/*
+ * Wajah pembaca dari dekat, menghadap pita naskah.
+ * 0-26 pita naskah ditarik layang-layang masuk dari kanan.
+ * 26-46 mulut terbuka, penanda merah berjalan ke batas, pitanya belum habis.
+ * 46-60 gunting naik dan memotong, sisa pita jatuh.
+ * 60-100 penanda mengulang dari awal dan sampai tepat di ujung pita, wajah tersenyum.
+ */
+
+/* Pose akhir */
+.en .g-sisa { transform: translate(40px, 200px) rotate(24deg); }
+.en .g-waktu { transform: translateX(330px); }
+.en .g-gunting { transform: translateY(60px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .en.main .g-pita { animation-name: en-pita; }
+  .en.main .g-sisa { animation-name: en-sisa; }
+  .en.main .g-waktu { animation-name: en-waktu; }
+  .en.main .g-gunting { animation-name: en-gunting; }
+  .en.main .g-kepala { animation-name: en-kepala; }
+  .en.main .g-senyum { animation-name: en-senyum; }
+  .en.main .g-kaget { animation-name: en-kaget; }
+  .en.main .g-layang { animation-name: en-layang; }
+  .en.main .g-benang { animation-name: en-benang; }
+}
+
+@keyframes en-pita {
+  0% { transform: translateX(560px); }
+  16% { transform: translateX(-6px); }
+  19% { transform: none; }
+}
+@keyframes en-sisa {
+  0% { transform: translateX(560px); }
+  16% { transform: translateX(-6px); }
+  19%, 54% { transform: none; }
+  57% { transform: rotate(7deg); }
+  66% { transform: translate(40px, 200px) rotate(24deg); }
+}
+@keyframes en-waktu {
+  0%, 24% { transform: none; }
+  45% { transform: translateX(330px); }
+  47% { transform: translateX(324px); }
+  49% { transform: translateX(330px); }
+  51%, 66% { transform: translateX(330px); }
+  69% { transform: none; }
+  86% { transform: translateX(330px); }
+}
+@keyframes en-gunting {
+  0%, 46% { transform: translateY(60px); }
+  52% { transform: translateY(-16px); }
+  54% { transform: translateY(-30px); }
+  57% { transform: translateY(-22px); }
+  66% { transform: translateY(60px); }
+}
+@keyframes en-kepala {
+  0%, 24% { transform: none; }
+  29% { transform: rotate(3deg); }
+  34% { transform: rotate(-2deg); }
+  39% { transform: rotate(3deg); }
+  45%, 56% { transform: rotate(4deg); }
+  64% { transform: rotate(-3deg); }
+  72% { transform: rotate(2deg); }
+  78% { transform: rotate(-2deg); }
+  84% { transform: none; }
+}
+@keyframes en-senyum {
+  0%, 26% { opacity: 1; }
+  27%, 64% { opacity: 0; }
+  65% { opacity: 1; }
+}
+@keyframes en-kaget {
+  0%, 26% { opacity: 0; }
+  27%, 64% { opacity: 1; }
+  65% { opacity: 0; }
+}
+@keyframes en-layang {
+  0% { transform: translateX(622px) rotate(14deg); }
+  16% { transform: translateX(-6.7px) rotate(-8deg); }
+  19%, 54% { transform: none; }
+  58% { transform: rotate(14deg); }
+  64% { transform: none; }
+}
+@keyframes en-benang {
+  0% { transform: translateX(560px); }
+  16% { transform: translateX(-6px); }
+  19%, 86% { transform: none; }
+  88% { transform: scaleY(1.02); }
+  90% { transform: none; }
+}
