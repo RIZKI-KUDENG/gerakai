@@ -1,0 +1,65 @@
+/* Sela "Buka dan periksa": tangan dan tepi jendela (g-gorden) bergerak bersamaan pada 30%–47%. */
+
+/* Pose akhir */
+.sl .g-ikon-file { transform: scale(0); }
+.sl .g-tangan { transform: translate(420px, 60px); }
+.sl .g-lapang { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sl.main .g-ikon-file { animation-name: sl-ikon-file; }
+  .sl.main .g-jendela { animation-name: sl-jendela; }
+  .sl.main .g-gorden { animation-name: sl-gorden; }
+  .sl.main .g-tangan { animation-name: sl-tangan; }
+  .sl.main .g-lapang { animation-name: sl-lapang; }
+  .sl.main .g-sempit { animation-name: sl-sempit; }
+  .sl.main .g-muncul-ai { animation-name: sl-muncul-ai; }
+  .sl.main .g-benang { animation-name: sl-benang; }
+}
+
+@keyframes sl-ikon-file {
+  0%, 6% { transform: none; }
+  8% { transform: scale(0.88); }
+  10% { transform: none; }
+  12% { transform: scale(0.88); }
+  14% { transform: scale(1.1); }
+  17% { transform: scale(0); }
+}
+@keyframes sl-jendela {
+  0%, 14% { opacity: 0; }
+  18% { opacity: 1; }
+}
+@keyframes sl-gorden {
+  0%, 14% { transform: translateX(430px); }
+  18%, 30% { transform: translateX(312px); }
+  44% { transform: translateX(-6px); }
+  47% { transform: none; }
+}
+@keyframes sl-tangan {
+  0%, 22% { transform: translate(420px, 60px); }
+  28%, 30% { transform: translate(312px, 0); }
+  44% { transform: translate(-6px, 0); }
+  47%, 50% { transform: none; }
+  60% { transform: translate(420px, 60px); }
+}
+@keyframes sl-lapang {
+  0%, 66% { opacity: 1; }
+  68% { opacity: 0; }
+}
+@keyframes sl-sempit {
+  0%, 67% { opacity: 0; }
+  70% { opacity: 1; }
+}
+@keyframes sl-muncul-ai {
+  0%, 54% { transform: translate(200px, -60px) scale(0); }
+  61% { transform: scale(1.08); }
+  64% { transform: none; }
+  68% { transform: rotate(-10deg); }
+  73% { transform: rotate(6deg); }
+  78% { transform: none; }
+}
+@keyframes sl-benang {
+  0%, 62% { transform: none; }
+  67% { transform: scaleY(1.5); }
+  72% { transform: scaleY(0.7); }
+  80% { transform: none; }
+}
