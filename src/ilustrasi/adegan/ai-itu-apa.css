@@ -1,38 +1,116 @@
-/* Adegan "AI itu apa": gerak tokoh, surat, dan layang-layang memakai bawaan tokoh.css. */
+/*
+ * Pembuka "AI itu apa": warung mi dengan tiga tumpukan contoh.
+ * g-sumpit, g-tangan, dan g-jari memakai jarak dan persen yang sama pada 64%–78%.
+ */
 
-.surat-tanya { fill: var(--aksen); }
-.tanda-surat { fill: none; stroke: #fff; stroke-width: 4; }
-.angka { fill: none; stroke: var(--tinta); stroke-width: 7.5; }
+/* Pose akhir */
+.ai .g-sendok { transform: translate(-100px, 260px) rotate(-70deg); }
+.ai .g-tangan, .ai .g-jari { transform: translate(80px, 220px); }
+.ai .g-mata { transform: translate(2px, 3px); }
+.ai .g-kaget { opacity: 0; }
 
-/* 5 dan 4 muncul terbalik sebagai 1954, lalu bertukar menjadi 1945 (meniru L dan O di depan.css). */
 @media (prefers-reduced-motion: no-preference) {
-  .ai.main .g-satu { animation-name: ai-angka-1; }
-  .ai.main .g-sembilan { animation-name: ai-angka-9; }
-  .ai.main .g-lima { animation-name: ai-angka-5; }
-  .ai.main .g-empat { animation-name: ai-angka-4; }
+  .ai.main .g-tumpuk-1 { animation-name: ai-tumpuk-1; }
+  .ai.main .g-tumpuk-2 { animation-name: ai-tumpuk-2; }
+  .ai.main .g-tumpuk-3 { animation-name: ai-tumpuk-3; }
+  .ai.main .g-layang { animation-name: ai-layang; }
+  .ai.main .g-sendok { animation-name: ai-sendok; }
+  .ai.main .g-sumpit { animation-name: ai-sumpit; }
+  .ai.main .g-tangan { animation-name: ai-tangan; }
+  .ai.main .g-jari { animation-name: ai-jari; }
+  .ai.main .g-kepala { animation-name: ai-kepala; }
+  .ai.main .g-mata { animation-name: ai-mata; }
+  .ai.main .g-alis { animation-name: ai-alis; }
+  .ai.main .g-senyum { animation-name: ai-senyum; }
+  .ai.main .g-kaget { animation-name: ai-kaget; }
+  .ai.main .g-benang { animation-name: ai-benang; }
 }
 
-@keyframes ai-angka-1 {
-  0%, 28% { transform: scale(0); }
-  31% { transform: scale(1.14) rotate(-10deg); }
-  34% { transform: none; }
+@keyframes ai-tumpuk-1 {
+  0% { transform: scaleY(0.12); }
+  18% { transform: scaleY(1.04); }
+  21% { transform: none; }
 }
-@keyframes ai-angka-9 {
-  0%, 32.5% { transform: scale(0); }
-  35.5% { transform: scale(1.14) rotate(10deg); }
-  38.5% { transform: none; }
+@keyframes ai-tumpuk-2 {
+  0%, 4% { transform: scaleY(0.2); }
+  16% { transform: scaleY(1.04); }
+  19% { transform: none; }
 }
-@keyframes ai-angka-5 {
-  0%, 37% { transform: translate(-58.8px, -6.7px) rotate(-7deg) scale(0); }
-  40% { transform: translate(-58.8px, -6.7px) rotate(-17deg) scale(1.14); }
-  43%, 79% { transform: translate(-58.8px, -6.7px) rotate(-7deg); }
-  82% { transform: translate(-26px, 50px) rotate(-12deg); }
-  86% { transform: none; }
+@keyframes ai-tumpuk-3 {
+  0%, 8% { transform: scaleY(0.5); }
+  14% { transform: scaleY(1.06); }
+  17% { transform: none; }
 }
-@keyframes ai-angka-4 {
-  0%, 41.5% { transform: translate(57.5px, 13.8px) rotate(7deg) scale(0); }
-  44.5% { transform: translate(57.5px, 13.8px) rotate(17deg) scale(1.14); }
-  47.5%, 79% { transform: translate(57.5px, 13.8px) rotate(7deg); }
-  82% { transform: translate(30px, -48px) rotate(12deg); }
-  86% { transform: none; }
+@keyframes ai-layang {
+  0%, 14% { transform: none; }
+  20% { transform: translate(-144px, 10px) rotate(-10deg); }
+  25% { transform: translate(-254px, -6px) rotate(-10deg); }
+  31%, 37% { transform: translate(-364px, -12px) rotate(-6deg); }
+  50% { transform: translate(20px, 40px) rotate(10deg); }
+  54% { transform: translate(20px, 40px); }
+  62% { transform: none; }
+}
+@keyframes ai-sendok {
+  0%, 33% { transform: translate(-384px, -94px) scale(0); }
+  36%, 37% { transform: translate(-384px, -94px) scale(1); }
+  50% { transform: translate(0, -34px); }
+  54%, 74% { transform: none; }
+  78% { transform: translate(-50px, -20px) rotate(-24deg); }
+  86% { transform: translate(-100px, 260px) rotate(-70deg); }
+}
+@keyframes ai-sumpit {
+  0%, 59% { transform: translate(-164px, 50px) scale(0); }
+  62%, 64% { transform: translate(-164px, 50px) scale(1); }
+  74% { transform: translate(34px, -6px); }
+  78% { transform: none; }
+}
+@keyframes ai-tangan {
+  0%, 52% { transform: translate(80px, 220px); }
+  60%, 64% { transform: translate(-164px, 50px); }
+  74% { transform: translate(34px, -6px); }
+  78%, 82% { transform: none; }
+  90% { transform: translate(80px, 220px); }
+}
+@keyframes ai-jari {
+  0%, 52% { transform: translate(80px, 220px); }
+  60%, 64% { transform: translate(-164px, 50px); }
+  74% { transform: translate(34px, -6px); }
+  78%, 82% { transform: none; }
+  90% { transform: translate(80px, 220px); }
+}
+@keyframes ai-kepala {
+  0%, 14% { transform: rotate(4deg); }
+  31%, 40% { transform: rotate(-6deg); }
+  52% { transform: rotate(8deg); }
+  56% { transform: rotate(-4deg); }
+  64%, 74% { transform: rotate(6deg); }
+  84% { transform: rotate(-4deg); }
+  90% { transform: none; }
+}
+@keyframes ai-mata {
+  0%, 14% { transform: translate(2px, 1px); }
+  31%, 40% { transform: translate(3px, -3px); }
+  52%, 80% { transform: translate(2px, 4px); }
+}
+@keyframes ai-alis {
+  0%, 50% { transform: none; }
+  53%, 74% { transform: translateY(-5px); }
+  78% { transform: none; }
+}
+@keyframes ai-senyum {
+  0%, 50% { opacity: 1; }
+  51%, 77% { opacity: 0; }
+  78% { opacity: 1; }
+}
+@keyframes ai-kaget {
+  0%, 50% { opacity: 0; }
+  51%, 77% { opacity: 1; }
+  78% { opacity: 0; }
+}
+@keyframes ai-benang {
+  0%, 18% { transform: none; }
+  26% { transform: scaleY(1.5); }
+  37% { transform: none; }
+  50% { transform: scaleY(0.6); }
+  62% { transform: none; }
 }
