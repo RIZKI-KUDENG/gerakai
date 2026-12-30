@@ -7,7 +7,7 @@ Baca seluruhnya sebelum mengubah tampilan, ilustrasi, atau teks. Dokumen ini ber
 | Warna dasar, tata letak beranda | `src/depan/depan.css` |
 | Warna tokoh, goresan gambar, aturan gerak bersama | `src/ilustrasi/tokoh.css` |
 | Tokoh utuh, benang, bendera, surat | `src/ilustrasi/Panggung.tsx` (satu-satunya) |
-| Kepala, layang-layang, tangan untuk close-up | `src/ilustrasi/potongan.tsx` |
+| Kepala, layang-layang, tangan untuk close-up | `src/ilustrasi/potongan.tsx` (kepala dan layang-layang berasal dari `bagianTokoh.tsx`) |
 | Gambar kecil: jam, rumah, tanda tanya | `src/ilustrasi/ikon.tsx` |
 | Kerangka ilustrasi: gambar, keterangan, tombol | `src/ilustrasi/KerangkaCerita.tsx` |
 | Kapan cerita jalan, dan giliran antaradegan | `src/ilustrasi/usePemutarCerita.ts`, `src/ilustrasi/giliran.ts` |
@@ -114,7 +114,7 @@ Bab baru: isi di `src/bab/isi/<slug>.ts`, entri di `daftar.ts`, ikon di `dataBab
 Ikon bab: `viewBox="0 0 96 96"`, benang masuk dan keluar di `x=48` agar tersambung ke ikon berikutnya. Kelas: `w` warna bab, `m` warna bab muda, `k` putih, `t` garis tinta, `p` garis putih. Paling banyak 6 path, tanpa gerak.
 
 ## 4. Tokoh dan ilustrasi
-Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `potongan.tsx`; adegan tidak menyalin tokoh, cukup mengisi surat, hasil kerja AI, dan benda lain lewat prop. Perbaikan tokoh dilakukan di sana dan berlaku di semua halaman.
+Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagianTokoh.tsx`; adegan tidak menyalin tokoh, cukup mengisi surat, hasil kerja AI, dan benda lain lewat prop. Perbaikan tokoh dilakukan di sana dan berlaku di semua halaman.
 
 - **Wajib tetap:** rambut tebal berjambul ke depan, kacamata bulat, hoodie dengan tudung, celana pendek, sandal jepit, kulit cokelat, mata titik, badan menghadap kanan. Tinggi duduk sekitar 3 kali tinggi kepala beserta rambut. Laptop di pangkuan dan bangku tetap ada selama ia duduk; keduanya hilang saat berdiri.
 - **Boleh berubah:** duduk atau berdiri, sudut kedua lengan, kepala, letak mata, alis, mulut (`g-senyum` atau `g-kaget`), isi surat, hasil kerja AI, isi kedua tangan, dan satu benda besar di kanan (halaman web, ponsel). Tokoh kedua atau pakaian lain perlu izin pemilik.
@@ -227,7 +227,7 @@ Tiap gambar hanya untuk satu gagasan. Gambar yang tidak bisa dipahami saat teksn
 
 **Membuat adegan sela:**
 1. Buat `src/ilustrasi/sela/<slug>-<nama>.tsx` dan `.css`. Pakai `<CeritaLepas kelas="xx" tinggi={400}>`; bidangnya 680 lebar, dan yang keluar tepi terpotong.
-2. Rangkai dari `Layang`, `Tangan`, `Kepala`, `Kepalan`, dan `Ikon`. Letak di grup luar, gerak di grup `g-*` di dalamnya, seperti adegan pembuka. Ikon yang diperbesar lebih dari 1,5 kali memakai kelas `ikon sedang` atau `ikon tipis`.
+2. Rangkai dari `Layang`, `Tangan`, `Kepala`, dan `Ikon`. `Tangan` punya pose `jepit`, `genggam`, dan `jempol`, dipakai pada skala 0,9 sampai 1; untuk `jepit`, taruh `JariJepit` di belakang kertas dengan letak dan gerak yang sama. `Kepalan` hanya untuk tokoh utuh karena terlalu polos bila diperbesar. Letak di grup luar, gerak di grup `g-*` di dalamnya, seperti adegan pembuka. Ikon yang diperbesar lebih dari 1,5 kali memakai kelas `ikon sedang` atau `ikon tipis`.
 3. Satu benang berkelas `g-benang` harus bergerak, karena akhir geraknya menandai cerita selesai.
 4. Benda yang dibawa tangan memakai jarak dan persen yang sama dengan tangannya.
 5. Tambahkan `{ jenis: 'adegan', nama: '<slug>-<nama>' }` di isi bab, lalu catat di tabel "Adegan yang sudah ada".
@@ -273,14 +273,14 @@ Batas gambar berlaku untuk tiap adegan, bukan untuk jumlah adegan dalam satu hal
 | Yang diukur | Batas | Acuan saat ditulis |
 | --- | --- | --- |
 | Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 10 kB | bab 9,1 sampai 9,6 kB |
-| Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,5 kB | 4,5 kB, sudah penuh |
+| Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,5 kB | 4,4 kB, hampir penuh |
 | Gerak bawaan (`Cerita`), sekali per halaman yang memakainya | 1,5 kB | 1,3 kB |
 | Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 1,1; bab 4 1,9; bab 5 2,0; bab 6 2,0; bab 7 2,0 kB |
-| Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`), sekali per halaman | 4 kB | 3,4 kB |
+| Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`, `potongan`), sekali per halaman | 4,5 kB | 4,4 kB |
 | Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,6 sampai 1,8; interaktif 0,7 sampai 1,0 kB |
-| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 30 kB | bab 2 26,9 kB |
-| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 34; bab 4 27; bab 5 28; bab 6 30; bab 7 28; sela 15 sampai 18; interaktif 12 sampai 33 |
-| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 58; bab 4 53; bab 5 54; bab 6 53; bab 7 47; sela 24 sampai 29; interaktif 29 sampai 56 |
+| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 30 kB | bab 2 27,5 kB |
+| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 34; bab 4 27; bab 5 28; bab 6 30; bab 7 28; sela 15 sampai 19; interaktif 12 sampai 33 |
+| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 58; bab 4 53; bab 5 54; bab 6 53; bab 7 47; sela 33 sampai 34; interaktif 29 sampai 56 |
 | Adegan yang bergerak bersamaan | 1 | 1 |
 | Berkas huruf | 1 | 47 kB |
 | Dependensi baru, permintaan ke domain lain, gambar bitmap | 0 | 0 |

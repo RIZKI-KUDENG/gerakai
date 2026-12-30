@@ -82,8 +82,9 @@ export default function SelaTanya() {
       </g>
       <g transform="translate(150 296)">
         <g className="g-tangan">
-          <g transform="scale(2.500)">
-            <Tangan dari="-10 14" ke="L-70 70" />
+          <path className="benang" d="M-10 0Q-38 8-46 42" />
+          <g transform="translate(11 -5) rotate(-72) scale(.920)">
+            <Tangan pose="genggam" lengan={32} />
           </g>
         </g>
       </g>

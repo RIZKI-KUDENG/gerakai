@@ -1,9 +1,13 @@
 import { CeritaLepas } from '../KerangkaCerita';
 import { Ikon, type NamaIkon } from '../ikon';
-import { Layang, Tangan } from '../potongan';
+import { JariJepit, Layang, Tangan } from '../potongan';
 import './cara-menyuruh-ai-bahan.css';
 
 const BARIS: NamaIkon[] = ['balon', 'kue', 'silang', 'kartu'];
+
+/** Jari di belakang baris dan tangan di depannya memakai letak yang sama. */
+const LETAK_TANGAN = 'translate(259 -12)';
+const ARAH_TANGAN = 'scale(-1 1) rotate(-30)';
 
 /** Close-up surat perintah: tiap baris yang ditempel mengubah kartu buatan AI. */
 export default function SelaBahan() {
@@ -66,6 +70,13 @@ export default function SelaBahan() {
 
       {/* Surat perintah */}
       <path className="surat aksen" d="M35 108H275V350H35Z" />
+      <g transform={LETAK_TANGAN}>
+        <g className="g-tangan">
+          <g transform={ARAH_TANGAN}>
+            <JariJepit />
+          </g>
+        </g>
+      </g>
       {BARIS.map((ikon, i) => (
         <g key={ikon} transform={`translate(155 ${148 + i * 54})`}>
           <g className={`g-baris-${i + 1}`}>
@@ -77,10 +88,10 @@ export default function SelaBahan() {
           </g>
         </g>
       ))}
-      <g transform="translate(262 0)">
+      <g transform={LETAK_TANGAN}>
         <g className="g-tangan">
-          <g transform="scale(2.300)">
-            <Tangan ke="L46 190" />
+          <g transform={ARAH_TANGAN}>
+            <Tangan pose="jepit" lengan={-43} />
           </g>
         </g>
       </g>

@@ -129,6 +129,10 @@
 .ikon.putih { stroke: #fff; }
 .surat.aksen { fill: var(--aksen); stroke-width: 4; } /* surat besar di close-up */
 .jari { fill: none; stroke: var(--kulit); stroke-width: 8; }
+.jari.besar { stroke-width: 15; } /* tangan close-up */
+.jari.jempol { stroke-width: 19; }
+.jari.gelap { stroke: var(--kulit-gelap); }
+.jari.jempol.gelap { stroke-width: 24; }
 .panggung .lurus { stroke-linecap: butt; }
 
 /* Surat tumbuh dari pusatnya sendiri */

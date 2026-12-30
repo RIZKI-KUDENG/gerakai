@@ -22,7 +22,7 @@ export default defineConfig({
             return 'react-vendor';
           }
           // Satu berkas untuk kerangka ilustrasi, supaya tidak terpecah menjadi beberapa permintaan.
-          if (/src\/ilustrasi\/(KerangkaCerita|Panggung|potongan|giliran|usePemutarCerita|tokoh)\./.test(id)) {
+          if (/src\/ilustrasi\/(KerangkaCerita|Panggung|bagianTokoh|giliran|usePemutarCerita|tokoh)\./.test(id)) {
             return 'kerangka';
           }
         },

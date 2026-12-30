@@ -1,5 +1,5 @@
 import { useId, type ReactNode, type RefObject } from 'react';
-import { Kepala, Kepalan, Layang } from './potongan';
+import { Kepala, Kepalan, Layang } from './bagianTokoh';
 
 const BADAN =
   'M103 344C97 312 98 276 107 256 116 236 156 232 164 252 171 280 167 316 164 344Z';
@@ -107,7 +107,7 @@ export type IsiPanggung = {
   depan?: ReactNode;
 };
 
-/** Tokoh utuh dengan benang dan layang-layang. Potongannya ada di potongan.tsx. */
+/** Tokoh utuh dengan benang dan layang-layang. Potongannya ada di bagianTokoh.tsx. */
 export function Panggung({
   refPanggung,
   label,

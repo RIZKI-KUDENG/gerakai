@@ -1,6 +1,6 @@
 import { CeritaLepas } from '../KerangkaCerita';
 import { Ikon, type NamaIkon } from '../ikon';
-import { Layang, Tangan } from '../potongan';
+import { JariJepit, Layang, Tangan } from '../potongan';
 import './cara-menyuruh-ai-percakapan.css';
 
 function Baris({ ikon }: { ikon: NamaIkon }) {
@@ -16,6 +16,10 @@ function Baris({ ikon }: { ikon: NamaIkon }) {
 
 /** Koreksi yang disodorkan dari kanan, ujungnya menunjuk baris yang salah. */
 const CATATAN = 'M-44-36H62V36H-44V14L-66 0-44-14Z';
+
+/** Jari di belakang catatan dan tangan di depannya memakai letak yang sama. */
+const LETAK_TANGAN = 'translate(594 220)';
+const ARAH_JEPIT = 'scale(-.9 .9) rotate(-50)';
 
 /** Close-up balasan untuk pelanggan yang dikoreksi dua kali. */
 export default function SelaPercakapan() {
@@ -76,6 +80,15 @@ export default function SelaPercakapan() {
         </g>
       </g>
 
+      <g transform={LETAK_TANGAN}>
+        <g className="g-tangan">
+          <g className="g-jepit">
+            <g transform={ARAH_JEPIT}>
+              <JariJepit />
+            </g>
+          </g>
+        </g>
+      </g>
       <g transform="translate(540 192)">
         <g className="g-catatan-1">
           <path className="surat aksen" d={CATATAN} />
@@ -92,12 +105,17 @@ export default function SelaPercakapan() {
           </g>
         </g>
       </g>
-      <g transform="translate(606 206)">
+      <g transform={LETAK_TANGAN}>
         <g className="g-tangan">
-          <g transform="scale(-2.300 2.300)">
-            <Tangan dari="-9 12" ke="L-70 60">
-              <path className="jari g-jempol" d="M0-8-2-25" />
-            </Tangan>
+          <g className="g-jepit">
+            <g transform={ARAH_JEPIT}>
+              <Tangan pose="jepit" lengan={-23} />
+            </g>
+          </g>
+          <g className="g-jempol">
+            <g transform="scale(-1 1)">
+              <Tangan pose="jempol" lengan={-8} />
+            </g>
           </g>
         </g>
       </g>

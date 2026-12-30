@@ -6,7 +6,8 @@
 /* Pose akhir */
 .mp .g-panjang { transform-origin: 0 222px; transform: scaleY(0); }
 .mp .g-uang { transform: scaleY(0); }
-.mp .g-tangan { transform: translate(-150px, 164px); }
+.mp .g-tangan { transform: translate(-142px, 154px); }
+.mp .g-jepit { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mp.main .g-benang { animation-name: mp-benang; }
@@ -20,6 +21,7 @@
   .mp.main .g-catatan-1 { animation-name: mp-catatan-1; }
   .mp.main .g-catatan-2 { animation-name: mp-catatan-2; }
   .mp.main .g-tangan { animation-name: mp-tangan; }
+  .mp.main .g-jepit { animation-name: mp-jepit; }
   .mp.main .g-jempol { animation-name: mp-jempol; }
 }
 
@@ -73,7 +75,11 @@
   40% { transform: translate(260px, 40px); }
   61% { transform: translate(240px, 86px); }
   67%, 69% { transform: translateY(86px); }
-  74%, 82% { transform: translate(260px, 164px); }
+  74%, 82% { transform: translate(260px, 154px); }
+}
+@keyframes mp-jepit {
+  0%, 76% { opacity: 1; }
+  77% { opacity: 0; }
 }
 @keyframes mp-jempol {
   0%, 76% { opacity: 0; }
