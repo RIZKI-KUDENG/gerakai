@@ -21,7 +21,7 @@ Baca seluruhnya sebelum mengubah tampilan, ilustrasi, atau teks. Dokumen ini ber
 | Contoh pembuka bertokoh utuh dengan gerak sendiri | `edit-video`, `hubungkan-aplikasi`, `kalau-ai-salah` di `src/ilustrasi/adegan/` |
 | Contoh pembuka bertempat (`CeritaLepas`) | `cara-menyuruh-ai`, `web-sederhana` di `src/ilustrasi/adegan/` |
 | Ikon bab di beranda | `src/beranda/dataBab.ts` |
-| Judul, ringkasan yang tampil, warna per bab | `src/bab/daftar.ts` |
+| Judul, ringkasan, jenjang, warna per bab | `src/bab/daftar.ts` |
 | Tampilan dan komponen bab | `src/bab/bab.css`, `src/bab/KomponenBlok.tsx`, `src/bab/HalamanBab.tsx` |
 | Bentuk data dan isi bab | `src/bab/tipe.ts`, `src/bab/isi/*.ts` |
 
@@ -78,14 +78,15 @@ Huruf: Schibsted Grotesk (`src/depan/huruf/`, bobot 400 sampai 800). Pakai 400 d
 | --- | --- |
 | Judul halaman | `h1` di masing-masing CSS (`clamp`) |
 | Judul bagian | `h2` (beranda), `.b-subjudul` (bab) |
-| Judul butir bab di beranda | `.bab h3` |
+| Judul kelompok jenjang di beranda | `.jenjang-judul` (`h3`) |
+| Judul butir bab di beranda | `.bab h4` |
 | Teks isi | `body` |
 | Teks kecil | `.langkah` (beranda), `.meta-baca` (bab); jangan lebih kecil dari 0.9375rem |
 
 Lebar: kolom 45rem termasuk padding (`main` dan `.halaman-bab`), teks bab 36em, pengantar 34em. Titik ubah satu: `max-width: 36rem`. Jarak antarblok diatur `.isi-bab > * + *`; jarak khusus hanya ada pada `subjudul`, `prompt`, dan `banding`. Sudut membulat paling besar 0.5rem. Tanpa bayangan dan gradasi.
 
 ## 3. Tata letak dan komponen
-Beranda, berurutan: nama, `h1`, satu kalimat pengantar, adegan, empat keterangan, tombol putar, daftar bab. Tidak ada tombol ajakan di pembuka. Tiap baris daftar bab adalah satu tautan utuh (`.bab-tautan`) ke `/bab/<slug>/`; garis bawah muncul di judulnya saat disorot.
+Beranda, berurutan: nama, `h1`, satu kalimat pengantar, adegan, empat keterangan, tombol putar, daftar bab. Tidak ada tombol ajakan di pembuka. Daftar bab dan menu `Bab` di navbar dikelompokkan menurut jenjang (`Dasar`, `Menengah`, `Lanjut`) dari satu sumber di `src/bab/daftar.ts`; jenjang tanpa bab tidak ditampilkan. Di beranda, tiap kelompok menampilkan judul `h3` di atas garis pemisah penuh, garis pemisah tipis antarbaris dimulai di kanan kolom ikon agar tidak memotong benang penyambung, dan tanda panah kanan tipis di ujung baris. Tiap baris daftar bab adalah satu tautan utuh (`.bab-tautan`) ke `/bab/<slug>/`; garis bawah muncul di judulnya saat disorot. Menu `Bab` di navbar bisa digulir bila lebih tinggi dari layar.
 
 Halaman bab, berurutan: tautan pulang, kepala bab (nomor, judul, ringkasan, menit baca), ilustrasi bila ada, isi, navigasi bab sebelum dan sesudah. Semua satu kolom. Nomor, judul, dan ringkasan di kepala bab hanya diambil dari `daftar.ts`, supaya tidak berganti saat isi selesai dimuat; `ringkas` di `isi/*.ts` tidak ditampilkan.
 

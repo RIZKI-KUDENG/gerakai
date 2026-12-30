@@ -2,7 +2,11 @@
 
 Panduan berbahasa Indonesia tentang bekerja dengan AI. Dibangun dengan Vite, React, dan TypeScript.
 
-## Tujuh bab
+## Daftar bab
+
+Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di `src/bab/daftar.ts` dan dipakai bersama di beranda serta menu `Bab` pada navbar. Jenjang tanpa bab tidak ditampilkan.
+
+### Dasar
 
 1. **AI itu apa** — Apa yang bisa ia bantu, dan apa yang tetap jadi keputusanmu.
 2. **Cara menyuruh AI** — Menulis perintah yang jelas supaya hasilnya tidak meleset.
@@ -29,7 +33,7 @@ npm run preview
 ## Struktur folder
 
 - `index.html` — Halaman beranda.
-- `bab/<slug>/index.html` — Tujuh halaman bab.
+- `bab/<slug>/index.html` — Halaman tiap bab.
 - `src/main.tsx` — Titik masuk beranda.
 - `src/beranda/` — Komponen, panggung ilustrasi, ikon bab, dan pemutar cerita beranda.
 - `src/bab/` — Daftar bab, tipe blok, komponen halaman bab, gaya, dan isi bab di `src/bab/isi/`.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { daftarBab } from '../bab/daftar';
+import { kelompokkanBab } from '../bab/daftar';
 import { LogoGitHub } from './KreditPembuat';
 import './navigasi.css';
 
@@ -7,6 +7,7 @@ export function Navigasi({ slug }: { slug?: string }) {
   const [buka, setBuka] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
   const daftar = useRef<HTMLDivElement>(null);
+  const kelompok = kelompokkanBab();
 
   useEffect(() => {
     if (!buka) return;
@@ -42,14 +43,26 @@ export function Navigasi({ slug }: { slug?: string }) {
         Bab
       </button>
       <div id="menu-bab" ref={daftar} hidden={!buka}>
-        {daftarBab.map((bab) => (
-          <a
-            key={bab.slug}
-            href={`/bab/${bab.slug}/`}
-            aria-current={slug === bab.slug ? 'page' : undefined}
+        {kelompok.map((jenjang) => (
+          <div
+            key={jenjang.kode}
+            className="menu-kelompok"
+            role="group"
+            aria-labelledby={`menu-jenjang-${jenjang.kode}`}
           >
-            {bab.nomor}. {bab.judul}
-          </a>
+            <p id={`menu-jenjang-${jenjang.kode}`} className="menu-jenjang">
+              {jenjang.nama}
+            </p>
+            {jenjang.bab.map((bab) => (
+              <a
+                key={bab.slug}
+                href={`/bab/${bab.slug}/`}
+                aria-current={slug === bab.slug ? 'page' : undefined}
+              >
+                {bab.nomor}. {bab.judul}
+              </a>
+            ))}
+          </div>
         ))}
       </div>
       <a

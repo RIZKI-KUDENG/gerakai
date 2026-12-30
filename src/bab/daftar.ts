@@ -1,8 +1,23 @@
+export type JenjangBab = 'dasar' | 'menengah' | 'lanjut';
+
+export type InfoJenjang = {
+  kode: JenjangBab;
+  nama: string;
+};
+
+/** Urutan dan nama jenjang untuk beranda dan menu navbar. */
+export const URUTAN_JENJANG: InfoJenjang[] = [
+  { kode: 'dasar', nama: 'Dasar' },
+  { kode: 'menengah', nama: 'Menengah' },
+  { kode: 'lanjut', nama: 'Lanjut' },
+];
+
 export type InfoBab = {
   slug: string;
   nomor: number;
   judul: string;
   ringkas: string;
+  jenjang: JenjangBab;
   /** Warna bab dari depan.html, untuk aksen garis atau tanda visual. */
   warna: string;
   /** Turunan warna yang cukup gelap agar teks tetap terbaca di atas putih (kontras >= 4.8:1). */
@@ -15,6 +30,7 @@ export const daftarBab: InfoBab[] = [
     nomor: 1,
     judul: 'AI itu apa',
     ringkas: 'Apa yang bisa ia bantu, dan apa yang tetap jadi keputusanmu.',
+    jenjang: 'dasar',
     warna: '#f0479b',
     warnaTeks: '#c23f85',
   },
@@ -23,6 +39,7 @@ export const daftarBab: InfoBab[] = [
     nomor: 2,
     judul: 'Cara menyuruh AI',
     ringkas: 'Menulis perintah yang jelas supaya hasilnya tidak meleset.',
+    jenjang: 'dasar',
     warna: '#f58a07',
     warnaTeks: '#a4621b',
   },
@@ -31,6 +48,7 @@ export const daftarBab: InfoBab[] = [
     nomor: 3,
     judul: 'Workflow dasar',
     ringkas: 'Rencanakan, kerjakan, periksa, perbaiki, lalu putar lagi.',
+    jenjang: 'dasar',
     warna: '#1fa855',
     warnaTeks: '#21814d',
   },
@@ -39,6 +57,7 @@ export const daftarBab: InfoBab[] = [
     nomor: 4,
     judul: 'Praktik edit video',
     ringkas: 'Dari naskah dan potongan gambar sampai video yang siap ditonton.',
+    jenjang: 'dasar',
     warna: '#e8382c',
     warnaTeks: '#d3362e',
   },
@@ -47,6 +66,7 @@ export const daftarBab: InfoBab[] = [
     nomor: 5,
     judul: 'Praktik membuat web sederhana',
     ringkas: 'Dari catatan ide sampai halaman yang terbuka di browsermu.',
+    jenjang: 'dasar',
     warna: '#2f6bff',
     warnaTeks: '#2e67f3',
   },
@@ -56,6 +76,7 @@ export const daftarBab: InfoBab[] = [
     judul: 'Menghubungkan AI ke aplikasi lain',
     ringkas:
       'Misalnya, AI membaca grup chat yang kamu izinkan. Pesan baru terkirim setelah kamu setujui.',
+    jenjang: 'dasar',
     warna: '#0aa3a8',
     warnaTeks: '#127e88',
   },
@@ -64,10 +85,23 @@ export const daftarBab: InfoBab[] = [
     nomor: 7,
     judul: 'Kalau AI salah',
     ringkas: 'Mengenali jawaban yang melenceng, lalu menariknya kembali.',
+    jenjang: 'dasar',
     warna: '#8a4dff',
     warnaTeks: '#864bf7',
   },
 ];
+
+export type KelompokBab = InfoJenjang & {
+  bab: InfoBab[];
+};
+
+/** Kelompokkan bab menurut urutan jenjang; jenjang tanpa bab tidak disertakan. */
+export function kelompokkanBab(daftar: InfoBab[] = daftarBab): KelompokBab[] {
+  return URUTAN_JENJANG.map((jenjang) => ({
+    ...jenjang,
+    bab: daftar.filter((b) => b.jenjang === jenjang.kode),
+  })).filter((kelompok) => kelompok.bab.length > 0);
+}
 
 export function cariInfoBab(slug: string): InfoBab | undefined {
   return daftarBab.find((b) => b.slug === slug);

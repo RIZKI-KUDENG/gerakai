@@ -17,7 +17,7 @@ export function Beranda() {
 
       <CeritaHalo />
 
-      <h2>Tujuh bab, dibaca berurutan</h2>
+      <h2>Dibaca berurutan, dari dasar</h2>
       <DaftarBab />
 
       <KreditPembuat />
