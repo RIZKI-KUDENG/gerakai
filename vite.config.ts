@@ -16,6 +16,7 @@ export default defineConfig({
         'bab-web-sederhana': 'bab/web-sederhana/index.html',
         'bab-hubungkan-aplikasi': 'bab/hubungkan-aplikasi/index.html',
         'bab-kalau-ai-salah': 'bab/kalau-ai-salah/index.html',
+        'bab-token': 'bab/token/index.html',
       },
       output: {
         manualChunks(id) {

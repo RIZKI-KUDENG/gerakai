@@ -1,0 +1,166 @@
+/*
+ * Sela "Pergi dihitung, pulang juga dihitung": pintu putar.
+ * 0-26   tiga keping naik, pintu berputar, papan dicatat
+ * 26-46  empat kelompok balasan turun lewat pintu yang sama lalu menumpuk
+ * 46-60  tangan menarik benang, tumpukan bergoyang
+ * 60-100 obrolan baru: tumpukan lama pergi, papan kedua masuk, empat keping naik, tiga keping turun
+ * Catatan di papan pertama sengaja tidak dihapus: token yang sudah terpakai tidak kembali.
+ * Jalur benang di layar: x = 84 + 0,819 s, y = 322 - 0,574 s.
+ */
+
+.turus { stroke-width: 7; }
+
+/* Pose akhir */
+.tb .g-kirim-1, .tb .g-kirim-2 { transform: translateX(400px) scale(0); }
+.tb .g-tumpuk { transform: translateX(-330px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tb.main .g-kirim-1 { animation-name: tb-kirim-1; }
+  .tb.main .g-kirim-2 { animation-name: tb-kirim-2; }
+  .tb.main .g-pintu { animation-name: tb-pintu; }
+  .tb.main .g-papan { animation-name: tb-papan; }
+  .tb.main .g-catat-1 { animation-name: tb-catat-1; }
+  .tb.main .g-catat-2 { animation-name: tb-catat-2; }
+  .tb.main .g-hitung-1 { animation-name: tb-hitung-1; }
+  .tb.main .g-hitung-2 { animation-name: tb-hitung-2; }
+  .tb.main .g-hitung-3 { animation-name: tb-hitung-3; }
+  .tb.main .g-hitung-4 { animation-name: tb-hitung-4; }
+  .tb.main .g-hitung-5 { animation-name: tb-hitung-5; }
+  .tb.main .g-balas-1 { animation-name: tb-balas-1; }
+  .tb.main .g-balas-2 { animation-name: tb-balas-2; }
+  .tb.main .g-balas-3 { animation-name: tb-balas-3; }
+  .tb.main .g-balas-4 { animation-name: tb-balas-4; }
+  .tb.main .g-balas-5 { animation-name: tb-balas-5; }
+  .tb.main .g-tumpuk { animation-name: tb-tumpuk; }
+  .tb.main .g-tangan { animation-name: tb-tangan; }
+  .tb.main .g-layang { animation-name: tb-layang; }
+  .tb.main .g-benang { animation-name: tb-benang; }
+}
+
+@keyframes tb-kirim-1 {
+  0%, 1% { transform: translateX(30px) scale(0); }
+  5%, 7% { transform: translateX(48px); }
+  19% { transform: translateX(250px); }
+  23% { transform: translateX(400px) scale(0); }
+}
+@keyframes tb-kirim-2 {
+  0%, 66% { transform: translateX(30px) scale(0); }
+  69%, 70% { transform: translateX(30px); }
+  76% { transform: translateX(220px); }
+  79% { transform: translateX(400px) scale(0); }
+}
+@keyframes tb-pintu {
+  0%, 8% { transform: none; }
+  19% { transform: rotate(360deg); }
+  29% { transform: rotate(360deg); }
+  47% { transform: rotate(-1080deg); }
+  71% { transform: rotate(-1080deg); }
+  77% { transform: rotate(-600deg); }
+  81% { transform: rotate(-600deg); }
+  87% { transform: rotate(-960deg); }
+  87.1% { transform: rotate(120deg); }
+  87.2% { transform: none; }
+}
+@keyframes tb-papan {
+  0%, 60% { transform: translateX(200px); }
+  67% { transform: translateX(-5px); }
+  69% { transform: none; }
+}
+@keyframes tb-catat-1 {
+  0%, 15% { opacity: 0; }
+  17% { opacity: 1; }
+}
+@keyframes tb-catat-2 {
+  0%, 74% { opacity: 0; }
+  76% { opacity: 1; }
+}
+@keyframes tb-hitung-1 {
+  0%, 31% { opacity: 0; }
+  32% { opacity: 1; }
+}
+@keyframes tb-hitung-2 {
+  0%, 35% { opacity: 0; }
+  36% { opacity: 1; }
+}
+@keyframes tb-hitung-3 {
+  0%, 39% { opacity: 0; }
+  40% { opacity: 1; }
+}
+@keyframes tb-hitung-4 {
+  0%, 43% { opacity: 0; }
+  44% { opacity: 1; }
+}
+@keyframes tb-hitung-5 {
+  0%, 84% { opacity: 0; }
+  85% { opacity: 1; }
+}
+/* Letak akhir kelompok pertama 132, 367; tiap baris berikutnya naik 24 dan bergeser 6 */
+@keyframes tb-balas-1 {
+  0%, 26% { transform: translate(286px, -275px) rotate(-35deg) scale(0); }
+  28% { transform: translate(204px, -217px) rotate(-35deg); }
+  34% { transform: translate(22px, -90px) rotate(-35deg); }
+  37% { transform: none; }
+}
+@keyframes tb-balas-2 {
+  0%, 30% { transform: translate(280px, -251px) rotate(-35deg) scale(0); }
+  32% { transform: translate(198px, -193px) rotate(-35deg); }
+  38% { transform: translate(16px, -66px) rotate(-35deg); }
+  41% { transform: none; }
+}
+@keyframes tb-balas-3 {
+  0%, 34% { transform: translate(286px, -227px) rotate(-35deg) scale(0); }
+  36% { transform: translate(204px, -169px) rotate(-35deg); }
+  42% { transform: translate(22px, -42px) rotate(-35deg); }
+  45% { transform: none; }
+}
+@keyframes tb-balas-4 {
+  0%, 38% { transform: translate(280px, -203px) rotate(-35deg) scale(0); }
+  40% { transform: translate(198px, -145px) rotate(-35deg); }
+  46% { transform: translate(16px, -18px) rotate(-35deg); }
+  48% { transform: none; }
+}
+@keyframes tb-balas-5 {
+  0%, 79% { transform: translate(286px, -275px) rotate(-35deg) scale(0); }
+  81% { transform: translate(204px, -217px) rotate(-35deg); }
+  87% { transform: translate(22px, -90px) rotate(-35deg); }
+  91% { transform: none; }
+}
+@keyframes tb-tumpuk {
+  0%, 48% { transform: none; }
+  50% { transform: translateX(-5px); }
+  53% { transform: translateX(5px); }
+  56%, 60% { transform: none; }
+  67% { transform: translateX(-330px); }
+}
+@keyframes tb-tangan {
+  0%, 5% { transform: none; }
+  8% { transform: translate(5px, -4px); }
+  12%, 48% { transform: none; }
+  51% { transform: translate(-12px, 8px); }
+  54% { transform: translate(3px, -2px); }
+  58%, 69% { transform: none; }
+  71% { transform: translate(5px, -4px); }
+  75% { transform: none; }
+}
+@keyframes tb-layang {
+  0%, 20% { transform: none; }
+  23% { transform: scale(1.1); }
+  27% { transform: rotate(10deg); }
+  31% { transform: rotate(-8deg); }
+  35% { transform: rotate(8deg); }
+  39% { transform: rotate(-8deg); }
+  43%, 48% { transform: none; }
+  51% { transform: rotate(-14deg); }
+  57%, 77% { transform: none; }
+  79% { transform: scale(1.1); }
+  82% { transform: rotate(8deg); }
+  86% { transform: none; }
+}
+@keyframes tb-benang {
+  0%, 48% { transform: none; }
+  51% { transform: scaleY(0.1); }
+  55% { transform: scaleY(1.4); }
+  59%, 91% { transform: none; }
+  93% { transform: scaleY(1.2); }
+  95% { transform: none; }
+}

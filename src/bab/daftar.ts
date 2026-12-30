@@ -89,6 +89,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#8a4dff',
     warnaTeks: '#864bf7',
   },
+  {
+    slug: 'token',
+    nomor: 9,
+    judul: 'Token',
+    ringkas: 'Cara AI memotong tulisan, dan kenapa itu menentukan biaya dan batas.',
+    jenjang: 'menengah',
+    warna: '#b93ad0',
+    warnaTeks: '#a832bf',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

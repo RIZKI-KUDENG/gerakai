@@ -16,6 +16,10 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 6. **Menghubungkan AI ke aplikasi lain** — Misalnya, AI membaca grup chat yang kamu izinkan. Pesan baru terkirim setelah kamu setujui.
 7. **Kalau AI salah** — Mengenali jawaban yang melenceng, lalu menariknya kembali.
 
+### Menengah
+
+9. **Token** — Cara AI memotong tulisan, dan kenapa itu menentukan biaya dan batas.
+
 ## Menjalankan
 
 ```bash

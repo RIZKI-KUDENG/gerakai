@@ -46,4 +46,11 @@ export const IKON_BAB: Record<string, PathIkon[]> = {
     { className: 'p', d: 'M84 36 42 88M50 50Q74 52 86 72' },
     { className: 't', d: 'M42 88C30 92 30 76 20 82S14 94 6 88' },
   ],
+  token: [
+    { className: 't', d: 'M48 0V96' },
+    { className: 'w', d: 'M26 6 72 10 70 40 24 36Z' },
+    { className: 'm', d: 'M34 42 64 45 62 59 32 56Z' },
+    { className: 'w', d: 'M24 62 74 66 72 90 22 86Z' },
+    { className: 'p', d: 'M36 20 60 22M34 28 52 30M34 74 62 77' },
+  ],
 };
