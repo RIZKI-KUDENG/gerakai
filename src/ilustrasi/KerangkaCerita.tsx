@@ -1,4 +1,4 @@
-import { useRef, type ReactNode, type RefObject } from 'react';
+import { useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { Panggung, type IsiPanggung } from './Panggung';
 import { usePemutarCerita } from './usePemutarCerita';
 import './tokoh.css';
@@ -8,16 +8,18 @@ type Langkah = { judul: string; teks: string };
 type Keterangan = {
   /** Kelas pembatas pose dan gerak, misalnya `ev`. Wajib beda tiap adegan. */
   kelas?: string;
-  /** Empat keterangan. Waktunya diatur `langkah-1` sampai `langkah-4` di tokoh.css. */
-  langkah: [Langkah, Langkah, Langkah, Langkah];
+  /** Dua sampai empat keterangan. Waktu bergantinya diatur menurut jumlahnya di tokoh.css. */
+  langkah: [Langkah, Langkah] | [Langkah, Langkah, Langkah] | [Langkah, Langkah, Langkah, Langkah];
+  /** Lama satu putaran, 8 sampai 11 detik. Bawaannya 10. */
+  detik?: number;
 };
 
 export type CeritaProps = IsiPanggung & Keterangan;
 
 /** Tokoh utuh, keterangan, dan tombol putar, tanpa pose dan gerak. Adegan menulisnya sendiri. */
-export function KerangkaCerita({ kelas, langkah, ...isi }: CeritaProps) {
+export function KerangkaCerita({ kelas, langkah, detik, ...isi }: CeritaProps) {
   return (
-    <Bingkai kelas={kelas} langkah={langkah}>
+    <Bingkai kelas={kelas} langkah={langkah} detik={detik}>
       {(ref) => <Panggung refPanggung={ref} {...isi} />}
     </Bingkai>
   );
@@ -31,12 +33,13 @@ export function KerangkaCerita({ kelas, langkah, ...isi }: CeritaProps) {
 export function CeritaLepas({
   kelas,
   langkah,
+  detik,
   label,
   tinggi,
   children,
 }: Keterangan & { label: string; tinggi: number; children: ReactNode }) {
   return (
-    <Bingkai kelas={kelas} langkah={langkah}>
+    <Bingkai kelas={kelas} langkah={langkah} detik={detik}>
       {(ref) => (
         <svg
           ref={ref}
@@ -55,6 +58,7 @@ export function CeritaLepas({
 function Bingkai({
   kelas,
   langkah,
+  detik = 10,
   children,
 }: Keterangan & { children: (ref: RefObject<SVGSVGElement | null>) => ReactNode }) {
   const refPanggung = useRef<SVGSVGElement | null>(null);
@@ -66,11 +70,11 @@ function Bingkai({
     .join(' ');
 
   return (
-    <figure className={kelasCerita}>
+    <figure className={kelasCerita} style={{ '--detik': `${detik}s` } as CSSProperties}>
       {children(refPanggung)}
 
       <figcaption>
-        <ol className="langkah">
+        <ol className={`langkah babak-${langkah.length}`}>
           {langkah.map(({ judul, teks }, i) => (
             <li key={judul} className={`l-${i + 1}`}>
               <b>{judul}</b> {teks}

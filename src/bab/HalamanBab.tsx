@@ -19,7 +19,7 @@ type StatusMuat =
 /** Pemuat gambar hanya diambil oleh bab yang isinya memuat adegan atau interaksi. */
 async function gambarUntuk(isi: Blok[]): Promise<GambarBab> {
   if (!isi.some((blok) => blok.jenis === 'adegan' || 'gambar' in blok)) {
-    return { adegan: {}, interaktif: {} };
+    return { adegan: {}, interaktif: {}, kendali: {} };
   }
   return (await import('./muatGambar')).muatGambar(isi);
 }

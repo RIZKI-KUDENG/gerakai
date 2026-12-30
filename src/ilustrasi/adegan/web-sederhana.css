@@ -1,188 +1,121 @@
 /*
- * Adegan "Praktik membuat web sederhana": duduk, tangan dekat menunjuk halaman yang disusun.
- * 0-26   mengetik, surat naik, benang diulur sampai layang-layang di atas halaman
- * 26-46  gambar, teks, tombol, lalu judul turun satu per satu; judul mendarat di bawah
- * 46-60  menunjuk judul yang salah tempat
- * 60-86  surat kedua; judul naik dan yang lain bergeser turun (76-86)
- * 86-100 menunjuk hasilnya
+ * Pembuka "Praktik membuat web sederhana": halaman undangan di depan pagar.
+ * 0-26   surat naik di benang
+ * 26-46  judul, alamat, dan tombol terpasang; kotak jam masih bolong
+ * 46-60  kamu pindah ke belakang halaman dan melongok dari lubangnya
+ * 60-86  surat kedua, kamu kembali ke kiri, potongan jam menutup lubang
+ * 86-100 diam pada halaman yang lengkap
  */
 
 .halaman-web { fill: #fff; stroke: var(--tinta); stroke-width: 4; }
-.tulisan { fill: none; stroke: var(--tinta); stroke-width: 9; }
-.tombol-web { fill: var(--aksen); }
-.label-web { fill: none; stroke: #fff; stroke-width: 5; }
 
 /* Pose akhir */
-.ws .g-lengan-jauh { transform: rotate(-84deg); }
-.ws .g-siku-jauh { transform: rotate(-66deg); }
-.ws .g-benang { transform: rotate(123deg); }
-.ws .g-tali { transform: scaleX(1.36); }
-.ws .g-jarak { transform: translate(77px); }
-.ws .g-lengan-dekat { transform: rotate(-68deg); }
-.ws .g-siku-dekat { transform: rotate(-41deg); }
-.ws .g-kopi { transform: rotate(108deg); }
-.ws .g-kepala { transform: rotate(0deg); }
+.ws .g-surat-1, .ws .g-surat-2 { transform: scale(0); transform-origin: 0 0; }
+.ws .g-mata { transform: translate(3px, -1px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ws.main .g-lengan-jauh { animation-name: ws-lengan-jauh; }
-  .ws.main .g-siku-jauh { animation-name: ws-siku-jauh; }
-  .ws.main .g-benang { animation-name: ws-benang; }
-  .ws.main .g-tali { animation-name: ws-tali; }
-  .ws.main .g-jarak { animation-name: ws-jarak; }
-  .ws.main .g-lengan-dekat { animation-name: ws-lengan-dekat; }
-  .ws.main .g-siku-dekat { animation-name: ws-siku-dekat; }
-  .ws.main .g-kopi { animation-name: ws-kopi; }
+  .ws.main .g-kamu { animation-name: ws-kamu; }
   .ws.main .g-kepala { animation-name: ws-kepala; }
   .ws.main .g-mata { animation-name: ws-mata; }
   .ws.main .g-alis { animation-name: ws-alis; }
   .ws.main .g-senyum { animation-name: ws-senyum; }
   .ws.main .g-kaget { animation-name: ws-kaget; }
+  .ws.main .g-judul { animation-name: ws-judul; }
+  .ws.main .g-alamat { animation-name: ws-alamat; }
+  .ws.main .g-tombol { animation-name: ws-tombol; }
+  .ws.main .g-jam { animation-name: ws-jam; }
+  .ws.main .g-benang { animation-name: ws-benang; }
+  .ws.main .g-tangan { animation-name: ws-tangan; }
   .ws.main .g-layang { animation-name: ws-layang; }
   .ws.main .g-surat-1 { animation-name: ws-surat-1; }
   .ws.main .g-surat-2 { animation-name: ws-surat-2; }
-  .ws.main .g-potong-gambar { animation-name: ws-potong-gambar; }
-  .ws.main .g-potong-teks { animation-name: ws-potong-teks; }
-  .ws.main .g-potong-tombol { animation-name: ws-potong-tombol; }
-  .ws.main .g-potong-judul { animation-name: ws-potong-judul; }
 }
 
-@keyframes ws-lengan-jauh {
-  0%, 2% { transform: rotate(-76deg); }
-  6%, 12% { transform: rotate(-17deg); }
-  20%, 48% { transform: rotate(-79deg); }
-  51%, 58% { transform: rotate(-71deg); }
-  62%, 66% { transform: rotate(-15deg); }
-  73%, 88% { transform: rotate(-79deg); }
+@keyframes ws-surat-1 {
+  0%, 5% { transform: translate(4px, 120px) scale(0); }
+  9%, 12% { transform: translate(6px, 84px) scale(1.2); }
+  18% { transform: translate(0, 0) scale(1.2); }
+  24% { transform: translate(-30px, -110px) scale(0); }
 }
-@keyframes ws-siku-jauh {
-  0%, 2% { transform: rotate(-78deg); }
-  6%, 12% { transform: rotate(-74deg); }
-  20%, 48% { transform: rotate(-73deg); }
-  51%, 58% { transform: rotate(-104deg); }
-  62%, 66% { transform: rotate(-79deg); }
-  73%, 88% { transform: rotate(-73deg); }
+@keyframes ws-surat-2 {
+  0%, 60% { transform: translate(56px, 96px) scale(0); }
+  63%, 65% { transform: translate(44px, 50px) scale(1.2); }
+  72% { transform: translate(-30px, -110px) scale(0); }
+}
+@keyframes ws-judul {
+  0%, 25% { transform: translate(-282px, -26px) scale(0); }
+  30% { transform: scale(1.04); }
+  32% { transform: none; }
+}
+@keyframes ws-alamat {
+  0%, 31% { transform: translate(-374px, -142px) scale(0); }
+  36% { transform: scale(1.04); }
+  38% { transform: none; }
+}
+@keyframes ws-tombol {
+  0%, 37% { transform: translate(-282px, -276px) scale(0); }
+  42% { transform: scale(1.06); }
+  44% { transform: none; }
+}
+@keyframes ws-jam {
+  0%, 74% { transform: translate(-158px, -142px) scale(0); }
+  81% { transform: scale(1.06); }
+  84% { transform: none; }
+}
+@keyframes ws-kamu {
+  0%, 44% { transform: none; }
+  50% { transform: translate(214px, 0); }
+  53%, 65% { transform: translate(214px, -46px); }
+  68% { transform: translate(214px, 0); }
+  75% { transform: none; }
+}
+@keyframes ws-tangan {
+  0%, 43% { transform: none; }
+  46%, 70% { transform: translateY(150px); }
+  76% { transform: none; }
 }
 @keyframes ws-benang {
-  0%, 2% { transform: rotate(120deg); }
-  6%, 12% { transform: rotate(50deg); }
-  20%, 48% { transform: rotate(125deg); }
-  51%, 58% { transform: rotate(144deg); }
-  62%, 66% { transform: rotate(48deg); }
-  73%, 88% { transform: rotate(125deg); }
-}
-@keyframes ws-tali {
-  0%, 14% { transform: scaleX(1); }
-  24%, 27% { transform: scaleX(1.36); }
-  31% { transform: scaleX(1.46); }
-  35% { transform: scaleX(1.3); }
-  39% { transform: scaleX(1.46); }
-  43% { transform: scaleX(1.36); }
-}
-@keyframes ws-jarak {
-  0%, 14% { transform: translate(0px); }
-  24%, 27% { transform: translate(77px); }
-  31% { transform: translate(98.4px); }
-  35% { transform: translate(64.2px); }
-  39% { transform: translate(98.4px); }
-  43% { transform: translate(77px); }
-}
-@keyframes ws-lengan-dekat {
-  0%, 14% { transform: rotate(-30deg); }
-  22%, 43% { transform: rotate(-45deg); }
-  48%, 58% { transform: rotate(-54deg); }
-  63%, 70% { transform: rotate(-30deg); }
-  77%, 88% { transform: rotate(-45deg); }
-}
-@keyframes ws-siku-dekat {
-  0%, 14% { transform: rotate(-62deg); }
-  22%, 43% { transform: rotate(-124deg); }
-  48%, 58% { transform: rotate(-52deg); }
-  63%, 70% { transform: rotate(-62deg); }
-  77%, 88% { transform: rotate(-124deg); }
-}
-@keyframes ws-kopi {
-  0%, 14% { transform: rotate(142deg); }
-  22%, 43% { transform: rotate(99deg); }
-  48%, 58% { transform: rotate(128deg); }
-  63%, 70% { transform: rotate(142deg); }
-  77%, 88% { transform: rotate(99deg); }
+  0%, 43% { transform: none; }
+  50%, 66% { transform: rotate(-13.4deg); }
+  76% { transform: none; }
 }
 @keyframes ws-kepala {
-  0%, 14% { transform: rotate(9deg); }
-  21%, 28% { transform: rotate(-9deg); }
-  44% { transform: rotate(2deg); }
-  49%, 58% { transform: rotate(6deg); }
-  62%, 69% { transform: rotate(9deg); }
-  76%, 82% { transform: rotate(-6deg); }
+  0%, 8% { transform: rotate(4deg); }
+  16%, 24% { transform: rotate(-7deg); }
+  44% { transform: none; }
+  55% { transform: rotate(-6deg); }
+  64% { transform: none; }
 }
 @keyframes ws-mata {
-  0%, 14% { transform: translate(1px, 4px); }
-  21%, 28% { transform: translate(2px, -3px); }
-  44%, 58% { transform: translate(3px, 2px); }
-  62%, 69% { transform: translate(1px, 4px); }
-  77% { transform: translate(3px, 2px); }
-  85% { transform: translate(3px, -1px); }
+  0%, 8% { transform: translate(2px, 3px); }
+  16%, 24% { transform: translate(-1px, -4px); }
+  54% { transform: translate(-3px, 2px); }
+  59% { transform: translate(3px, 2px); }
+  63%, 72% { transform: translate(-2px, -3px); }
 }
 @keyframes ws-alis {
   0%, 46% { transform: none; }
-  49%, 71% { transform: translateY(-4px); }
-  74% { transform: none; }
+  50%, 64% { transform: translateY(-5px); }
+  67% { transform: none; }
 }
 @keyframes ws-senyum {
-  0%, 46% { opacity: 1; }
-  47%, 73% { opacity: 0; }
-  74% { opacity: 1; }
+  0%, 47% { opacity: 1; }
+  48%, 69% { opacity: 0; }
+  70% { opacity: 1; }
 }
 @keyframes ws-kaget {
-  0%, 46% { opacity: 0; }
-  47%, 73% { opacity: 1; }
-  74% { opacity: 0; }
+  0%, 47% { opacity: 0; }
+  48%, 69% { opacity: 1; }
+  70% { opacity: 0; }
 }
 @keyframes ws-layang {
-  0%, 24% { transform: none; }
-  29% { transform: rotate(-12deg); }
-  33% { transform: rotate(8deg); }
-  37% { transform: rotate(-12deg); }
-  41% { transform: rotate(8deg); }
-  45% { transform: rotate(-6deg); }
-  48%, 74% { transform: none; }
-  76% { transform: scale(1.1); }
-  80% { transform: rotate(-8deg); }
-  85% { transform: none; }
-}
-@keyframes ws-surat-1 {
-  0%, 10% { transform: translate(-122px, 0) scale(0); }
-  13%, 17% { transform: translate(-74px, 0) scale(1); }
-  25% { transform: none; }
-}
-@keyframes ws-surat-2 {
-  0%, 63% { transform: translate(-58px, 0) scale(0); }
-  66%, 69% { transform: translate(-10px, 0) scale(1); }
-  75% { transform: none; }
-}
-@keyframes ws-potong-gambar {
-  0%, 27% { transform: translate(-40px, -140px) scale(0); }
-  29% { transform: translate(-30px, -120px) scale(0.5); }
-  33%, 79% { transform: translateY(-42px); }
+  0%, 22% { transform: none; }
+  25% { transform: scale(1.12); }
+  28% { transform: rotate(14deg); }
+  31% { transform: rotate(-6deg); }
+  35% { transform: rotate(14deg); }
+  42%, 71% { transform: none; }
+  74% { transform: scale(1.12); }
+  79% { transform: rotate(12deg); }
   84% { transform: none; }
-}
-@keyframes ws-potong-teks {
-  0%, 31.5% { transform: translate(-40px, -215px) scale(0); }
-  33.5% { transform: translate(-30px, -195px) scale(0.5); }
-  37.5%, 78.5% { transform: translateY(-42px); }
-  83.5% { transform: none; }
-}
-@keyframes ws-potong-tombol {
-  0%, 36% { transform: translate(-40px, -265px) scale(0); }
-  38% { transform: translate(-30px, -245px) scale(0.5); }
-  42%, 78% { transform: translateY(-42px); }
-  83% { transform: none; }
-}
-@keyframes ws-potong-judul {
-  0%, 40.5% { transform: translate(-40px, -68px) scale(0); }
-  42.5% { transform: translate(-30px, -48px) scale(0.5); }
-  46.5%, 76% { transform: translateY(194px); }
-  78% { transform: translate(12px, 190px) scale(1.08); }
-  84% { transform: translate(12px, -4px) scale(1.08); }
-  86% { transform: none; }
 }

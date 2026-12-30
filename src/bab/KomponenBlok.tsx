@@ -220,9 +220,12 @@ export function KomponenBlok({ blok, gambar }: { blok: Blok; gambar: GambarBab }
 
     case 'geser':
     case 'racik':
-    case 'samar': {
-      const { Interaksi, interaktif } = gambar;
-      return Interaksi ? <Interaksi blok={blok} Gambar={interaktif[blok.gambar]} /> : null;
+    case 'samar':
+    case 'pilih':
+    case 'urut':
+    case 'setuju': {
+      const Kendali = gambar.kendali[blok.jenis];
+      return Kendali ? <Kendali blok={blok} Gambar={gambar.interaktif[blok.gambar]} /> : null;
     }
 
     case 'latihan':

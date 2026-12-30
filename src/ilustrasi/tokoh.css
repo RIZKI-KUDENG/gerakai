@@ -16,6 +16,11 @@
   --celana: #45415f;
   --celana-gelap: #353150;
   --kopi: #5a3222;
+
+  /* Tempat dan perabot, supaya gambar tidak hanya garis */
+  --dinding: #f4ece3; /* tembok, kain, tanah lapang */
+  --kayu: #dcc3ab; /* meja, bangku, pintu, tikar */
+  --benda: #dde2ec; /* kulkas, ponsel, mesin, kaca */
 }
 
 /* Cerita */
@@ -76,6 +81,9 @@
   outline-offset: 0;
 }
 
+.babak-3 { grid-template-columns: repeat(3, 1fr); }
+.babak-2 { grid-template-columns: 1fr 1fr; }
+
 @media (max-width: 36rem) {
   .langkah {
     grid-template-columns: 1fr 1fr;
@@ -100,6 +108,22 @@
 .goresan { stroke-width: 2.4; }
 .surat { fill: #fff; stroke: var(--tinta); stroke-width: 2.4; }
 .tanah { fill: #eeedf3; }
+
+/* Bidang tempat. Sendirian tanpa garis tepi; `surat kayu` memberi garis tepi tinta. */
+.dinding { fill: var(--dinding); }
+.kayu { fill: var(--kayu); }
+.benda { fill: var(--benda); }
+.latar { fill: #fff; }
+.surat.kosong { fill: none; }
+
+/* Tanda bersama antaradegan */
+.putus { stroke-dasharray: 7 8; }
+.coret { fill: none; stroke: var(--tinta); stroke-width: 5; }
+.rute { fill: none; stroke: var(--kertas); stroke-width: 18; } /* garis tebal buatan AI */
+.batas { fill: none; stroke: var(--aksen); stroke-width: 7; }
+.penanda { fill: var(--aksen); stroke: var(--tinta); stroke-width: 2.4; }
+.tombol { fill: var(--aksen); }
+.siluet { fill: var(--celana); } /* badan penonton dan warga, tanpa wajah */
 
 .kulit { fill: var(--kulit); }
 .kulit-gelap { fill: var(--kulit-gelap); }
@@ -143,13 +167,13 @@
 .g-kaget { opacity: 0; }
 
 /*
- * Satu putaran 10 detik (1% = 0,1 detik). Di sini hanya aturan bersama; nama dan isi gerak tiap
+ * Satu putaran, bawaannya 10 detik (1% = 0,1 detik). Di sini hanya aturan bersama; nama dan isi gerak tiap
  * bagian ada di gerak-bawaan.css atau di CSS adegan, selalu dibatasi kelas adegannya.
  */
 @media (prefers-reduced-motion: no-preference) {
   .main [class*='g-'],
   .main .langkah li {
-    animation-duration: 10s;
+    animation-duration: var(--detik, 10s);
     animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
     animation-fill-mode: backwards;
   }
@@ -162,6 +186,11 @@
   .main .l-2 { animation-name: langkah-2; }
   .main .l-3 { animation-name: langkah-3; }
   .main .l-4 { animation-name: langkah-4; }
+  .main .babak-3 .l-1 { animation-name: tiga-1; }
+  .main .babak-3 .l-2 { animation-name: tiga-2; }
+  .main .babak-3 .l-3 { animation-name: tiga-3; }
+  .main .babak-2 .l-1 { animation-name: dua-1; }
+  .main .babak-2 .l-2 { animation-name: dua-2; }
 }
 
 /* Keterangan: langkah yang sedang berlangsung lebih pekat */
@@ -182,6 +211,27 @@
 @keyframes langkah-4 {
   0%, 60% { opacity: 0.45; }
   62% { opacity: 1; }
+}
+@keyframes tiga-1 {
+  0%, 32% { opacity: 1; }
+  34%, 86% { opacity: 0.45; }
+}
+@keyframes tiga-2 {
+  0%, 32% { opacity: 0.45; }
+  34%, 65% { opacity: 1; }
+  67%, 86% { opacity: 0.45; }
+}
+@keyframes tiga-3 {
+  0%, 65% { opacity: 0.45; }
+  67% { opacity: 1; }
+}
+@keyframes dua-1 {
+  0%, 49% { opacity: 1; }
+  51%, 86% { opacity: 0.45; }
+}
+@keyframes dua-2 {
+  0%, 49% { opacity: 0.45; }
+  51% { opacity: 1; }
 }
 
 /* Gambar interaktif: bergeser sekali setiap kali pembaca bertindak, lalu diam */

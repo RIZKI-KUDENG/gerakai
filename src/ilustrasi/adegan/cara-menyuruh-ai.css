@@ -1,55 +1,116 @@
-/* Adegan "Cara menyuruh AI": gerak tokoh, surat, dan layang-layang memakai bawaan tokoh.css. */
+/*
+ * Pembuka "Cara menyuruh AI": kios jahit.
+ * 0-26   surat pesanan berpindah dari tangan ke dinding dekat mesin; isiannya kosong
+ * 26-46  mesin bergetar, baju kebesaran keluar dan menutupi badan pemesan
+ * 46-60  pita ukur ditarik di bahu; tangan dan ujung pita memakai jarak dan persen yang sama
+ * 60-86  isian terisi, benang ditarik, baju mengecil sampai pas
+ * 86-100 jempol
+ */
 
-.surat-bab { fill: var(--aksen); }
 .goresan-bab { fill: none; stroke: #fff; stroke-width: 4; }
-.tanda-tanya { fill: none; stroke: var(--tinta); stroke-width: 6; }
-.ma .g-tanya { opacity: 0; }
+
+/* Pose akhir */
+.mj .g-pita { transform: scaleX(0); }
+.mj .g-tangan { transform: translate(-60px, 300px); }
+.mj .g-mata { transform: translate(1px, 2px); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ma.main .g-bendera-1 { animation-name: ma-bendera-1; }
-  .ma.main .g-bendera-2 { animation-name: ma-bendera-2; }
-  .ma.main .g-bendera-3 { animation-name: ma-bendera-3; }
-  .ma.main .g-bendera-4 { animation-name: ma-bendera-4; }
-  .ma.main .g-tanya { animation-name: ma-tanya; }
-  .ma.main .g-jadi { animation-name: ma-jadi; }
+  .mj.main .g-mesin { animation-name: mj-mesin; }
+  .mj.main .g-kepala { animation-name: mj-kepala; }
+  .mj.main .g-mata { animation-name: mj-mata; }
+  .mj.main .g-alis { animation-name: mj-alis; }
+  .mj.main .g-senyum { animation-name: mj-senyum; }
+  .mj.main .g-kaget { animation-name: mj-kaget; }
+  .mj.main .g-baju { animation-name: mj-baju; }
+  .mj.main .g-benang { animation-name: mj-benang; }
+  .mj.main .g-layang { animation-name: mj-layang; }
+  .mj.main .g-pesanan { animation-name: mj-pesanan; }
+  .mj.main .g-isian { animation-name: mj-isian; }
+  .mj.main .g-pita { animation-name: mj-pita; }
+  .mj.main .g-tangan { animation-name: mj-tangan; }
+  .mj.main .g-jempol { animation-name: mj-jempol; }
 }
 
-/* Muncul satu per satu mengikuti kibasan, lalu dibalik bersama saat surat kedua sampai */
-@keyframes ma-bendera-1 {
-  0%, 28% { transform: scale(0); }
-  31% { transform: scale(1.14) rotate(-10deg); }
-  34%, 79% { transform: none; }
-  81.5% { transform: scaleX(0); }
+@keyframes mj-pesanan {
+  0%, 2% { transform: translate(-318px, 374px); }
+  9%, 14% { transform: translate(-238px, 80px); }
+  23% { transform: translate(6px, -6px); }
+  25% { transform: none; }
+}
+@keyframes mj-tangan {
+  0%, 2% { transform: translate(-60px, 300px); }
+  9%, 14% { transform: translate(20px, 6px); }
+  22%, 42% { transform: translate(-60px, 300px); }
+  49% { transform: translate(-182px, 0); }
+  57%, 62% { transform: none; }
+  70% { transform: translate(-60px, 300px); }
+}
+@keyframes mj-pita {
+  0%, 49% { transform: scaleX(0); }
+  57%, 67% { transform: none; }
+  71% { transform: scaleX(0); }
+}
+@keyframes mj-isian {
+  0%, 62% { opacity: 0; }
+  64% { opacity: 1; }
+}
+@keyframes mj-mesin {
+  0%, 25% { transform: none; }
+  27% { transform: translateY(-4px); }
+  29% { transform: translateY(2px); }
+  31% { transform: translateY(-4px); }
+  34% { transform: none; }
+}
+@keyframes mj-baju {
+  0%, 26% { transform: translate(330px, 90px) scale(0); }
+  30% { transform: translate(310px, 70px) scale(0.3); }
+  38% { transform: translateY(-22px) scale(2.24); }
+  41%, 68% { transform: translateY(-20px) scale(2.1); }
+  78% { transform: scale(0.94); }
+  81% { transform: none; }
+}
+@keyframes mj-benang {
+  0%, 24% { transform: none; }
+  30% { transform: rotate(-56deg) scale(0.7); }
+  38%, 66% { transform: none; }
+  70% { transform: scaleY(0.7); }
+  81% { transform: none; }
+}
+@keyframes mj-layang {
+  0%, 23% { transform: none; }
+  26% { transform: scale(1.1); }
+  29% { transform: rotate(-14deg); }
+  32% { transform: rotate(10deg); }
+  41%, 64% { transform: none; }
+  68% { transform: translate(14px, -10px) rotate(14deg); }
+  82% { transform: none; }
+}
+@keyframes mj-kepala {
+  0%, 24% { transform: none; }
+  40% { transform: rotate(-9deg); }
+  54%, 70% { transform: rotate(7deg); }
   84% { transform: none; }
 }
-@keyframes ma-bendera-2 {
-  0%, 32.5% { transform: scale(0); }
-  35.5% { transform: scale(1.14) rotate(10deg); }
-  38.5%, 79% { transform: none; }
-  81.5% { transform: scaleX(0); }
-  84% { transform: none; }
+@keyframes mj-mata {
+  0%, 26% { transform: translate(3px, 1px); }
+  42%, 74% { transform: translate(0, 5px); }
 }
-@keyframes ma-bendera-3 {
-  0%, 37% { transform: scale(0); }
-  40% { transform: scale(1.14) rotate(-10deg); }
-  43%, 79% { transform: none; }
-  81.5% { transform: scaleX(0); }
-  84% { transform: none; }
+@keyframes mj-alis {
+  0%, 35% { transform: none; }
+  38%, 72% { transform: translateY(-5px); }
+  76% { transform: none; }
 }
-@keyframes ma-bendera-4 {
-  0%, 41.5% { transform: scale(0); }
-  44.5% { transform: scale(1.14) rotate(10deg); }
-  47.5%, 79% { transform: none; }
-  81.5% { transform: scaleX(0); }
-  84% { transform: none; }
+@keyframes mj-senyum {
+  0%, 36% { opacity: 1; }
+  37%, 75% { opacity: 0; }
+  76% { opacity: 1; }
 }
-
-/* Isi bendera berganti tepat saat bendera setipis garis */
-@keyframes ma-tanya {
-  0%, 81.4% { opacity: 1; }
-  81.6% { opacity: 0; }
+@keyframes mj-kaget {
+  0%, 36% { opacity: 0; }
+  37%, 75% { opacity: 1; }
+  76% { opacity: 0; }
 }
-@keyframes ma-jadi {
-  0%, 81.4% { opacity: 0; }
-  81.6% { opacity: 1; }
+@keyframes mj-jempol {
+  0%, 80% { transform: translate(-60px, 240px); }
+  88% { transform: none; }
 }

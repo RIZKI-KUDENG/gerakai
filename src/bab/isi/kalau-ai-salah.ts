@@ -54,11 +54,11 @@ Cocokkan dengan permintaan awalku, poin demi poin. Sebutkan mana yang belum terp
     { jenis: 'subjudul', teks: 'Contoh menangkap kesalahan' },
     {
       jenis: 'paragraf',
-      teks: 'Kamu minta AI merapikan daftar iuran warga karangan. Tabelnya rapi, dan totalnya tertulis Rp450.000. Kamu hitung ulang: ada sembilan orang, masing-masing Rp40.000, jadi Rp360.000.',
+      teks: 'Kamu minta AI merapikan daftar iuran warga karangan. Tabelnya rapi, dan totalnya tertulis Rp120.000. Kamu hitung ulang: ada lima orang, masing-masing Rp20.000, jadi Rp100.000.',
     },
     {
       jenis: 'paragraf',
-      teks: 'Balasan "kok salah sih" tidak banyak membantu. Lebih baik tulis: "Totalnya seharusnya Rp360.000 untuk sembilan orang. Cek apakah ada nama yang terhitung dua kali, lalu tampilkan hitungannya per baris." Dengan hitungan per baris, kamu bisa melihat di mana melesetnya.',
+      teks: 'Balasan "kok salah sih" tidak banyak membantu. Lebih baik tulis: "Totalnya seharusnya Rp100.000 untuk lima orang. Cek apakah ada nama yang terhitung dua kali, lalu tampilkan hitungannya per baris." Dengan hitungan per baris, kamu bisa melihat di mana melesetnya.',
     },
     {
       jenis: 'paragraf',

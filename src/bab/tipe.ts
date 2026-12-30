@@ -17,11 +17,15 @@ export type Blok =
 
 /** `gambar` adalah nama berkas di src/ilustrasi/interaktif/, tanpa .tsx. */
 export type BlokInteraksi =
-  /** Penggeser dari kabur ke jelas. Tahap pertama tanpa keterangan; tiap tahap berikutnya menambah satu. */
+  /** Penggeser bertahap. Tahap pertama adalah keadaan awal; tiap tahap berikutnya menambah satu. */
   | {
       jenis: 'geser';
       judul: string;
       gambar: string;
+      /** Nama penggeser untuk pembaca layar. Bawaan: "Kejelasan perintah". */
+      kendali?: string;
+      /** Tulisan di kiri dan kanan penggeser. Bawaan: "Kabur" dan "Jelas". */
+      ujung?: [string, string];
       tahap: { perintah: string; akibat: string }[];
     }
   /** Tombol bahan yang menambah kalimat ke perintah. */
@@ -31,6 +35,8 @@ export type BlokInteraksi =
       gambar: string;
       awal: string;
       bahan: { nama: string; isi: string; akibat: string }[];
+      /** Balasan selama belum ada yang baru dipilih, pengganti hitungan bahan. */
+      sisa?: string;
       lengkap: string;
     }
   /** Kalimat dengan kata samar yang bisa diketuk menjadi jelas. */
@@ -38,12 +44,46 @@ export type BlokInteraksi =
       jenis: 'samar';
       judul: string;
       gambar: string;
-      kalimat: (string | { samar: string; jelas: string })[];
+      kalimat: (string | { samar: string; jelas: string; akibat?: string })[];
+      /** Balasan selama belum ada yang baru diketuk, pengganti hitungan kata. */
+      sisa?: string;
       lengkap: string;
+    }
+  /** Tepat satu pilihan aktif. Yang pertama aktif sejak awal. */
+  | {
+      jenis: 'pilih';
+      judul: string;
+      gambar: string;
+      pilihan: { nama: string; isi: string; akibat: string }[];
+    }
+  /** Menyusun potongan. Kunci `selesai` adalah urutan indeks potongan, misalnya '120'. */
+  | {
+      jenis: 'urut';
+      judul: string;
+      gambar: string;
+      awal: string;
+      potongan: { nama: string; isi: string; akibat: string }[];
+      selesai: Record<string, string>;
+    }
+  /** Draf dengan satu bagian keliru: betulkan dulu atau langsung setujui. `aktif` = [dibetulkan, disetujui]. */
+  | {
+      jenis: 'setuju';
+      judul: string;
+      gambar: string;
+      /** Sebelum bagian yang keliru, bagian yang keliru, sesudahnya. */
+      draf: [string, string, string];
+      betul: string;
+      awal: string;
+      diperbaiki: string;
+      terkirimSalah: string;
+      terkirimBenar: string;
     };
 
-/** Props semua gambar interaktif. `aktif[i]` benar bila hal ke-i sudah jelas. */
-export type GambarInteraktif = { aktif: boolean[]; label: string };
+/**
+ * Props semua gambar interaktif. `aktif[i]` benar bila hal ke-i sudah jelas atau dipilih.
+ * `urutan` hanya diisi jenis `urut`: indeks potongan yang sudah terpasang, dari kiri.
+ */
+export type GambarInteraktif = { aktif: boolean[]; label: string; urutan?: number[] };
 
 export type Bab = {
   slug: string;

@@ -1,13 +1,17 @@
-import { useId, useState, type ComponentType, type ReactNode } from 'react';
+import { useId, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import { tahanGiliran } from '../ilustrasi/giliran';
 import type { BlokInteraksi, GambarInteraktif } from './tipe';
 import './interaksi.css';
 
-type Isi<J extends BlokInteraksi['jenis']> = Extract<BlokInteraksi, { jenis: J }>;
+export type Isi<J extends BlokInteraksi['jenis']> = Extract<BlokInteraksi, { jenis: J }>;
 type Gambar = ComponentType<GambarInteraktif> | undefined;
+export type PropsKendali<J extends BlokInteraksi['jenis']> = { blok: Isi<J>; Gambar: Gambar };
 
-/** Bagian yang bisa dicoba. Semua hasil sudah disiapkan di data bab; tidak ada AI yang dipanggil. */
-export function Interaksi({ blok, Gambar }: { blok: BlokInteraksi; Gambar: Gambar }) {
+/**
+ * Bagian yang bisa dicoba. Semua hasil sudah disiapkan di data bab; tidak ada AI yang dipanggil.
+ * Jenis yang jarang dipakai ada di folder `interaksi/`, supaya bab lain tidak ikut memuatnya.
+ */
+export default function Interaksi({ blok, Gambar }: PropsKendali<'geser' | 'racik' | 'samar'>) {
   switch (blok.jenis) {
     case 'geser':
       return <Geser blok={blok} Gambar={Gambar} />;
@@ -18,16 +22,18 @@ export function Interaksi({ blok, Gambar }: { blok: BlokInteraksi; Gambar: Gamba
   }
 }
 
-function Wadah({
+export function Wadah({
   judul,
   Gambar,
   aktif,
+  urutan,
   akibat,
   children,
 }: {
   judul: string;
   Gambar: Gambar;
   aktif: boolean[];
+  urutan?: number[];
   /** Balasan singkat, dibacakan pembaca layar setiap kali berubah. */
   akibat: string;
   children: ReactNode;
@@ -38,7 +44,7 @@ function Wadah({
       <h3 id={id} className="b-coba-judul">
         {judul}
       </h3>
-      {Gambar && <Gambar aktif={aktif} label={akibat} />}
+      {Gambar && <Gambar aktif={aktif} urutan={urutan} label={akibat} />}
       <p className="b-coba-akibat" role="status">
         {akibat}
       </p>
@@ -48,11 +54,20 @@ function Wadah({
 }
 
 /** Teks perintah di atas kertas surat. Ruangnya disiapkan untuk teks terpanjang supaya halaman tidak melompat. */
-function Kertas({ terpanjang, children }: { terpanjang: ReactNode; children: ReactNode }) {
+export function Kertas({ terpanjang, children }: { terpanjang: ReactNode; children: ReactNode }) {
   return (
     <div className="b-kertas">
       <p>{children}</p>
       <p aria-hidden="true">{terpanjang}</p>
+    </div>
+  );
+}
+
+/** Deret tombol sama lebar; di ponsel dua kolom. */
+export function Tombol({ banyak, children }: { banyak: number; children: ReactNode }) {
+  return (
+    <div className="b-racik" style={{ '--tombol': banyak } as CSSProperties}>
+      {children}
     </div>
   );
 }
@@ -73,6 +88,7 @@ function Geser({ blok, Gambar }: { blok: Isi<'geser'>; Gambar: Gambar }) {
   const [ke, setKe] = useState(0);
   const { perintah, akibat } = blok.tahap[ke];
   const akhir = blok.tahap.length - 1;
+  const [kiri, kanan] = blok.ujung ?? ['Kabur', 'Jelas'];
   return (
     <Wadah
       judul={blok.judul}
@@ -81,20 +97,20 @@ function Geser({ blok, Gambar }: { blok: Isi<'geser'>; Gambar: Gambar }) {
       akibat={akibat}
     >
       <label className="b-geser">
-        <span>Kabur</span>
+        <span>{kiri}</span>
         <input
           type="range"
           min={0}
           max={akhir}
           value={ke}
-          aria-label="Kejelasan perintah"
-          aria-valuetext={`${ke} dari ${akhir} keterangan`}
+          aria-label={blok.kendali ?? 'Kejelasan perintah'}
+          aria-valuetext={`tahap ${ke + 1} dari ${akhir + 1}`}
           onChange={(e) => {
             tahanGiliran();
             setKe(Number(e.target.value));
           }}
         />
-        <span>Jelas</span>
+        <span>{kanan}</span>
       </label>
       <Kertas terpanjang={blok.tahap[akhir].perintah}>{perintah}</Kertas>
     </Wadah>
@@ -113,16 +129,16 @@ function Racik({ blok, Gambar }: { blok: Isi<'racik'>; Gambar: Gambar }) {
     ? blok.lengkap
     : terakhir >= 0
       ? blok.bahan[terakhir].akibat
-      : `${banyak} dari ${aktif.length} bahan. AI masih menebak sisanya.`;
+      : (blok.sisa ?? `${banyak} dari ${aktif.length} bahan. AI masih menebak sisanya.`);
   return (
     <Wadah judul={blok.judul} Gambar={Gambar} aktif={aktif} akibat={akibat}>
-      <div className="b-racik">
+      <Tombol banyak={blok.bahan.length}>
         {blok.bahan.map(({ nama }, i) => (
           <button key={nama} type="button" aria-pressed={aktif[i]} onClick={() => alih(i)}>
             {nama}
           </button>
         ))}
-      </div>
+      </Tombol>
       <Kertas terpanjang={tulis(true)}>{tulis(false)}</Kertas>
     </Wadah>
   );
@@ -137,8 +153,9 @@ function Samar({ blok, Gambar }: { blok: Isi<'samar'>; Gambar: Gambar }) {
   const akibat = lengkap
     ? blok.lengkap
     : terakhir >= 0
-      ? `"${kata[terakhir].samar}" sekarang jelas. Tinggal ${kata.length - banyak}.`
-      : `${kata.length - banyak} kata hanya kamu yang tahu maksudnya.`;
+      ? (kata[terakhir].akibat ??
+        `"${kata[terakhir].samar}" sekarang jelas. Tinggal ${kata.length - banyak}.`)
+      : (blok.sisa ?? `${kata.length - banyak} kata hanya kamu yang tahu maksudnya.`);
   return (
     <Wadah judul={blok.judul} Gambar={Gambar} aktif={aktif} akibat={akibat}>
       <p className="b-samar">

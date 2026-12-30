@@ -3,8 +3,6 @@
  * Baris dan tangan memakai jarak 320px dan persen yang sama supaya tidak terpisah.
  */
 
-.coret { fill: none; stroke: var(--tinta); stroke-width: 5; }
-
 /* Pose akhir */
 .mb .g-tanda, .mb .g-kado { transform: scale(0); }
 .mb .g-tangan { transform: translateY(560px); }
