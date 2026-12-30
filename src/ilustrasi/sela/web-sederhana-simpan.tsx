@@ -63,7 +63,7 @@ export default function SelaSimpan() {
       <path className="surat benda" d="M170 208Q170 198 180 198H444Q454 198 454 208V364H170ZM170 244H454M276 214H404V226H276Z" />
       <path className="surat" d="M196 264H372V342H196Z" />
       <path className="garis" d="M196 280H372M206 272h.1M216 272h.1M398 284H432M398 304H432M398 324H418" />
-      <g transform="translate(196 108)">
+      <g transform="translate(166 108)">
         <g className="g-tangan">
           <g transform="rotate(-6) scale(.900)">
             <Tangan pose="jepit" lengan={14} />

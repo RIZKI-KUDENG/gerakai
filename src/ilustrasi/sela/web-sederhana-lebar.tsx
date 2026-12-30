@@ -11,7 +11,7 @@ export default function SelaLebar() {
       tinggi={430}
       label="File diklik dua kali dan halaman undangan terbuka di laptop. Sebuah tangan menarik tepi jendela sampai sempit, dan daftar bawaannya kepotong. Setelah diminta memperbaiki, halamannya tersusun satu kolom dan terbaca utuh."
       langkah={[
-        { judul: 'Klik dua kali', teks: 'Undangannya terbuka.' },
+        { judul: 'Klik dua kali', teks: 'Undangan terbuka.' },
         { judul: 'Sempitkan', teks: 'Daftarnya kepotong.' },
         { judul: 'Minta ubah', teks: 'Muat di ponsel, ya.' },
         { judul: 'Cek lagi', teks: 'Satu kolom, terbaca.' },

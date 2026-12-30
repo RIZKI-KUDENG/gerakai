@@ -13,7 +13,7 @@ export default function SelaPeta() {
       langkah={[
         { judul: 'AI menunjuk jalan', teks: 'Garisnya tegas.' },
         { judul: 'Kamu ikuti', teks: 'Lurus saja.' },
-        { judul: 'Lho, sungai', teks: 'Jembatannya tak ada.' },
+        { judul: 'Lho, sungai', teks: 'Tak ada jembatan.' },
         { judul: 'Cek sendiri', teks: 'Lewat jembatan asli.' },
       ]}
     >
