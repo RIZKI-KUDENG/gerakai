@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GerakAI: kerja bareng AI, kamu yang pegang benangnya</title>
+    <meta
+      name="description"
+      content="Panduan berbahasa Indonesia untuk mulai bekerja dengan AI, dari nol dan tanpa istilah yang bikin pusing."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 58 27 32 61 6 27Z' fill='%23FFCB1F'/%3E%3Cpath d='M32 3v58M6 27q26-12 52 0' fill='none' stroke='%2326233B' stroke-width='4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/depan/depan.css" />
+  </head>
+  <body>
+    <main>
+      <p class="nama">GerakAI</p>
+      <h1><span>Kerja bareng AI,</span> <span>kamu yang pegang benangnya</span></h1>
+      <p class="pengantar">
+        Panduan berbahasa Indonesia untuk mulai bekerja dengan AI, dari nol dan tanpa istilah yang
+        bikin pusing.
+      </p>
+
+      <figure class="cerita main">
+        <!--
+          Panggung. Gambar diam di sini adalah adegan TERAKHIR; kelas "main" di figure memutar cerita dari awal.
+          Tokoh dipecah per bagian (data-bagian) supaya rambut, kacamata, baju, dan kopi mudah diganti.
+          Pose lengan memakai sendi bersarang: bahu > siku > tangan > benang > layang-layang > ekor.
+        -->
+        <svg
+          class="panggung"
+          viewBox="0 0 680 480"
+          role="img"
+          aria-label="Seorang programmer berkacamata duduk memangku laptop sambil memegang benang layang-layang. Ia mengirim perintah lewat benang, layang-layang menulis HAOL, ia memeriksa sambil ngopi, lalu mengirim perbaikan sampai tulisannya menjadi HALO."
+        >
+          <ellipse class="tanah" cx="160" cy="462" rx="128" ry="7" />
+
+          <!-- Lengan jauh: memegang benang -->
+          <g transform="translate(146 250)">
+            <g class="g-lengan-jauh">
+              <path class="baju-gelap lengan" d="M0 0V54" />
+              <g transform="translate(0 54)">
+                <g class="g-siku-jauh">
+                  <path class="baju-gelap lengan" d="M0 0V40" />
+                  <g transform="translate(0 54)">
+                    <g class="g-benang">
+                      <path class="benang" d="M0 0Q110 16 214 0" />
+
+                      <g transform="translate(214 0) rotate(20)">
+                        <g class="g-layang">
+                          <!-- Ekor: hasil kerja AI -->
+                          <g transform="translate(0 64) rotate(17)">
+                            <g class="g-ekor">
+                              <path class="benang" d="M0 0C40 34 120 22 214 88" />
+                              <g transform="translate(40 17) rotate(4)">
+                                <g class="g-huruf g-h">
+                                  <path class="kertas" d="M-24 0H24L22 54 0 47-22 54Z" />
+                                  <path class="tinta" d="M-14 8h9v11H5V8h9v31H5V28H-5v11h-9Z" />
+                                </g>
+                              </g>
+                              <g transform="translate(94 28) rotate(9)">
+                                <g class="g-huruf g-a">
+                                  <path class="kertas muda" d="M-24 0H24L22 54 0 47-22 54Z" />
+                                  <path class="tinta" fill-rule="evenodd" d="M-6 8H6l11 31H7l-2-6H-5l-2 6h-10ZM-3 25H3L0 16Z" />
+                                </g>
+                              </g>
+                              <g transform="translate(147 47) rotate(17)">
+                                <g class="g-huruf g-l">
+                                  <path class="kertas" d="M-24 0H24L22 54 0 47-22 54Z" />
+                                  <path class="tinta" d="M-12 8h10v22h15v9h-25Z" />
+                                </g>
+                              </g>
+                              <g transform="translate(198 77) rotate(24)">
+                                <g class="g-huruf g-o">
+                                  <path class="kertas muda" d="M-24 0H24L22 54 0 47-22 54Z" />
+                                  <path class="tinta" fill-rule="evenodd" d="M0 7a15 16.500 0 1 1 0 33a15 16.500 0 1 1 0-33Zm0 9.500a5.500 7 0 1 0 0 14a5.500 7 0 1 0 0-14Z" />
+                                </g>
+                              </g>
+                            </g>
+                          </g>
+                          <!-- Layang-layang: AI -->
+                          <path class="kertas" d="M0-58 48-10 0 64-48-10Z" />
+                          <path class="kertas muda" d="M0-58-48-10 0 64Z" />
+                          <path class="rangka" d="M0-58V64M-48-10Q0-34 48-10" />
+                        </g>
+                      </g>
+
+                      <!-- Surat pertama dan surat perbaikan -->
+                      <g class="g-surat-1">
+                        <path class="surat" d="M112-9h50v30h-50Z" />
+                        <path class="goresan" d="M119 0v12m0-6h6m0-6v12m4 0 4-12 4 12m-7-4h6m5-8v12h6m8-6a4 6 0 1 0-8 0a4 6 0 1 0 8 0" />
+                      </g>
+                      <g class="g-surat-2">
+                        <path class="surat" d="M48-9h50v30H48Z" />
+                        <path class="goresan" d="M58 3q15-12 30 0m0-7v7h-7M88 9q-15 12-30 0m0 7V9h7" />
+                      </g>
+                    </g>
+                    <circle class="kulit-gelap" r="12" cy="-2" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Bangku -->
+          <path class="bangku" d="M78 374h92M94 376l-8 84M154 376l8 84M90 424h68" />
+
+          <!-- Kaki, celana, sandal -->
+          <g data-bagian="kaki">
+            <path class="kulit-gelap betis" d="M220 356 236 436" />
+            <path class="kulit-gelap" d="M227 432H246Q266 440 268 450H230Q226 446 227 432Z" />
+            <path class="sandal" d="M229 453H270M246 449 254 438" />
+            <path class="kulit betis" d="M205 356 201 438" />
+            <path class="kulit" d="M191 434H211Q231 442 233 452H194Q190 448 191 434Z" />
+            <path class="sandal" d="M193 456H236M211 451 219 440" />
+          </g>
+          <g data-bagian="celana">
+            <path class="celana-gelap" d="M130 348H220" />
+            <path class="celana" d="M128 350H206" />
+          </g>
+
+          <!-- Laptop -->
+          <g data-bagian="laptop">
+            <path class="laptop" d="M172 326H240L262 270" />
+          </g>
+
+          <!-- Badan -->
+          <g data-bagian="baju">
+            <path class="baju" d="M103 344C97 312 98 276 107 256 116 236 156 232 164 252 171 280 167 316 164 344Z" />
+            <path class="baju-gelap" d="M99 338H168V346Q168 352 162 352H105Q99 352 99 346Z" />
+          </g>
+
+          <!-- Kepala: titik putar di pangkal leher -->
+          <g transform="translate(140 238)">
+            <g class="g-kepala">
+              <path class="kulit-gelap leher" d="M0 0 4-24" />
+              <path class="baju-gelap tudung" d="M-32 12C-34-6-18-14-2-10 12-8 22 0 24 10 8 20-16 22-32 12Z" />
+              <path class="kulit" d="M-26-66C-26-98 0-108 20-104 42-100 48-84 47-70L55-54Q56-49 48-48C48-28 36-16 16-16-10-16-26-36-26-66Z" />
+              <circle class="kulit" cx="-20" cy="-54" r="10" />
+              <path class="garis-tipis" d="M-23-57q5-2 5 5" />
+              <g data-bagian="rambut">
+                <path class="rambut" d="M-24-58C-46-66-50-104-26-118-20-138 14-144 30-132 52-138 66-116 54-98 40-84 14-92 2-90-2-78-10-76-14-66Z" />
+              </g>
+              <g class="g-mata">
+                <circle class="tinta" cx="20" cy="-62" r="3.500" />
+                <circle class="tinta" cx="43" cy="-62" r="3.200" />
+              </g>
+              <g data-bagian="kacamata">
+                <path class="kacamata" d="M7-62a12 12 0 1 0 24 0a12 12 0 1 0-24 0M36-62a10 11 0 1 0 20 0a10 11 0 1 0-20 0M31-63q3-3 5 0M7-64-18-58" />
+              </g>
+              <g class="g-alis"><path class="garis" d="M12-80q7-5 14-1M38-81q6-4 11 1" /></g>
+              <path class="garis g-senyum" d="M22-34q10 9 20-1" />
+              <ellipse class="tinta g-kaget" cx="33" cy="-32" rx="4.500" ry="5.500" />
+            </g>
+          </g>
+
+          <!-- Lengan dekat: memegang kopi -->
+          <g transform="translate(115 256)">
+            <g class="g-lengan-dekat">
+              <path class="baju-terang lengan" d="M0 0V58" />
+              <g transform="translate(0 58)">
+                <g class="g-siku-dekat">
+                  <path class="baju-terang lengan" d="M0 0V36" />
+                  <g transform="translate(0 52)">
+                    <g class="g-kopi" data-bagian="kopi">
+                      <path class="gagang" d="M-6-18H2Q9-18 9-8T1 4H-6" />
+                      <path class="gelas" d="M-36-28H-5L-8 14H-33Z" />
+                      <path class="kopi" d="M-33.500-16H-7.500L-9.500 11.500H-31.500Z" />
+                      <path class="kulit" d="M-8-10Q-8-14-3-14H5Q13-14 13-5V2Q13 11 3 11H-3Q-8 11-8 6Z" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <figcaption>
+          <ol class="langkah">
+            <li class="l-1"><b>Suruh</b> Tulis HALO, ya.</li>
+            <li class="l-2"><b>AI mengerjakan</b> Kamu ngopi dulu.</li>
+            <li class="l-3"><b>Periksa</b> Eh, kok jadi HAOL?</li>
+            <li class="l-4"><b>Perbaiki</b> Tukar L dan O.</li>
+          </ol>
+          <button class="putar" type="button" hidden>Jeda</button>
+        </figcaption>
+      </figure>
+
+      <h2>Tujuh bab, dibaca berurutan</h2>
+      <ol class="bab">
+        <li style="--w: #f0479b">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="w" d="M48 8 84 40 48 88Z" />
+            <path class="t" d="M48 0V96M12 40Q48 22 84 40M48 8 12 40 48 88" />
+          </svg>
+          <div>
+            <h3>AI itu apa</h3>
+            <p>Apa yang bisa ia bantu, dan apa yang tetap jadi keputusanmu.</p>
+          </div>
+        </li>
+        <li style="--w: #f58a07">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="t" d="M48 0V96" />
+            <path class="w" d="M24 18 68 10 78 70 34 78Z" />
+            <path class="p" d="M36 31 62 26M38 44 64 39M40 57 54 54" />
+          </svg>
+          <div>
+            <h3>Cara menyuruh AI</h3>
+            <p>Menulis perintah yang jelas supaya hasilnya tidak meleset.</p>
+          </div>
+        </li>
+        <li style="--w: #1fa855">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="t" d="M48 0V14M48 82V96" />
+            <path class="putaran" d="M74.300 40.400A28 28 0 1 1 45.600 22.100" />
+            <path class="w" d="M45 6 68 21 47 38Z" />
+          </svg>
+          <div>
+            <h3>Workflow dasar</h3>
+            <p>Rencanakan, kerjakan, periksa, perbaiki, lalu putar lagi.</p>
+          </div>
+        </li>
+        <li style="--w: #e8382c">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="t" d="M48 0V96" />
+            <path class="w" d="M48 2 76 24 48 54 20 24Z" />
+            <path class="k" d="M42 16 58 25.500 42 35Z" />
+            <path class="w" d="M26 60H70V92H26Z" />
+            <path class="m" d="M35 64H61V74H35ZM35 78H61V88H35Z" />
+            <path class="lubang" d="M30.500 62V92M65.500 62V92" />
+          </svg>
+          <div>
+            <h3>Praktik edit video</h3>
+            <p>Dari naskah dan potongan gambar sampai video yang siap ditonton.</p>
+          </div>
+        </li>
+        <li style="--w: #2f6bff">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="t" d="M48 0V96" />
+            <path class="w" d="M12 14 88 22 82 78 6 70Z" />
+            <path class="k" d="M12 29 81 36 77 71 9 64Z" />
+            <path class="m" d="M18 36 42 38 40 60 16 58Z" />
+            <path class="t" d="M51 43 71 45M50 53 62 54" />
+          </svg>
+          <div>
+            <h3>Praktik membuat web sederhana</h3>
+            <p>Dari catatan ide sampai halaman yang bisa dibuka orang lain.</p>
+          </div>
+        </li>
+        <li style="--w: #0aa3a8">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="t" d="M48 0V96" />
+            <path class="w" d="M48 2 74 22 48 48 22 22Z" />
+            <path class="p" d="M48 2V48M22 22Q48 12 74 22" />
+            <path class="w" d="M16 58H80V84H36L24 95V84H16Z" />
+            <path class="p" d="M28 67H66M28 75H50" />
+          </svg>
+          <div>
+            <h3>Menghubungkan AI ke aplikasi lain</h3>
+            <p>
+              Misalnya, AI membaca grup chat yang kamu izinkan. Pesan baru terkirim setelah kamu
+              setujui.
+            </p>
+          </div>
+        </li>
+        <li style="--w: #8a4dff">
+          <svg viewBox="0 0 96 96" aria-hidden="true">
+            <path class="t" d="M48 0C54 12 40 18 46 32M46 32 40 40M46 32 48 42" />
+            <path class="w" d="M84 36 86 72 42 88 50 50Z" />
+            <path class="p" d="M84 36 42 88M50 50Q74 52 86 72" />
+            <path class="t" d="M42 88C30 92 30 76 20 82S14 94 6 88" />
+          </svg>
+          <div>
+            <h3>Kalau AI salah</h3>
+            <p>Mengenali jawaban yang melenceng, lalu menariknya kembali.</p>
+          </div>
+        </li>
+      </ol>
+      <p class="kabar">Isi tiap bab masih disiapkan.</p>
+    </main>
+    <script type="module" src="/src/depan/main.ts"></script>
+  </body>
+</html>
