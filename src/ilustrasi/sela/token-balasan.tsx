@@ -1,110 +1,105 @@
+import { tulisan } from '../huruf';
 import { CeritaLepas } from '../KerangkaCerita';
-import { Layang, Tangan } from '../potongan';
+import { JariJepit, Tangan } from '../potongan';
 import './token-balasan.css';
 
-/** Beberapa keping 40 x 22 berjajar, mulai dari `0 0`. */
-const jajar = (banyak: number) =>
-  Array.from({ length: banyak }, (_, i) => `M${i * 45}-11h40v22h-40Z`).join('');
-const isi = (banyak: number) =>
-  Array.from({ length: banyak }, (_, i) => `M${i * 45 + 11} 0h18`).join('');
+/** Mobil boks menghadap kanan, `0 0` di jalan, tepat di bawah tengahnya. Boksnya berisi tulisan. */
+function Mobil({ ai }: { ai?: boolean }) {
+  return (
+    <>
+      <path className={ai ? 'kertas' : 'surat aksen'} d="M-54-68H20V-12H-54ZM20-52H40L54-34V-12H20Z" />
+      <path className={ai ? 'ikon' : 'ikon putih'} d="M-42-52H8M-42-34H-14" />
+      <path className="latar" d="M28-45H37L46-33H28Z" />
+      <path className="tinta" d="M-42-10a11 11 0 1 0 22 0a11 11 0 1 0-22 0M20-10a11 11 0 1 0 22 0a11 11 0 1 0-22 0" />
+    </>
+  );
+}
 
-/** Garis hitungan di papan. */
-const turus = (banyak: number) =>
-  Array.from({ length: banyak }, (_, i) => `M${i * 20} 0v28`).join('');
+const BEKAS = 'h42v30h-42Z';
+const UANG = BEKAS + 'm14 15a7 7 0 1 0 14 0a7 7 0 1 0-14 0m-6 0h.1m26 0h.1';
+/** Letak lembar uang: satu baris per perjalanan. */
+const letak = (i: number) => `M${207 + (i % 5) * 56} ${28 + Math.floor(i / 5) * 46}`;
 
-/** Pintu putar di tengah benang: yang pergi dan yang pulang dicatat di papan yang sama. */
+/** Gerbang tol: selembar uang hilang tiap ada mobil lewat, pergi maupun pulang. */
 export default function SelaTokenBalasan() {
   return (
     <CeritaLepas
       kelas="tb"
-      tinggi={410}
-      label="Tiga keping tulisan naik melewati pintu putar dan dicatat di papan. Balasannya turun lewat pintu yang sama, tiga demi tiga, sampai papan penuh. Di obrolan baru, pembaca meminta dua kalimat saja, dan catatannya jauh lebih pendek."
+      tinggi={420}
+      detik={11}
+      label="Satu mobil berisi tulisan pembaca lewat gerbang tol, dan selembar uang di papan saldonya hilang. Balasannya pulang sebagai empat mobil kuning, dan tiap mobil juga memakan selembar. Lalu pembaca memasang angka 1 di mobil berikutnya. Yang pulang cuma satu mobil, jadi saldonya masih sisa tiga lembar."
       langkah={[
-        { judul: 'Kirim', teks: 'Ceritakan cilok.' },
-        { judul: 'AI membalas', teks: 'Semua ikut dihitung.' },
-        { judul: 'Periksa', teks: 'Papannya penuh.' },
-        { judul: 'Batasi', teks: 'Dua kalimat saja.' },
+        { judul: 'Kirim', teks: '1 mobil, bayar 1.' },
+        { judul: 'AI membalas', teks: '4 mobil, bayar 4.' },
+        { judul: 'Periksa', teks: 'Satu baris habis.' },
+        { judul: 'Batasi', teks: 'Pulangnya satu saja.' },
       ]}
     >
-      <path className="dinding" d="M0 0H680V380H0Z" />
-      <path className="kayu" d="M0 380H680V410H0ZM488 18H668V204H488Z" />
-      <path className="tinta" d="M500 30H656V192H500Z" />
-
-      <g transform="translate(528 48)">
-        <path className="batas turus g-catat-1" d={turus(3)} />
-      </g>
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} transform={`translate(${528 + (i % 2) * 60} ${98 + (i >> 1) * 48})`}>
-          <path className={`rute turus g-hitung-${i + 1}`} d={turus(3)} />
-        </g>
-      ))}
-      {/* Obrolan baru, papan baru */}
-      <g transform="translate(488 218)">
-        <g className="g-papan">
-          <path className="kayu" d="M0 0H180V140H0Z" />
-          <path className="tinta" d="M12 12H168V128H12Z" />
-          <g transform="translate(40 30)">
-            <path className="batas turus g-catat-2" d={turus(4)} />
-          </g>
-          <g transform="translate(40 80)">
-            <path className="rute turus g-hitung-5" d={turus(3)} />
+      <path className="dinding" d="M0 0H680V236H0Z" />
+      <path className="benda" d="M0 236H680V420H0Z" />
+      <path className="ikon putih jalur" d="M-10 326H700" />
+      <path className="surat kayu" d="M292 118H388V250H292Z" />
+      <path className="ikon" d={tulisan('TOL')} transform="translate(300 172) scale(.860)" />
+      <path className="surat" d="M306 188H374V232H306Z" />
+      <g transform="translate(340 66)">
+        <g className="g-layar">
+          <g transform="translate(-340 -66)">
+            <path className="surat" d="M190 14H490V118H190Z" />
+            <path className="goresan putus" d={Array.from({ length: 10 }, (_, i) => letak(i) + BEKAS).join('')} />
+            <path className="lembar" d={[7, 8, 9].map((i) => letak(i) + UANG).join('')} />
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+              <path key={i} className={`lembar g-lembar-${i + 1}`} d={letak(i) + UANG} />
+            ))}
           </g>
         </g>
       </g>
 
-      <g transform="translate(84 322) rotate(-35)">
-        <path className="benang g-benang" d="M0 0Q205 16 410 0" />
+      {/* Jalur jauh: berangkat */}
+      <g transform="translate(0 312)">
+        <g className="g-pergi-1"><Mobil /></g>
       </g>
-
-      {/* Pintu putar; satu lengan selalu melintang di jalur benang */}
-      <path className="surat kayu" d="M292 236H316V380H292Z" />
-      <g transform="translate(304 232)">
-        <g className="g-pintu">
-          <path className="bangku" d="M0 0-32-46M0 0 56 5M0 0-24 51" />
-        </g>
-        <circle className="surat" r="11" />
-      </g>
-
-      <g transform="translate(84 322) rotate(-35)">
-        <g className="g-kirim-1">
-          <path className="surat aksen" d={jajar(3)} />
-          <path className="ikon putih" d={isi(3)} />
-        </g>
-        <g className="g-kirim-2">
-          <path className="surat aksen" d={jajar(4)} />
-          <path className="ikon putih" d={isi(4)} />
+      <g transform="translate(84 220)">
+        <g className="g-tangan">
+          <g transform="rotate(38) scale(.700)">
+            <JariJepit />
+          </g>
         </g>
       </g>
-
-      <g className="g-tumpuk">
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i} transform={`translate(${132 + (i % 2) * 6} ${367 - i * 24})`}>
-            <g className={`g-balas-${i + 1}`}>
-              <path className={i % 2 ? 'kertas muda' : 'kertas'} d={jajar(3)} />
-              <path className="garis" d={isi(3)} />
+      <g transform="translate(0 312)">
+        <g className="g-pergi-2">
+          <Mobil />
+          <g transform="translate(-22 -92)">
+            <g className="g-angka">
+              <path className="surat aksen" d="M-24-24H24V24H-24Z" />
+              <path className="ikon putih" d={tulisan('1', -6)} transform="translate(0 17)" />
             </g>
           </g>
-        ))}
+        </g>
       </g>
-      <g transform="translate(132 367)">
-        <g className="g-balas-5">
-          <path className="kertas" d={jajar(3)} />
-          <path className="garis" d={isi(3)} />
+      <g transform="translate(84 220)">
+        <g className="g-tangan">
+          <g transform="rotate(38) scale(.700)">
+            <Tangan pose="jepit" />
+          </g>
         </g>
       </g>
 
-      <g transform="translate(420 87)">
-        <g className="g-layang">
-          <Layang />
+      {/* Palang melintang di kedua jalur; pangkalnya di gardu */}
+      <g transform="translate(404 240)">
+        <g className="g-palang">
+          <path className="surat" d="M-8 0H8V164H-8Z" />
+          <path className="tinta" d="M-8 24H8V56H-8ZM-8 88H8V120H-8Z" />
         </g>
       </g>
-      <g transform="translate(84 322)">
-        <g className="g-tangan">
-          <path className="benang" d="M-10 0Q-38 8-46 42" />
-          <g transform="translate(9 -4) rotate(-66) scale(.880)">
-            <Tangan pose="genggam" lengan={24} />
+      <path className="surat benda" d="M388 222H420V250H388Z" />
+
+      {/* Jalur dekat: pulang */}
+      <g transform="translate(0 404)">
+        {[1, 2, 3, 4, 5].map((i) => (
+          <g key={i} className={`g-pulang-${i}`}>
+            <g transform="scale(-1 1)"><Mobil ai /></g>
           </g>
-        </g>
+        ))}
       </g>
     </CeritaLepas>
   );

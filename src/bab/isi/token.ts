@@ -68,7 +68,7 @@ const bab: Bab = {
       teks: [
         'Foto dan file yang kamu kirim juga diubah menjadi token.',
         'Sebagian model berpikir dulu sebelum menjawab. Proses berpikirnya dihitung sebagai balasan, walaupun yang tampil cuma satu kalimat.',
-        'Jumlah garis di papan pada gambar hanya contoh, bukan hasil pengukuran.',
+        'Jumlah mobil dan lembar uang pada gambar hanya contoh, bukan hasil pengukuran.',
       ],
     },
     { jenis: 'subjudul', teks: 'Buang yang tidak perlu' },

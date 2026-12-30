@@ -36,9 +36,10 @@ export function usePemutarCerita(panggungRef: RefObject<SVGSVGElement | null>) {
       setDijeda(false);
     };
 
-    // Benang selalu bergerak sampai akhir cerita, apa pun nama @keyframes-nya di adegan itu.
+    // Keterangan pertama ada di semua adegan dan geraknya selama satu putaran penuh.
+    const cerita = panggung.closest('figure');
     const saatAnimationEnd = (e: AnimationEvent) => {
-      if ((e.target as Element).classList.contains('g-benang')) selesai();
+      if ((e.target as Element).classList.contains('l-1')) selesai();
     };
 
     const saatPreferensiGerakBerubah = () => {
@@ -46,11 +47,11 @@ export function usePemutarCerita(panggungRef: RefObject<SVGSVGElement | null>) {
       if (media.matches) selesai();
     };
 
-    panggung.addEventListener('animationend', saatAnimationEnd);
+    cerita?.addEventListener('animationend', saatAnimationEnd);
     media.addEventListener('change', saatPreferensiGerakBerubah);
 
     return () => {
-      panggung.removeEventListener('animationend', saatAnimationEnd);
+      cerita?.removeEventListener('animationend', saatAnimationEnd);
       media.removeEventListener('change', saatPreferensiGerakBerubah);
       keluar();
     };

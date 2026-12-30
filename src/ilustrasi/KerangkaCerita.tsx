@@ -26,9 +26,8 @@ export function KerangkaCerita({ kelas, langkah, detik, ...isi }: CeritaProps) {
 }
 
 /**
- * Sama, tetapi gambarnya bebas: close-up tangan, surat besar, atau layang-layang saja. Rangkai dari
- * potongan.tsx. Harus ada satu elemen `g-benang` yang bergerak, karena akhir geraknya menandai
- * cerita selesai.
+ * Sama, tetapi gambarnya bebas: sebuah tempat, benda, atau close-up tangan. Rangkai dari
+ * potongan.tsx.
  */
 export function CeritaLepas({
   kelas,
