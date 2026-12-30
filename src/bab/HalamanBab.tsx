@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentType } from 'react';
+import { KreditPembuat } from '../komponen/KreditPembuat';
 import { KomponenBlok } from './KomponenBlok';
 import { cariInfoBab, daftarBab } from './daftar';
 import type { GambarBab } from './muatGambar';
@@ -150,6 +151,8 @@ export function HalamanBab({ slug }: { slug: string }) {
           </nav>
         )}
       </main>
+
+      <KreditPembuat />
     </div>
   );
 }
