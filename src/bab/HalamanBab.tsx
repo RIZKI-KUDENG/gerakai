@@ -1,15 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { KomponenBlok } from './KomponenBlok';
 import { cariInfoBab, daftarBab } from './daftar';
 import type { Bab } from './tipe';
 
 type ModulBab = { default: Bab };
+type ModulAdegan = { default: ComponentType };
 
 const pemuatBab = import.meta.glob<ModulBab>('./isi/*.ts');
+const pemuatAdegan = import.meta.glob<ModulAdegan>('../ilustrasi/adegan/*.tsx');
 
 type StatusMuat =
   | { keadaan: 'memuat' }
-  | { keadaan: 'siap'; data: Bab }
+  | { keadaan: 'siap'; data: Bab; Adegan?: ComponentType }
   | { keadaan: 'belum-ada' }
   | { keadaan: 'gagal' };
 
@@ -36,10 +38,13 @@ export function HalamanBab({ slug }: { slug: string }) {
     let aktif = true;
     setStatus({ keadaan: 'memuat' });
 
-    muat()
-      .then((modul) => {
+    // Dimuat bersama supaya halaman tidak melompat. Tanpa ilustrasi pun, isi bab tetap tampil.
+    const adegan = pemuatAdegan[`../ilustrasi/adegan/${slug}.tsx`]?.().catch(() => undefined);
+
+    Promise.all([muat(), adegan])
+      .then(([modul, modulAdegan]) => {
         if (!aktif) return;
-        setStatus({ keadaan: 'siap', data: modul.default });
+        setStatus({ keadaan: 'siap', data: modul.default, Adegan: modulAdegan?.default });
       })
       .catch(() => {
         if (!aktif) return;
@@ -51,10 +56,9 @@ export function HalamanBab({ slug }: { slug: string }) {
     };
   }, [slug]);
 
-  const data = status.keadaan === 'siap' ? status.data : undefined;
-  const nomor = data?.nomor ?? info?.nomor;
-  const judul = data?.judul ?? info?.judul ?? 'Bab tidak ditemukan';
-  const ringkas = data?.ringkas ?? info?.ringkas;
+  const siap = status.keadaan === 'siap' ? status : undefined;
+  const data = siap?.data;
+  const Adegan = siap?.Adegan;
 
   return (
     <div className="halaman-bab">
@@ -72,13 +76,16 @@ export function HalamanBab({ slug }: { slug: string }) {
       <main id="isi-bab" tabIndex={-1}>
         <article className="artikel-bab">
           <header className="kepala-bab">
-            {nomor !== undefined && <p className="nomor-bab">Bab {nomor}</p>}
-            <h1>{judul}</h1>
-            {ringkas && <p className="ringkas-bab">{ringkas}</p>}
-            {data && (
-              <p className="meta-baca">{data.menitBaca} menit baca</p>
+            {/* Hanya dari daftar.ts, supaya kepala bab tidak berubah saat isi selesai dimuat */}
+            {info && <p className="nomor-bab">Bab {info.nomor}</p>}
+            <h1>{info?.judul ?? 'Bab tidak ditemukan'}</h1>
+            {info && <p className="ringkas-bab">{info.ringkas}</p>}
+            {(data || status.keadaan === 'memuat') && (
+              <p className="meta-baca">{data ? `${data.menitBaca} menit baca` : '\u00a0'}</p>
             )}
           </header>
+
+          {Adegan && <Adegan />}
 
           <div className="isi-bab">
             {status.keadaan === 'memuat' && (

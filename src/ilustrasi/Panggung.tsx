@@ -1,17 +1,93 @@
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
+
+const BADAN =
+  'M103 344C97 312 98 276 107 256 116 236 156 232 164 252 171 280 167 316 164 344Z';
+
+/** Letak tiap bendera di garis ekor, dari yang paling dekat dengan layang-layang. */
+const LETAK_BENDERA = [
+  'translate(40 17) rotate(4)',
+  'translate(94 28) rotate(9)',
+  'translate(147 47) rotate(17)',
+  'translate(198 77) rotate(24)',
+];
+
+/** Satu bendera hasil kerja AI. `kelas` memberi nama gerak, misalnya `g-h`. */
+export function Bendera({
+  ke,
+  kelas,
+  children,
+}: {
+  ke: 1 | 2 | 3 | 4;
+  kelas: string;
+  children: ReactNode;
+}) {
+  return (
+    <g transform={LETAK_BENDERA[ke - 1]}>
+      <g className={kelas}>
+        <path
+          className={ke % 2 === 0 ? 'kertas muda' : 'kertas'}
+          d="M-24 0H24L22 54 0 47-22 54Z"
+        />
+        {children}
+      </g>
+    </g>
+  );
+}
+
+/** Surat perintah di benang: 1 naik lebih dulu, 2 perbaikannya. Isinya digambar dalam koordinat benang. */
+export function Surat({
+  ke,
+  kelas = 'surat',
+  children,
+}: {
+  ke: 1 | 2;
+  kelas?: string;
+  children: ReactNode;
+}) {
+  return (
+    <g className={`g-surat-${ke}`}>
+      <path className={kelas} d={ke === 1 ? 'M112-9h50v30h-50Z' : 'M48-9h50v30H48Z'} />
+      {children}
+    </g>
+  );
+}
+
+/**
+ * Lengan dekat digambar tiga kali dengan sendi yang sama: lipatan baju dan lengan atas di belakang
+ * tudung supaya bahunya menyatu, lalu lengan bawah di depan wajah supaya gelasnya bisa diminum.
+ */
+function LenganDekat({ atas, bawah }: { atas?: ReactNode; bawah?: ReactNode }) {
+  return (
+    <g transform="translate(115 256)">
+      <g className="g-lengan-dekat">
+        {atas}
+        {bawah && (
+          <g transform="translate(0 58)">
+            <g className="g-siku-dekat">{bawah}</g>
+          </g>
+        )}
+      </g>
+    </g>
+  );
+}
 
 type PanggungProps = {
   refPanggung: RefObject<SVGSVGElement | null>;
+  /** Cerita lengkap untuk pembaca layar. */
+  label: string;
+  surat: ReactNode;
+  bendera: ReactNode;
 };
 
-export function Panggung({ refPanggung }: PanggungProps) {
+/** Satu-satunya gambar tokoh, benang, dan layang-layang. Adegan hanya mengisi surat dan bendera. */
+export function Panggung({ refPanggung, label, surat, bendera }: PanggungProps) {
   return (
     <svg
       ref={refPanggung}
       className="panggung"
       viewBox="0 0 680 480"
       role="img"
-      aria-label="Seorang programmer berkacamata duduk memangku laptop sambil memegang benang layang-layang. Ia mengirim perintah lewat benang, layang-layang menulis HAOL, ia memeriksa sambil ngopi, lalu mengirim perbaikan sampai tulisannya menjadi HALO."
+      aria-label={label}
     >
       <ellipse className="tanah" cx="160" cy="462" rx="128" ry="7" />
 
@@ -28,42 +104,11 @@ export function Panggung({ refPanggung }: PanggungProps) {
 
                   <g transform="translate(214 0) rotate(20)">
                     <g className="g-layang">
-                      {/* Ekor: hasil kerja AI */}
+                      {/* Ekor: hasil kerja AI. Bendera menggantung di garis ini. */}
                       <g transform="translate(0 64) rotate(17)">
                         <g className="g-ekor">
                           <path className="benang" d="M0 0C40 34 120 22 214 88" />
-                          <g transform="translate(40 17) rotate(4)">
-                            <g className="g-huruf g-h">
-                              <path className="kertas" d="M-24 0H24L22 54 0 47-22 54Z" />
-                              <path className="tinta" d="M-14 8h9v11H5V8h9v31H5V28H-5v11h-9Z" />
-                            </g>
-                          </g>
-                          <g transform="translate(94 28) rotate(9)">
-                            <g className="g-huruf g-a">
-                              <path className="kertas muda" d="M-24 0H24L22 54 0 47-22 54Z" />
-                              <path
-                                className="tinta"
-                                fillRule="evenodd"
-                                d="M-6 8H6l11 31H7l-2-6H-5l-2 6h-10ZM-3 25H3L0 16Z"
-                              />
-                            </g>
-                          </g>
-                          <g transform="translate(147 47) rotate(17)">
-                            <g className="g-huruf g-l">
-                              <path className="kertas" d="M-24 0H24L22 54 0 47-22 54Z" />
-                              <path className="tinta" d="M-12 8h10v22h15v9h-25Z" />
-                            </g>
-                          </g>
-                          <g transform="translate(198 77) rotate(24)">
-                            <g className="g-huruf g-o">
-                              <path className="kertas muda" d="M-24 0H24L22 54 0 47-22 54Z" />
-                              <path
-                                className="tinta"
-                                fillRule="evenodd"
-                                d="M0 7a15 16.500 0 1 1 0 33a15 16.500 0 1 1 0-33Zm0 9.500a5.500 7 0 1 0 0 14a5.500 7 0 1 0 0-14Z"
-                              />
-                            </g>
-                          </g>
+                          {bendera}
                         </g>
                       </g>
                       {/* Layang-layang: AI */}
@@ -73,21 +118,7 @@ export function Panggung({ refPanggung }: PanggungProps) {
                     </g>
                   </g>
 
-                  {/* Surat pertama dan surat perbaikan */}
-                  <g className="g-surat-1">
-                    <path className="surat" d="M112-9h50v30h-50Z" />
-                    <path
-                      className="goresan"
-                      d="M119 0v12m0-6h6m0-6v12m4 0 4-12 4 12m-7-4h6m5-8v12h6m8-6a4 6 0 1 0-8 0a4 6 0 1 0 8 0"
-                    />
-                  </g>
-                  <g className="g-surat-2">
-                    <path className="surat" d="M48-9h50v30H48Z" />
-                    <path
-                      className="goresan"
-                      d="M58 3q15-12 30 0m0-7v7h-7M88 9q-15 12-30 0m0 7V9h7"
-                    />
-                  </g>
+                  {surat}
                 </g>
                 <circle className="kulit-gelap" r="12" cy="-2" />
               </g>
@@ -120,12 +151,21 @@ export function Panggung({ refPanggung }: PanggungProps) {
 
       {/* Badan */}
       <g data-bagian="baju">
-        <path
-          className="baju"
-          d="M103 344C97 312 98 276 107 256 116 236 156 232 164 252 171 280 167 316 164 344Z"
-        />
+        <path className="baju" d={BADAN} />
         <path className="baju-gelap" d="M99 338H168V346Q168 352 162 352H105Q99 352 99 346Z" />
       </g>
+
+      {/* Lipatan baju di tepi lengan dekat, hanya terlihat di atas badan */}
+      <clipPath id="tokoh-badan">
+        <path d={BADAN} />
+      </clipPath>
+      <g clipPath="url(#tokoh-badan)">
+        <LenganDekat
+          atas={<path className="lipatan lengan" d="M0 22V58" />}
+          bawah={<path className="lipatan lengan" d="M0 0V36" />}
+        />
+      </g>
+      <LenganDekat atas={<path className="baju-dekat lengan" d="M0 0V58" />} />
 
       {/* Kepala: titik putar di pangkal leher */}
       <g transform="translate(140 238)">
@@ -165,28 +205,25 @@ export function Panggung({ refPanggung }: PanggungProps) {
         </g>
       </g>
 
-      {/* Lengan dekat: memegang kopi */}
-      <g transform="translate(115 256)">
-        <g className="g-lengan-dekat">
-          <path className="baju-terang lengan" d="M0 0V58" />
-          <g transform="translate(0 58)">
-            <g className="g-siku-dekat">
-              <path className="baju-terang lengan" d="M0 0V36" />
-              <g transform="translate(0 52)">
-                <g className="g-kopi" data-bagian="kopi">
-                  <path className="gagang" d="M-6-18H2Q9-18 9-8T1 4H-6" />
-                  <path className="gelas" d="M-36-28H-5L-8 14H-33Z" />
-                  <path className="kopi" d="M-33.500-16H-7.500L-9.500 11.500H-31.500Z" />
-                  <path
-                    className="kulit"
-                    d="M-8-10Q-8-14-3-14H5Q13-14 13-5V2Q13 11 3 11H-3Q-8 11-8 6Z"
-                  />
-                </g>
+      {/* Lengan bawah dekat: memegang kopi */}
+      <LenganDekat
+        bawah={
+          <>
+            <path className="baju-dekat lengan" d="M0 0V36" />
+            <g transform="translate(0 52)">
+              <g className="g-kopi" data-bagian="kopi">
+                <path className="gagang" d="M-6-18H2Q9-18 9-8T1 4H-6" />
+                <path className="gelas" d="M-36-28H-5L-8 14H-33Z" />
+                <path className="kopi" d="M-33.500-16H-7.500L-9.500 11.500H-31.500Z" />
+                <path
+                  className="kulit"
+                  d="M-8-10Q-8-14-3-14H5Q13-14 13-5V2Q13 11 3 11H-3Q-8 11-8 6Z"
+                />
               </g>
             </g>
-          </g>
-        </g>
-      </g>
+          </>
+        }
+      />
     </svg>
   );
 }

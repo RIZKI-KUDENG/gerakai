@@ -4,11 +4,13 @@ Baca seluruhnya sebelum mengubah tampilan, ilustrasi, atau teks. Dokumen ini ber
 
 | Yang dicari | Sumbernya |
 | --- | --- |
-| Warna dasar, warna tokoh, goresan gambar, gerak | `src/depan/depan.css` |
-| Adegan contoh (tokoh lengkap) | `src/beranda/Panggung.tsx` |
-| Pemutar gerak | `src/beranda/usePemutarCerita.ts`, dipakai di `src/beranda/Beranda.tsx` |
+| Warna dasar, tata letak beranda | `src/depan/depan.css` |
+| Warna tokoh, goresan gambar, gerak tokoh | `src/ilustrasi/tokoh.css` |
+| Gambar tokoh, benang, layang-layang | `src/ilustrasi/Panggung.tsx` (satu-satunya) |
+| Kerangka ilustrasi: gambar, keterangan, tombol | `src/ilustrasi/Cerita.tsx`, `src/ilustrasi/usePemutarCerita.ts` |
+| Contoh adegan | `src/beranda/CeritaHalo.tsx`, `src/ilustrasi/adegan/cara-menyuruh-ai.tsx` |
 | Ikon bab di beranda | `src/beranda/dataBab.ts` |
-| Judul, ringkasan, warna per bab | `src/bab/daftar.ts` |
+| Judul, ringkasan yang tampil, warna per bab | `src/bab/daftar.ts` |
 | Tampilan dan komponen bab | `src/bab/bab.css`, `src/bab/KomponenBlok.tsx`, `src/bab/HalamanBab.tsx` |
 | Bentuk data dan isi bab | `src/bab/tipe.ts`, `src/bab/isi/*.ts` |
 
@@ -71,7 +73,7 @@ Lebar: kolom 45rem termasuk padding (`main` dan `.halaman-bab`), teks bab 36em, 
 ## 3. Tata letak dan komponen
 Beranda, berurutan: nama, `h1`, satu kalimat pengantar, adegan, empat keterangan, tombol putar, daftar bab. Tidak ada tombol ajakan di pembuka. Tiap baris daftar bab adalah satu tautan utuh (`.bab-tautan`) ke `/bab/<slug>/`; garis bawah muncul di judulnya saat disorot.
 
-Halaman bab, berurutan: tautan pulang, kepala bab (nomor, judul, ringkasan, menit baca), ilustrasi bila ada, isi, navigasi bab sebelum dan sesudah. Semua satu kolom.
+Halaman bab, berurutan: tautan pulang, kepala bab (nomor, judul, ringkasan, menit baca), ilustrasi bila ada, isi, navigasi bab sebelum dan sesudah. Semua satu kolom. Nomor, judul, dan ringkasan di kepala bab hanya diambil dari `daftar.ts`, supaya tidak berganti saat isi selesai dimuat; `ringkas` di `isi/*.ts` tidak ditampilkan.
 
 Isi bab ditulis sebagai data `Blok`, tanpa HTML atau markdown di dalam teks.
 
@@ -99,14 +101,15 @@ Bab baru: isi di `src/bab/isi/<slug>.ts`, entri di `daftar.ts`, ikon di `dataBab
 Ikon bab: `viewBox="0 0 96 96"`, benang masuk dan keluar di `x=48` agar tersambung ke ikon berikutnya. Kelas: `w` warna bab, `m` warna bab muda, `k` putih, `t` garis tinta, `p` garis putih. Paling banyak 6 path, tanpa gerak.
 
 ## 4. Tokoh dan ilustrasi
-Satu tokoh untuk seluruh situs. Salin path-nya dari `Panggung.tsx`; jangan menggambar ulang dari ingatan.
+Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `src/ilustrasi/Panggung.tsx`; adegan tidak menyalin tokoh, cukup mengisi surat dan bendera. Perbaikan tokoh dilakukan di sana dan berlaku di semua halaman.
 
 - **Wajib tetap:** rambut tebal berjambul ke depan, kacamata bulat, hoodie dengan tudung, celana pendek, sandal jepit, kulit cokelat, mata titik, badan menghadap kanan. Tinggi duduk sekitar 3 kali tinggi kepala beserta rambut. Laptop di pangkuan dan bangku tetap ada selama ia duduk.
-- **Boleh berubah:** sudut kedua lengan, kepala, letak mata, alis, mulut (`g-senyum` atau `g-kaget`), isi surat, isi bendera, satu benda tambahan, dan isi tangan dekat (kopi boleh dilepas). Pose berdiri, tokoh kedua, atau pakaian lain perlu izin pemilik.
-- **Mewarnai:** bidang rata tanpa garis tepi untuk tokoh dan AI. Bagian jauh memakai warna `-gelap`, bagian dekat memakai `-terang` atau warna dasar. Garis tinta hanya untuk benda tipis atau putih: benang, rangka, surat, gelas, kacamata, bangku. Tanpa gradasi, bayangan, filter, atau tekstur, kecuali elips `.tanah` di lantai.
-- **Warna bab di adegan:** hanya untuk satu jenis benda, yaitu pokok bab itu (bab 2: surat perintahnya), dengan `fill: var(--aksen)` dan goresan putih. Surat lain tetap putih. Layang-layang dan bendera tetap kuning di semua bab.
-- **Garis:** pakai kelas yang ada di bagian "Warna dan goresan gambar" `depan.css`, dengan ujung dan sudut membulat. Benang 2, wajah dan rangka 3, bangku 6; lengan, betis, dan paha adalah garis tebal, bukan bidang. Garis baru minimal 2 satuan karena di ponsel gambar mengecil menjadi separuh.
-- **Bidang gambar:** `viewBox="0 0 680 480"`; pada layar lebar 1 satuan = 1px. Tokoh di kiri dengan kaki di lantai `y` sekitar 455, AI di kanan atas. Tulisan di surat paling banyak 4 huruf atau satu simbol; di bendera satu huruf per bendera. Gambar huruf sebagai path seperti H, A, L, O, bukan `<text>`. Bendera digambar pada `y` 0 sampai 54 dan hurufnya pada `y` 8 sampai 39.
+- **Boleh berubah:** sudut kedua lengan, kepala, letak mata, alis, mulut (`g-senyum` atau `g-kaget`), isi surat, isi bendera, satu benda tambahan, dan isi tangan dekat (kopi boleh dilepas). Dua yang terakhir belum punya tempat di `Panggung`: tambahkan sebagai prop opsional saat pertama dibutuhkan, dengan bawaan yang tidak mengubah adegan lain. Pose berdiri, tokoh kedua, atau pakaian lain perlu izin pemilik.
+- **Mewarnai:** bidang rata tanpa garis tepi untuk tokoh dan AI. Bagian jauh memakai warna `-gelap`, bagian dekat memakai warna dasar. Garis tinta hanya untuk benda tipis atau putih: benang, rangka, surat, gelas, kacamata, bangku. Tanpa gradasi, bayangan, filter, atau tekstur, kecuali elips `.tanah` di lantai.
+- **Warna bab di adegan:** hanya untuk satu jenis benda, yaitu pokok bab itu (bab 2: surat perintahnya), dengan `fill: var(--aksen)` dan goresan putih setebal 4, paling banyak 3 garis per surat supaya terbaca di ponsel. Surat lain tetap putih. Layang-layang dan bendera tetap kuning di semua bab.
+- **Bahu:** lengan dekat sewarna badan (`--baju`) dan pangkalnya di belakang tudung, jadi bahunya menyatu. Tepi lengan di atas badan ditunjukkan oleh `.lipatan`: garis `--baju-gelap` yang sedikit lebih lebar, dipotong bentuk badan, dan dimulai di bawah bahu. Jangan memberi lengan warna lain atau garis penuh sampai ke bahu; keduanya membuatnya tampak seperti tempelan.
+- **Garis:** pakai kelas yang ada di bagian "Warna dan goresan gambar" `tokoh.css`, dengan ujung dan sudut membulat. Benang 2, wajah dan rangka 3, bangku 6; lengan, betis, dan paha adalah garis tebal, bukan bidang. Garis baru minimal 2 satuan karena di ponsel gambar mengecil menjadi separuh.
+- **Bidang gambar:** `viewBox="0 0 680 480"`; pada layar lebar 1 satuan = 1px. Tokoh di kiri dengan kaki di lantai `y` sekitar 455, AI di kanan atas. Tulisan di surat paling banyak 4 huruf atau satu simbol; di bendera satu huruf per bendera. Gambar huruf sebagai path seperti H, A, L, O, J, D, I di adegan yang ada, bukan `<text>`. Bendera digambar pada `y` 0 sampai 54 dan hurufnya pada `y` 8 sampai 39.
 
 ### Struktur grup
 Urutan di berkas menentukan yang di depan:
@@ -115,8 +118,9 @@ Urutan di berkas menentukan yang di depan:
 tanah
 lengan jauh > siku > benang > (layang-layang > ekor > bendera), surat, lalu kepalan tangan
 bangku, kaki, celana, laptop, baju
+lengan dekat: lipatan, lalu lengan atas
 kepala > leher, tudung, wajah, rambut, mata, kacamata, alis, mulut
-lengan dekat > siku > kopi
+lengan dekat: siku > lengan bawah > kopi     (di depan wajah supaya bisa minum)
 ```
 
 Letak dan gerak selalu di grup berbeda. Grup luar menaruh sendi dengan atribut `transform`; grup dalam berkelas `g-*` berputar di titik `0 0`. Jangan memberi keduanya pada satu elemen: transform CSS menimpa atribut.
@@ -138,7 +142,7 @@ surat di benang: x 112–162 (pertama) dan 48–98 (kedua), y −9 sampai 21
 
 Kalau lengan bergerak, ubah `g-benang` agar jumlah ketiganya antara −45 dan −25 derajat. Untuk tangan dekat: bahu (115, 256), panjang 58 lalu 52, dan `g-kopi` membuat jumlah ketiganya 0 bila gelas harus tegak.
 
-Pose siap pakai; ambil sudutnya dari `@keyframes` di `depan.css` pada persen yang disebut:
+Pose siap pakai; ambil sudutnya dari `@keyframes` di `tokoh.css` pada persen yang disebut:
 | Pose | Lengan jauh, siku, benang | Lengan dekat, siku, kopi | Kepala, mata |
 | --- | --- | --- | --- |
 | Mengetik | 8% | 0% | 7% |
@@ -148,20 +152,22 @@ Pose siap pakai; ambil sudutnya dari `@keyframes` di `depan.css` pada persen yan
 | Selesai | aturan "Pose akhir" | aturan "Pose akhir" | aturan "Pose akhir" |
 
 ### Membuat adegan bab
-1. Tulis cerita dalam empat keterangan: kata kerja tebal, lalu paling banyak 18 karakter supaya muat satu baris. Babak 3 atau 4 menunjukkan manusia memeriksa atau memutuskan. Cerita berakhir berhasil.
-2. Adegan bab pertama saja: pindahkan token tokoh serta `--kertas*`, blok "Cerita" beserta aturan ponsel `.langkah`, blok "Warna dan goresan gambar" selain aturan `.bab`, dan aturan umum pemutar (`.main [class*='g-']`, `.jeda`) dari `depan.css` ke `src/ilustrasi/tokoh.css`. Impor berkas itu dari `src/main.tsx` sebelum `depan.css`. Jangan mengimpor `depan.css` di halaman bab, karena `main`, `h1`, dan `h2`-nya akan menimpa gaya bab. Setelah itu perbarui rujukan `depan.css` di dokumen ini.
-3. Buat `src/ilustrasi/adegan/<slug>.tsx` (ekspor bawaan) dan `<slug>.css`. Komponen mengimpor `../tokoh.css` lalu CSS-nya sendiri, dan mengembalikan `<figure>` dengan susunan sama seperti di `Beranda.tsx`.
-4. Salin SVG dari `Panggung.tsx`, lalu ubah hanya yang boleh berubah. Salin juga aturan "Pose akhir" dan `transform-origin` surat ke CSS adegan. Susun pose akhir dulu, tanpa animasi.
-5. Di `HalamanBab.tsx`, muat adegan dengan `import.meta.glob('../ilustrasi/adegan/*.tsx')` dalam `Promise.all` bersama isi bab, supaya halaman tidak melompat. Tampilkan di antara `.kepala-bab` dan `.isi-bab`. Bab tanpa adegan tetap tampil biasa.
-6. Baru tambahkan gerak: salin `@keyframes` dan pemasangan `animation-name` dari `depan.css` ke CSS adegan, lalu ubah yang perlu (bagian 5). Isi `aria-label` dengan cerita dari awal sampai akhir, 1 sampai 3 kalimat.
+1. Tulis cerita dalam empat keterangan: kata kerja tebal, lalu paling banyak 20 karakter supaya muat satu baris. Babak 3 atau 4 menunjukkan manusia memeriksa atau memutuskan. Cerita berakhir berhasil. Keterangan menyebut hal yang terlihat di gambar pada saat itu.
+2. Buat `src/ilustrasi/adegan/<slug>.tsx` dengan ekspor bawaan yang mengembalikan `<Cerita>`. Nama berkas harus sama dengan slug; `HalamanBab.tsx` memuatnya sendiri di antara `.kepala-bab` dan `.isi-bab`. Bab tanpa berkas adegan tetap tampil biasa.
+3. Isi `label` dengan cerita dari awal sampai akhir, 1 sampai 3 kalimat.
+4. Isi `surat` dengan `<Surat ke={1}>` dan `<Surat ke={2}>`, lalu `bendera` dengan empat `<Bendera ke={1..4} kelas="g-...">`. Kertasnya sudah digambar; adegan hanya menggambar isinya.
+5. Lihat dulu pose akhirnya dengan `prefers-reduced-motion: reduce`. Ceritanya harus terbaca tanpa gerak.
+6. Buat `<slug>.css` di folder yang sama, impor dari adegan, dan tulis hanya warna serta gerak isi bendera. Tokoh, benang, surat, dan layang-layang sudah bergerak dari `tokoh.css` menurut jadwal di bawah. Kalau pose perlu lain, buat `@keyframes` bernama baru di CSS adegan, lalu pasang dengan pemilih `.cerita.main .g-...` supaya menang atas bawaan.
 
-Contoh penerapan untuk "Cara menyuruh AI" (belum disetujui pemilik):
-| Persen | Keterangan | Yang terlihat |
+Jangan mengimpor `depan.css` di halaman bab; `main`, `h1`, dan `h2`-nya menimpa gaya bab.
+
+| Persen | Gerak bawaan | Contoh "Cara menyuruh AI" |
 | --- | --- | --- |
-| 0–26 | **Suruh** Buatkan undangan. | mengetik; surat oranye dengan satu goresan putih naik |
-| 26–46 | **AI menebak** Undangan apa, ya? | layang-layang mengibas; empat bendera bertanda tanya muncul |
-| 46–60 | **Periksa** Isinya kok kosong? | tokoh kaget, menarik benang |
-| 60–100 | **Lengkapi** Tulis yang kurang. | surat oranye dengan empat goresan naik; bendera menjadi J, A, D, I |
+| 0–26 | mengetik, surat 1 naik (13–25) | **Suruh** Buatkan undangan. Surat oranye dengan satu goresan. |
+| 26–46 | layang-layang mengibas empat kali (28, 33, 38, 43), tokoh minum | **AI menebak** Undangan apa, ya? Empat bendera "?" muncul satu per satu. |
+| 46–60 | kaget, menarik benang | **Periksa** Eh, infoku kurang. |
+| 60–86 | mengetik, surat 2 naik (67–76), layang-layang bereaksi (77) | **Lengkapi** Acara, hari, tempat. Surat tiga goresan; bendera berbalik menjadi JADI (79–84). |
+| 86–100 | kopi diangkat | diam pada hasil yang benar |
 
 ## 5. Gerak
 - Hanya `transform` dan `opacity`, lewat `@keyframes` CSS. Tidak ada `requestAnimationFrame`, `setInterval`, SMIL, kanvas, WebGL, video, Lottie, atau pustaka animasi.
@@ -170,25 +176,25 @@ Contoh penerapan untuk "Cara menyuruh AI" (belum disetujui pemilik):
 - Aturan dasar `g-*` di CSS adalah pose akhir. Keyframes boleh berhenti sebelum 100%; sisanya kembali ke pose akhir. Dengan begitu pengguna `prefers-reduced-motion` langsung melihat hasil yang benar.
 - Semua `animation-name` dipasang di bawah `.main` di dalam `@media (prefers-reduced-motion: no-preference)`. Durasi, kurva, dan `backwards` sudah diatur untuk semua `g-*`; jangan diubah per bagian.
 - Bahu, siku, dan benang (atau kopi) memakai persen yang sama di keyframes masing-masing, supaya tangan tidak lepas dari jalurnya.
-- Benda muncul dengan `scale(0)` ke `scale(1)`; atur `transform-origin` di pusatnya bila tidak berada di `0 0`. Ganti ekspresi atau isi bendera dengan `opacity` dalam jarak 1%.
+- Benda muncul dengan `scale(0)` ke `scale(1)`; atur `transform-origin` di pusatnya bila tidak berada di `0 0`. Ganti ekspresi dengan `opacity` dalam jarak 1%. Untuk mengganti isi bendera, balik benderanya dengan `scaleX(0)` dan tukar `opacity` isinya tepat saat ia setipis garis.
 - Awalan `g-` hanya untuk bagian yang bergerak.
 
-Pemicunya `usePemutarCerita(ref)`. Pasang `ref` pada `<svg className="panggung">`, lalu susun kelas `<figure>`: `cerita`, tambah `main` bila `sedangBermain`, tambah `jeda` bila `sedangDijeda`. Tombol `.putar` memakai `labelTombol`, `tekanTombol`, dan `hidden={sembunyikanTombol}`. Hook memutar otomatis, menjeda saat kurang dari 40% gambar terlihat atau tab tersembunyi, dan mematuhi preferensi gerak.
+Pemicunya `usePemutarCerita`, sudah dipasang di `Cerita.tsx`; adegan tidak memanggilnya sendiri. Hook memutar otomatis, menjeda saat kurang dari 40% gambar terlihat atau tab tersembunyi, dan mematuhi preferensi gerak. `Cerita` menambah kelas `main` saat bermain dan `jeda` saat dijeda; semua gerak bergantung pada dua kelas itu.
 
-**Wajib:** hook menganggap cerita selesai saat animasi bernama `benang` berakhir. Tiap adegan harus punya `@keyframes benang` pada satu elemen di dalam SVG; tanpa itu tombol tidak pernah kembali ke "Putar ulang".
+**Wajib:** hook menganggap cerita selesai saat animasi bernama `benang` berakhir. Nama itu ada di `tokoh.css`. Jangan mengganti `animation-name` milik `g-benang`; kalau geraknya harus lain, tulis ulang `@keyframes benang` di CSS adegan. Tanpa nama itu tombol tidak pernah kembali ke "Putar ulang".
 
 ## 6. Batas berat
 | Yang diukur | Batas | Acuan saat ditulis |
 | --- | --- | --- |
-| JS + CSS satu halaman, gzip, tanpa `react-vendor` dan huruf | 15 kB | beranda 7 kB, bab 9 kB |
-| Tambahan satu ilustrasi, gzip, JS + CSS | 6 kB | adegan uji bab 2: 5 kB |
-| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 23, adegan uji 31 |
-| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 41 |
+| JS + CSS satu halaman, gzip, tanpa `react-vendor` dan huruf | 15 kB | beranda 8,4 kB; bab 2 dengan ilustrasi 14,4 kB |
+| Tambahan satu ilustrasi, gzip, JS + CSS | 6 kB | 5,6 kB: kerangka bersama 4,5 kB, isi adegan bab 2 1,1 kB |
+| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | bersama 22; beranda 26, bab 2 34 |
+| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | bersama 42; beranda 54, bab 2 58 |
 | Berkas huruf | 1 | 47 kB |
 | Dependensi baru, permintaan ke domain lain, gambar bitmap | 0 | 0 |
 | Animasi berjalan setelah cerita selesai | 0 | 0 |
 
-Cara mengukur: `npm run build` menampilkan ukuran gzip per berkas; jumlahkan yang dimuat halaman itu (lihat tab Network pada `npm run preview`). Untuk gerak, jalankan ini di konsol 11 detik setelah halaman terbuka, lalu ulangi saat ilustrasi digulir ke luar layar di tengah cerita. Hasilnya harus 0:
+Cara mengukur: `npm run build` menampilkan ukuran gzip per berkas; jumlahkan yang dimuat halaman itu (lihat tab Network pada `npm run preview`). Kerangka bersama sudah memakai sebagian besar jatah, jadi satu adegan punya sisa 13 bagian bergerak dan 18 bentuk. Untuk gerak, jalankan ini di konsol 11 detik setelah halaman terbuka, lalu ulangi saat ilustrasi digulir ke luar layar di tengah cerita. Hasilnya harus 0:
 
 ```js
 document.getAnimations().filter((a) => a.playState === 'running').length
