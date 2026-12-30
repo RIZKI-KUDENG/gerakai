@@ -1,17 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './styles/tokens.css';
-import './styles/base.css';
-import './styles/layout.css';
-import './styles/plates.css';
-import './styles/animations.css';
-import { MotionProvider } from './context/MotionContext';
-import { App } from './App';
+import './depan/depan.css';
+import { Beranda } from './beranda/Beranda';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MotionProvider>
-      <App />
-    </MotionProvider>
+    <Beranda />
   </StrictMode>,
 );
