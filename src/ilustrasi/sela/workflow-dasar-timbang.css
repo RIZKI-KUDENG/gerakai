@@ -1,0 +1,78 @@
+/*
+ * Lapak pasar, timbangan dua piring dari depan.
+ * 0-26 timbangan rata menurut perkiraan AI.
+ * 26-46 ayam membesar sesuai harga asli, timbangan jatuh ke kanan.
+ * 46-60 ayam diangkat, timbangan naik.
+ * 60-100 telur turun, timbangan berayun lalu rata.
+ */
+
+/* Pose akhir */
+.wt .g-ayam { transform: scale(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wt.main .g-lengan { animation-name: wt-lengan; }
+  .wt.main .g-kiri { animation-name: wt-kiri; }
+  .wt.main .g-kanan { animation-name: wt-kiri; }
+  .wt.main .g-ayam { animation-name: wt-ayam; }
+  .wt.main .g-telur { animation-name: wt-telur; }
+  .wt.main .g-layang { animation-name: wt-layang; }
+  .wt.main .g-benang { animation-name: wt-benang; }
+}
+
+@keyframes wt-lengan {
+  0% { transform: rotate(-5deg); }
+  6% { transform: rotate(3deg); }
+  12%, 28% { transform: none; }
+  36% { transform: rotate(15deg); }
+  40% { transform: rotate(12deg); }
+  43%, 50% { transform: rotate(13deg); }
+  58% { transform: rotate(-7deg); }
+  62%, 68% { transform: rotate(-5deg); }
+  75% { transform: rotate(3deg); }
+  80% { transform: rotate(-1.5deg); }
+  84% { transform: none; }
+}
+@keyframes wt-kiri {
+  0% { transform: rotate(5deg); }
+  6% { transform: rotate(-3deg); }
+  12%, 28% { transform: none; }
+  36% { transform: rotate(-15deg); }
+  40% { transform: rotate(-12deg); }
+  43%, 50% { transform: rotate(-13deg); }
+  58% { transform: rotate(7deg); }
+  62%, 68% { transform: rotate(5deg); }
+  75% { transform: rotate(-3deg); }
+  80% { transform: rotate(1.5deg); }
+  84% { transform: none; }
+}
+@keyframes wt-ayam {
+  0%, 26% { transform: none; }
+  33% { transform: translate(20px, 0) scale(1.75); }
+  48% { transform: translate(20px, 0) scale(1.75); }
+  55% { transform: translate(80px, -160px) scale(1.75) rotate(20deg); }
+  58% { transform: translate(90px, -260px) scale(0); }
+}
+@keyframes wt-telur {
+  0%, 64% { transform: translateY(-200px) scale(0); }
+  66% { transform: translateY(-160px) scale(1); }
+  71% { transform: none; }
+}
+@keyframes wt-layang {
+  0%, 14% { transform: none; }
+  18% { transform: scale(1.14); }
+  22%, 30% { transform: none; }
+  36% { transform: rotate(18deg); }
+  46% { transform: rotate(10deg); }
+  60% { transform: none; }
+  82% { transform: scale(1.14); }
+  87% { transform: none; }
+}
+@keyframes wt-benang {
+  0%, 30% { transform: none; }
+  36% { transform: scaleY(1.4); }
+  44% { transform: none; }
+  52% { transform: scaleY(0.5); }
+  60%, 82% { transform: none; }
+  86% { transform: scaleY(1.2); }
+  90% { transform: none; }
+}
