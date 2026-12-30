@@ -23,6 +23,8 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (/\/src\/ilustrasi\/(potongan|ikon)\.tsx$/.test(id)) return 'potongan';
+          // Dipakai beberapa bab; tanpa ini bab lain ikut memuat semua gambar bab Token.
+          if (/\/src\/ilustrasi\/huruf\.ts$/.test(id)) return 'huruf';
           // Gambar satu bab dimuat bersama. Satukan agar gzip bisa memadatkan pola yang berulang.
           const nama = id.match(/\/src\/ilustrasi\/(?:adegan|sela|interaktif)\/([^/]+)\.(?:tsx|css)$/)?.[1];
           if (nama) {

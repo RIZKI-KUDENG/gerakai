@@ -1,93 +1,78 @@
 import { Ikon } from '../ikon';
 import { CeritaLepas } from '../KerangkaCerita';
-import { JariJepit, Kepala, Layang, Tangan } from '../potongan';
+import { Kepala } from '../potongan';
 import './workflow-dasar.css';
 
-/** Layang-layang mengangkut dua puluh piring dalam satu menara. Menaranya oleng dan runtuh sebelum sampai meja. */
+/** Lima tingkat rantang, `0 0` di tengah dasarnya, tinggi 65. */
+function Rantang() {
+  return (
+    <>
+      <path className="rangka" d="M-50 0V-65M50 0V-65" />
+      <path
+        className="kertas"
+        d={[0, 1, 2, 3, 4].map((i) => `M-44 ${-13 * i - 11}H44L38 ${-13 * i - 1}H-38Z`).join('')}
+      />
+      <path className="goresan" d={[0, 1, 2, 3, 4].map((i) => `M-46 ${-13 * i - 13}H46`).join('')} />
+    </>
+  );
+}
+
+/** Rantang dua puluh tingkat roboh; dibagi empat, masing-masing dibuka dan dicek sebelum yang berikutnya. */
 export default function WorkflowDasar() {
   return (
     <CeritaLepas
       kelas="wd"
       tinggi={440}
       detik={11}
-      label="Seseorang menunggu di balik meja ruang tamu. Layang-layang mengangkut dua puluh piring dalam satu menara, lalu menaranya oleng dan runtuh. Orang itu mengangkat rencana berisi empat bagian, piring diangkut empat kali, dan tiap tumpukan diperiksa sebelum berikutnya."
+      label="Rantang dua puluh tingkat bergoyang di meja, lalu roboh di depan pembaca. Sesudah itu datang empat rantang pendek bergiliran. Masing-masing dibuka dan diberi tanda cek sebelum rantang berikutnya datang."
       langkah={[
-        { judul: 'Sekaligus', teks: 'Dua puluh piring.' },
-        { judul: 'Runtuh', teks: 'Belum sampai meja.' },
-        { judul: 'Bagi dulu', teks: 'Empat angkutan.' },
-        { judul: 'Cek tiap kali', teks: 'Baru angkut lagi.' },
+        { judul: 'Sekaligus', teks: 'Rantang 20 tingkat.' },
+        { judul: 'Roboh', teks: 'Isinya berantakan.' },
+        { judul: 'Bagi', teks: 'Lima tingkat dulu.' },
+        { judul: 'Cek', teks: 'Beres, baru lanjut.' },
       ]}
     >
-      <path className="dinding" d="M0 0H680V424H0Z" />
-      <path className="benda" d="M250 60H440V210H250Z" />
-      <path className="latar" d="M262 72H340V198H262ZM350 72H428V198H350Z" />
-      <path className="tanah" d="M0 424H680V440H0Z" />
-      <path className="baju" d="M12 340V264Q18 224 60 212H106Q150 222 156 264V340Z" />
-      <g transform="translate(84 214) scale(1.100)">
+      <path className="dinding" d="M0 0H680V348H0Z" />
+      <path className="baju" d="M8 352V296Q12 250 58 244H112Q146 250 150 296V352Z" />
+      <g transform="translate(82 256) scale(1.250)">
         <g className="g-kepala">
           <Kepala />
         </g>
       </g>
-      <g className="g-rencana">
-        <g transform="translate(104 274) rotate(-34) scale(.620)">
-          <JariJepit />
-        </g>
-        <path className="surat aksen" d="M100 212H196V324H100Z" />
-        {[0, 1, 2, 3].map((i) => (
-          <g key={i} transform={`translate(130 ${230 + i * 25})`}>
-            <path className="surat" d="M-10-9H10V9H-10Z" />
-            <path className="ikon putih" d="M22 0H52" />
-            <g transform="scale(.600)">
-              <g className={`g-cek-${i + 1}`}>
-                <Ikon nama="centang" />
-              </g>
-            </g>
-          </g>
-        ))}
-        <g transform="translate(104 274) rotate(-34) scale(.620)">
-          <Tangan pose="jepit" lengan={-20} />
-        </g>
-      </g>
-      <path className="kayu" d="M0 330H462V346H0Z" />
-      <path className="benda" d="M0 346H450V440H0Z" />
-      {[0, 1, 2, 3].map((i) => (
-        <g key={i} transform={`translate(${238 + i * 60} 330)`}>
-          <g className={`g-angkut-${i + 1}`}>
-            <path
-              className={i % 2 ? 'kertas muda' : 'kertas'}
-              d={[0, 1, 2, 3, 4]
-                .map((k) => `M-27 ${-11 * k - 8}H27L17 ${-11 * k - 2}H-17Z`)
-                .join('')}
-            />
-          </g>
-        </g>
-      ))}
-      <g transform="translate(560 392)">
+      <path className="benda" d="M0 366H680V440H0Z" />
+      <path className="surat kayu" d="M-9 348H689V368H-9Z" />
+
+      <g transform="translate(450 346)">
         <g className="g-menara">
           {[0, 1, 2, 3].map((i) => (
-            <g key={i} transform={`translate(0 ${-55 * i})`}>
-              <g className={`g-runtuh-${i + 1}`}>
-                <path
-                  className={i % 2 ? 'kertas muda' : 'kertas'}
-                  d={[0, 1, 2, 3, 4]
-                    .map((k) => `M-27 ${-11 * k - 8}H27L17 ${-11 * k - 2}H-17Z`)
-                    .join('')}
-                />
+            <g key={i} transform={`translate(0 ${-65 * i})`}>
+              <g className={`g-roboh-${i}`}>
+                <Rantang />
+                {i === 3 && <path className="rangka" d="M-50-65Q-50-92 0-92T50-65" />}
               </g>
             </g>
           ))}
         </g>
       </g>
-      <g transform="translate(560 110)">
-        <g className="g-layang">
-          <path className="benang g-benang" d="M0 0Q90 30 700-60" />
-          <path className="benang" d="M-32-6-44 278M32-6 44 278" />
-          <path className="bangku" d="M-48 282H48" />
-          <g transform="scale(.800)">
-            <Layang />
+
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i} transform={`translate(${212 + i * 122} 346)`}>
+          <g className={`g-datang g-giliran-${i}`}>
+            <Rantang />
+            <g transform="translate(-50 -66)">
+              <g className={`g-tutup g-giliran-${i}`}>
+                <path className="surat benda" d="M0-12H100V0H0ZM40-12V-22H60V-12" />
+              </g>
+            </g>
+            <g transform="translate(0 -33)">
+              <g className={`g-cek g-giliran-${i}`}>
+                <path className="surat aksen" d="M-23-23H23V23H-23Z" />
+                <Ikon nama="centang" kelas="ikon putih" />
+              </g>
+            </g>
           </g>
         </g>
-      </g>
+      ))}
     </CeritaLepas>
   );
 }
