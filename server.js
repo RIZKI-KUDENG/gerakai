@@ -55,7 +55,12 @@ function getCompressed(filePath, encoding) {
 }
 
 function resolveFile(rawUrl) {
-  const urlPath = decodeURIComponent((rawUrl || '/').split('?')[0]);
+  let urlPath;
+  try {
+    urlPath = decodeURIComponent((rawUrl || '/').split('?')[0]);
+  } catch {
+    return null;
+  }
   const safePath = path.normalize(urlPath).replace(/^(\.\.(\/|\\|$))+/, '');
   const candidate = path.join(distDir, safePath);
 
