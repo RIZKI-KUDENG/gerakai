@@ -5,6 +5,7 @@ import { Bendera, Surat } from '../ilustrasi/Panggung';
 export function CeritaHalo() {
   return (
     <Cerita
+      kelas="hl"
       label="Seorang programmer berkacamata duduk memangku laptop sambil memegang benang layang-layang. Ia mengirim perintah lewat benang, layang-layang menulis HAOL, ia memeriksa sambil ngopi, lalu mengirim perbaikan sampai tulisannya menjadi HALO."
       langkah={[
         { judul: 'Suruh', teks: 'Tulis HALO, ya.' },

@@ -171,30 +171,30 @@ h2 {
 /* Huruf HALO di ekor. O dan L bertukar tempat saat diperbaiki; gerak lain ada di ilustrasi/tokoh.css. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .main .g-h { animation-name: huruf-h; }
-  .main .g-a { animation-name: huruf-a; }
-  .main .g-o { animation-name: huruf-o; }
-  .main .g-l { animation-name: huruf-l; }
+  .hl.main .g-h { animation-name: hl-huruf-h; }
+  .hl.main .g-a { animation-name: hl-huruf-a; }
+  .hl.main .g-o { animation-name: hl-huruf-o; }
+  .hl.main .g-l { animation-name: hl-huruf-l; }
 }
 
-@keyframes huruf-h {
+@keyframes hl-huruf-h {
   0%, 28% { transform: scale(0); }
   31% { transform: scale(1.14) rotate(-10deg); }
   34% { transform: none; }
 }
-@keyframes huruf-a {
+@keyframes hl-huruf-a {
   0%, 32.5% { transform: scale(0); }
   35.5% { transform: scale(1.14) rotate(10deg); }
   38.5% { transform: none; }
 }
-@keyframes huruf-o {
+@keyframes hl-huruf-o {
   0%, 37% { transform: translate(-58.8px, -6.7px) rotate(-7deg) scale(0); }
   40% { transform: translate(-58.8px, -6.7px) rotate(-17deg) scale(1.14); }
   43%, 79% { transform: translate(-58.8px, -6.7px) rotate(-7deg); }
   82% { transform: translate(-26px, 50px) rotate(-12deg); }
   86% { transform: none; }
 }
-@keyframes huruf-l {
+@keyframes hl-huruf-l {
   0%, 41.5% { transform: translate(57.5px, 13.8px) rotate(7deg) scale(0); }
   44.5% { transform: translate(57.5px, 13.8px) rotate(17deg) scale(1.14); }
   47.5%, 79% { transform: translate(57.5px, 13.8px) rotate(7deg); }

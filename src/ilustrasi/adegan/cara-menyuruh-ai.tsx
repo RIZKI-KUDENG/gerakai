@@ -14,6 +14,7 @@ const URUTAN = [1, 2, 3, 4] as const;
 export default function AdeganCaraMenyuruhAi() {
   return (
     <Cerita
+      kelas="ma"
       label="Seorang programmer mengirim surat perintah yang hampir kosong lewat benang layang-layang. Layang-layang membalas dengan empat bendera bertanda tanya. Ia sadar keterangannya kurang, mengirim surat yang lebih lengkap, dan tanda tanya itu berubah menjadi tulisan JADI."
       langkah={[
         { judul: 'Suruh', teks: 'Buatkan undangan.' },

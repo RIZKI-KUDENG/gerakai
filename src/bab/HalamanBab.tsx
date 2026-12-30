@@ -1,7 +1,8 @@
 import { useEffect, useState, type ComponentType } from 'react';
 import { KomponenBlok } from './KomponenBlok';
 import { cariInfoBab, daftarBab } from './daftar';
-import type { Bab } from './tipe';
+import type { GambarBab } from './muatGambar';
+import type { Bab, Blok } from './tipe';
 
 type ModulBab = { default: Bab };
 type ModulAdegan = { default: ComponentType };
@@ -11,9 +12,17 @@ const pemuatAdegan = import.meta.glob<ModulAdegan>('../ilustrasi/adegan/*.tsx');
 
 type StatusMuat =
   | { keadaan: 'memuat' }
-  | { keadaan: 'siap'; data: Bab; Adegan?: ComponentType }
+  | { keadaan: 'siap'; data: Bab; gambar: GambarBab; Adegan?: ComponentType }
   | { keadaan: 'belum-ada' }
   | { keadaan: 'gagal' };
+
+/** Pemuat gambar hanya diambil oleh bab yang isinya memuat adegan atau interaksi. */
+async function gambarUntuk(isi: Blok[]): Promise<GambarBab> {
+  if (!isi.some((blok) => blok.jenis === 'adegan' || 'gambar' in blok)) {
+    return { adegan: {}, interaktif: {} };
+  }
+  return (await import('./muatGambar')).muatGambar(isi);
+}
 
 export function HalamanBab({ slug }: { slug: string }) {
   const info = cariInfoBab(slug);
@@ -41,10 +50,16 @@ export function HalamanBab({ slug }: { slug: string }) {
     // Dimuat bersama supaya halaman tidak melompat. Tanpa ilustrasi pun, isi bab tetap tampil.
     const adegan = pemuatAdegan[`../ilustrasi/adegan/${slug}.tsx`]?.().catch(() => undefined);
 
-    Promise.all([muat(), adegan])
-      .then(([modul, modulAdegan]) => {
+    muat()
+      .then(async (modul) => {
+        const [modulAdegan, gambar] = await Promise.all([adegan, gambarUntuk(modul.default.isi)]);
         if (!aktif) return;
-        setStatus({ keadaan: 'siap', data: modul.default, Adegan: modulAdegan?.default });
+        setStatus({
+          keadaan: 'siap',
+          data: modul.default,
+          gambar,
+          Adegan: modulAdegan?.default,
+        });
       })
       .catch(() => {
         if (!aktif) return;
@@ -104,7 +119,7 @@ export function HalamanBab({ slug }: { slug: string }) {
 
             {status.keadaan === 'siap' &&
               status.data.isi.map((blok, i) => (
-                <KomponenBlok key={i} blok={blok} />
+                <KomponenBlok key={i} blok={blok} gambar={status.gambar} />
               ))}
           </div>
         </article>

@@ -94,7 +94,8 @@ body {
 .nav-bab a:focus-visible,
 .b-tombol-salin:focus-visible,
 .b-banding-tombol:focus-visible,
-.b-latihan-contoh summary:focus-visible {
+.b-latihan-contoh summary:focus-visible,
+.b-rincian summary:focus-visible {
   outline: 3px solid var(--tinta);
   outline-offset: 2px;
 }
@@ -423,7 +424,8 @@ h1 {
   margin-top: 1.25rem;
 }
 
-.b-latihan-contoh summary {
+.b-latihan-contoh summary,
+.b-rincian summary {
   display: list-item;
   padding: 0.5rem 0;
   font-weight: 700;
@@ -432,7 +434,8 @@ h1 {
   width: fit-content;
 }
 
-.b-latihan-contoh summary:hover {
+.b-latihan-contoh summary:hover,
+.b-rincian summary:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
@@ -444,6 +447,23 @@ h1 {
   border-left: 2px solid var(--garis);
   color: var(--tinta);
   text-wrap: pretty;
+}
+
+/* Rincian: penjelasan tambahan yang dibuka bila perlu */
+
+.b-rincian {
+  max-width: 36em;
+}
+
+.b-rincian p {
+  margin-top: 0.75rem;
+  text-wrap: pretty;
+}
+
+/* Adegan di sela isi */
+
+.isi-bab > .cerita {
+  margin-top: 2rem;
 }
 
 /* Navigasi antarbab */

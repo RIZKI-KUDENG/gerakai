@@ -18,6 +18,8 @@ const peserta = new Set<Peserta>();
 let jalan: Peserta | undefined;
 /** Yang tombolnya terakhir ditekan pembaca; didahulukan selama masih terlihat. */
 let diminta: Peserta | undefined;
+/** Terisi selama gambar interaktif sedang bergeser. */
+let tahan: number | undefined;
 
 /** Selisih kecil diabaikan supaya giliran tidak melompat bolak-balik saat halaman digulir. */
 function nilai(p: Peserta) {
@@ -26,7 +28,7 @@ function nilai(p: Peserta) {
 
 export function aturGiliran() {
   if (diminta && diminta.rasio < BATAS_TERLIHAT) diminta = undefined;
-  jalan = document.hidden
+  jalan = document.hidden || tahan
     ? undefined
     : [...peserta]
         .filter((p) => p.siap && p.rasio >= BATAS_TERLIHAT)
@@ -54,6 +56,16 @@ document.addEventListener('visibilitychange', aturGiliran);
 
 export function mintaGiliran(p: Peserta) {
   diminta = p;
+  aturGiliran();
+}
+
+/** Pembaca mengubah gambar interaktif: cerita lain berhenti dulu sampai gesernya selesai. */
+export function tahanGiliran() {
+  window.clearTimeout(tahan);
+  tahan = window.setTimeout(() => {
+    tahan = undefined;
+    aturGiliran();
+  }, 700);
   aturGiliran();
 }
 

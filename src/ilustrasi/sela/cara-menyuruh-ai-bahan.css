@@ -1,0 +1,123 @@
+/*
+ * Sela "Empat bahan perintah": tangan menempel satu baris tiap babak, lalu kartunya berubah.
+ * Baris dan tangan memakai jarak 320px dan persen yang sama supaya tidak terpisah.
+ */
+
+.coret { fill: none; stroke: var(--tinta); stroke-width: 5; }
+
+/* Pose akhir */
+.mb .g-tanda, .mb .g-kado { transform: scale(0); }
+.mb .g-tangan { transform: translateY(560px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mb.main .g-benang { animation-name: mb-benang; }
+  .mb.main .g-layang { animation-name: mb-layang; }
+  .mb.main .g-tangan { animation-name: mb-tangan; }
+  .mb.main .g-baris-1 { animation-name: mb-baris-1; }
+  .mb.main .g-baris-2 { animation-name: mb-baris-2; }
+  .mb.main .g-baris-3 { animation-name: mb-baris-3; }
+  .mb.main .g-baris-4 { animation-name: mb-baris-4; }
+  .mb.main .g-tanda { animation-name: mb-tanda; }
+  .mb.main .g-balon { animation-name: mb-balon; }
+  .mb.main .g-kue { animation-name: mb-kue; }
+  .mb.main .g-kado { animation-name: mb-kado; }
+  .mb.main .g-coret { animation-name: mb-coret; }
+  .mb.main .g-kartu { animation-name: mb-kartu; }
+  .mb.main .g-bingkai { animation-name: mb-bingkai; }
+}
+
+@keyframes mb-tangan {
+  0%, 3% { transform: translateY(482px); }
+  10%, 12% { transform: translateY(162px); }
+  18% { transform: translateY(560px); }
+  28% { transform: translateY(536px); }
+  34%, 36% { transform: translateY(216px); }
+  41% { transform: translateY(600px); }
+  46% { transform: translateY(590px); }
+  50.5%, 52% { transform: translateY(270px); }
+  57% { transform: translateY(660px); }
+  62% { transform: translateY(644px); }
+  68%, 70% { transform: translateY(324px); }
+  77% { transform: translateY(560px); }
+}
+@keyframes mb-baris-1 {
+  0%, 3% { transform: translateY(320px); }
+  10% { transform: none; }
+}
+@keyframes mb-baris-2 {
+  0%, 28% { transform: translateY(320px); }
+  34% { transform: none; }
+}
+@keyframes mb-baris-3 {
+  0%, 46% { transform: translateY(320px); }
+  50.5% { transform: none; }
+}
+@keyframes mb-baris-4 {
+  0%, 62% { transform: translateY(320px); }
+  68% { transform: none; }
+}
+
+/* Benang bergetar tiap kali barisnya menempel, disusul kibasan layang-layang */
+@keyframes mb-benang {
+  0%, 10% { transform: none; }
+  12% { transform: scaleY(-0.6); }
+  15%, 34% { transform: none; }
+  36% { transform: scaleY(-0.6); }
+  39%, 50.5% { transform: none; }
+  52% { transform: scaleY(-0.6); }
+  55%, 68% { transform: none; }
+  70% { transform: scaleY(-0.6); }
+  74% { transform: none; }
+}
+@keyframes mb-layang {
+  0%, 11% { transform: none; }
+  13% { transform: rotate(-14deg) scale(1.08); }
+  17% { transform: rotate(8deg); }
+  20%, 35% { transform: none; }
+  37% { transform: rotate(12deg) scale(1.08); }
+  41% { transform: rotate(-8deg); }
+  44%, 51.5% { transform: none; }
+  53.5% { transform: rotate(-16deg) scale(1.08); }
+  57%, 69% { transform: none; }
+  71% { transform: scale(1.16); }
+  76% { transform: rotate(-6deg); }
+  80% { transform: none; }
+}
+
+/* Isi kartu */
+@keyframes mb-tanda {
+  0%, 12% { transform: scale(1); }
+  15% { transform: scale(0); }
+}
+@keyframes mb-balon {
+  0%, 14% { transform: translateY(30px) scale(0); }
+  18% { transform: translateY(-4px) scale(1.12); }
+  21% { transform: none; }
+}
+@keyframes mb-kue {
+  0%, 37% { transform: translate(-20px, 4px) scale(0); }
+  40% { transform: translate(-20px, 4px) scale(0.86); }
+  42%, 57% { transform: translate(-20px, 4px) scale(0.86); }
+  61% { transform: none; }
+}
+@keyframes mb-kado {
+  0%, 18% { transform: scale(0); }
+  21% { transform: scale(1.15); }
+  23%, 54.5% { transform: scale(1); }
+  60% { transform: translate(44px, 110px) rotate(70deg) scale(1); }
+  60.5% { transform: scale(0); }
+}
+@keyframes mb-coret {
+  0%, 51.5% { transform: scale(0); }
+  53.5% { transform: scale(1); }
+}
+@keyframes mb-kartu {
+  0%, 69% { transform: rotate(-3deg); }
+  72% { transform: scaleX(0); }
+  75% { transform: scaleX(1.06); }
+  78% { transform: none; }
+}
+@keyframes mb-bingkai {
+  0%, 71.9% { opacity: 0; }
+  72.1% { opacity: 1; }
+}

@@ -31,6 +31,9 @@
   overflow: visible;
 }
 
+.panggung.kanvas { overflow: hidden; } /* benda boleh masuk dari tepi */
+.kanvas .g-benang { vector-effect: non-scaling-stroke; } /* tetap tebal saat scaleY mendekati 0 */
+
 .langkah {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -119,6 +122,12 @@
 .celana-gelap { stroke: var(--celana-gelap); }
 .laptop { fill: none; stroke: #b9b6c9; stroke-width: 7; }
 .bangku { fill: none; stroke: var(--tinta); stroke-width: 6; }
+.ikon { fill: none; stroke: var(--tinta); stroke-width: 5; }
+/* Ikon yang diperbesar, supaya tebal garisnya tetap setara */
+.ikon.sedang { stroke-width: 3.4; }
+.ikon.tipis { stroke-width: 2.4; }
+.ikon.putih { stroke: #fff; }
+.surat.aksen { fill: var(--aksen); stroke-width: 4; } /* surat besar di close-up */
 .jari { fill: none; stroke: var(--kulit); stroke-width: 8; }
 .panggung .lurus { stroke-linecap: butt; }
 
@@ -169,4 +178,15 @@
 @keyframes langkah-4 {
   0%, 60% { opacity: 0.45; }
   62% { opacity: 1; }
+}
+
+/* Gambar interaktif: bergeser sekali setiap kali pembaca bertindak, lalu diam */
+
+.g-muncul { transform: scale(0); }
+.g-muncul.ya { transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .interaktif [class*='g-'] {
+    transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.2s;
+  }
 }

@@ -9,6 +9,7 @@ import './ai-itu-apa.css';
 export default function AdeganAiItuApa() {
   return (
     <Cerita
+      kelas="ai"
       label="Seorang programmer mengirim pertanyaan tentang tahun kemerdekaan Indonesia lewat benang layang-layang. Layang-layang menjawab 1954 dengan empat bendera kuning. Ia kaget setelah mengecek, mengirim surat koreksi, lalu dua bendera terakhir bertukar tempat menjadi 1945."
       langkah={[
         { judul: 'Tanya', teks: 'Tahun merdeka?' },

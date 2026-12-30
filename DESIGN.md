@@ -6,10 +6,15 @@ Baca seluruhnya sebelum mengubah tampilan, ilustrasi, atau teks. Dokumen ini ber
 | --- | --- |
 | Warna dasar, tata letak beranda | `src/depan/depan.css` |
 | Warna tokoh, goresan gambar, aturan gerak bersama | `src/ilustrasi/tokoh.css` |
-| Gambar tokoh, benang, layang-layang | `src/ilustrasi/Panggung.tsx` (satu-satunya) |
+| Tokoh utuh, benang, bendera, surat | `src/ilustrasi/Panggung.tsx` (satu-satunya) |
+| Kepala, layang-layang, tangan untuk close-up | `src/ilustrasi/potongan.tsx` |
+| Gambar kecil: jam, rumah, tanda tanya | `src/ilustrasi/ikon.tsx` |
 | Kerangka ilustrasi: gambar, keterangan, tombol | `src/ilustrasi/KerangkaCerita.tsx` |
 | Kapan cerita jalan, dan giliran antaradegan | `src/ilustrasi/usePemutarCerita.ts`, `src/ilustrasi/giliran.ts` |
 | Gerak bawaan: duduk, mengetik, ngopi | `src/ilustrasi/Cerita.tsx`, `src/ilustrasi/gerak-bawaan.css` |
+| Contoh bab kaya ilustrasi | `src/bab/isi/cara-menyuruh-ai.ts` |
+| Adegan di sela isi | `src/ilustrasi/sela/` |
+| Bagian yang bisa dicoba: kendali, gambar | `src/bab/Interaksi.tsx`, `src/ilustrasi/interaktif/` |
 | Contoh adegan dengan gerak bawaan | `src/beranda/CeritaHalo.tsx`, `src/ilustrasi/adegan/cara-menyuruh-ai.tsx` |
 | Contoh adegan dengan gerak sendiri | `edit-video`, `web-sederhana`, `hubungkan-aplikasi`, `kalau-ai-salah` di `src/ilustrasi/adegan/` |
 | Ikon bab di beranda | `src/beranda/dataBab.ts` |
@@ -88,15 +93,20 @@ Isi bab ditulis sebagai data `Blok`, tanpa HTML atau markdown di dalam teks.
 | `langkah` | urutan atau bahan yang perlu dirujuk nomornya | pilihan sejajar, misalnya Windows dan Mac: pakai `istilah` |
 | `istilah` | kata asing saat pertama muncul; arti 1 sampai 3 kalimat | kata yang sudah umum |
 | `prompt` | perintah yang layak disalin; 1 sampai 3 per bab | contoh potongan satu kalimat: tulis di `paragraf` |
-| `banding` | satu perintah yang sama versi kabur dan jelas; maksimal 1 per bab | membandingkan hal selain perintah, karena labelnya tetap "Kabur" dan "Jelas" |
+| `banding` | satu perintah yang sama versi kabur dan jelas; maksimal 1 per bab; bab kaya ilustrasi memakai `geser` | membandingkan hal selain perintah, karena labelnya tetap "Kabur" dan "Jelas" |
 | `catatan` | satu peringatan yang berakibat bila terlewat; 1 per bab | rangkuman atau pujian |
 | `cerita` | pengalaman nyata penulis; maksimal 1 per bab | cerita karangan |
+| `rincian` | penjelasan tambahan yang boleh dilewati; pembaca membukanya sendiri | hal yang wajib tahu, atau peringatan data dan uang |
+| `adegan` | gagasan pokok yang berubah dari waktu ke waktu; lihat bagian 4 | dua adegan berurutan |
+| `geser` | satu perintah makin jelas selangkah demi selangkah | hal yang urutannya tidak penting |
+| `racik` | 3 sampai 5 bahan yang boleh ditambah dalam urutan apa pun | pilihan benar atau salah |
+| `samar` | satu kalimat dengan 2 sampai 4 kata yang perlu dijelaskan | paragraf panjang |
 | `latihan` | tepat 1, blok terakhir bab | `contoh` yang hanya mengulang tugas |
 
 - Isian dalam `prompt` memakai kurung siku: `[nama acara]`.
 - Garis tegak berwarna di sisi kiri hanya milik `prompt`. Blok lain dibedakan dengan jarak, garis mendatar `--garis`, atau tebal huruf.
 - Hanya `prompt` yang punya latar. Tidak ada blok di dalam blok berlatar atau berbingkai.
-- Jenis `Blok` baru hanya bila sepuluh jenis di atas tidak bisa memuat isinya; ubah `tipe.ts` dan `KomponenBlok.tsx` bersama.
+- Jenis `Blok` baru hanya bila jenis di atas tidak bisa memuat isinya; ubah `tipe.ts` dan `KomponenBlok.tsx` bersama.
 - Area sentuh tombol dan tautan mandiri minimal 2.75rem. Fokus papan ketik: garis 3px `--tinta`.
 
 Bab baru: isi di `src/bab/isi/<slug>.ts`, entri di `daftar.ts`, ikon di `dataBab.ts`, `bab/<slug>/index.html` (salin dari bab lain, ganti judul, deskripsi, dan `data-bab`), dan entri `input` di `vite.config.ts`.
@@ -104,7 +114,7 @@ Bab baru: isi di `src/bab/isi/<slug>.ts`, entri di `daftar.ts`, ikon di `dataBab
 Ikon bab: `viewBox="0 0 96 96"`, benang masuk dan keluar di `x=48` agar tersambung ke ikon berikutnya. Kelas: `w` warna bab, `m` warna bab muda, `k` putih, `t` garis tinta, `p` garis putih. Paling banyak 6 path, tanpa gerak.
 
 ## 4. Tokoh dan ilustrasi
-Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `src/ilustrasi/Panggung.tsx`; adegan tidak menyalin tokoh, cukup mengisi surat, hasil kerja AI, dan benda lain lewat prop. Perbaikan tokoh dilakukan di sana dan berlaku di semua halaman.
+Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `potongan.tsx`; adegan tidak menyalin tokoh, cukup mengisi surat, hasil kerja AI, dan benda lain lewat prop. Perbaikan tokoh dilakukan di sana dan berlaku di semua halaman.
 
 - **Wajib tetap:** rambut tebal berjambul ke depan, kacamata bulat, hoodie dengan tudung, celana pendek, sandal jepit, kulit cokelat, mata titik, badan menghadap kanan. Tinggi duduk sekitar 3 kali tinggi kepala beserta rambut. Laptop di pangkuan dan bangku tetap ada selama ia duduk; keduanya hilang saat berdiri.
 - **Boleh berubah:** duduk atau berdiri, sudut kedua lengan, kepala, letak mata, alis, mulut (`g-senyum` atau `g-kaget`), isi surat, hasil kerja AI, isi kedua tangan, dan satu benda besar di kanan (halaman web, ponsel). Tokoh kedua atau pakaian lain perlu izin pemilik.
@@ -120,7 +130,7 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `src/ilustrasi/Panggung.t
 
 | Prop | Isi | Catatan |
 | --- | --- | --- |
-| `kelas` | singkatan dua huruf, misalnya `ev` | wajib di `KerangkaCerita`; membatasi pose dan gerak adegan itu |
+| `kelas` | singkatan dua huruf, misalnya `ev` | wajib di semua adegan dan tidak boleh sama; membatasi pose dan gerak adegan itu |
 | `berdiri` | tanpa bangku dan laptop | badan naik 56 satuan; `g-tubuh` mencondongkannya dengan tumpuan di kaki |
 | `tangan` | benda di tangan dekat, digambar di belakang kepalan di `0 0` | kopi bila memakai `Cerita`, kepalan kosong bila memakai `KerangkaCerita`; jari memakai kelas `jari` |
 | `genggam` | benda di tangan jauh, di pangkal benang | misalnya gulungan |
@@ -131,8 +141,13 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `src/ilustrasi/Panggung.t
 ### Adegan yang sudah ada
 | Bab | Pose | Tangan dekat | Yang bergerak khas | Warna bab pada |
 | --- | --- | --- | --- | --- |
-| Beranda | duduk | kopi | huruf bertukar | tidak ada |
-| 2 `cara-menyuruh-ai` | duduk | kopi | bendera berbalik | surat perintah |
+| Beranda (`hl`) | duduk | kopi | huruf bertukar | tidak ada |
+| 1 `ai-itu-apa` (`ai`) | duduk | kopi | angka berbalik | surat pertanyaan |
+| 2 `cara-menyuruh-ai` (`ma`) | duduk | kopi | bendera berbalik | surat perintah |
+| 2 sela `bahan` (`mb`) | close-up tangan | menempel baris | kartu terisi dan berbalik | surat perintah |
+| 2 sela `tanya` (`mt`) | close-up tangan | memegang benang | kertas naik turun di benang | surat jawaban |
+| 2 sela `percakapan` (`mp`) | close-up tangan | menyodorkan koreksi, lalu jempol | baris bertukar, kertas memendek | catatan koreksi |
+| 3 `workflow-dasar` (`wd`) | duduk | kopi | bendera dicoret lalu dicentang | surat rencana |
 | 4 `edit-video` (`ev`) | berdiri | papan adegan, diketuk | potongan film bertukar tempat | bunga di dalam film |
 | 5 `web-sederhana` (`ws`) | duduk | telunjuk, di dagu lalu menunjuk | bagian halaman turun dan judul pindah ke atas | tombol halaman |
 | 6 `hubungkan-aplikasi` (`ha`) | berdiri | telapak menahan, lalu jempol | pesan meluncur, tertahan jepitan, masuk ponsel | surat persetujuan |
@@ -192,6 +207,40 @@ Pose siap pakai; ambil sudutnya dari `@keyframes` di `gerak-bawaan.css` pada per
 6. Buat `<slug>.css` di folder yang sama dan impor dari adegan. Pose akhir ditulis sebagai `.xx .g-...`, geraknya dipasang lewat `.xx.main .g-...`, dan semua `@keyframes` berawalan `xx-`, misalnya `ev-benang`. Awalan ini wajib karena nama `@keyframes` berlaku untuk seluruh halaman. Bagian yang tidak dipasangi nama gerak akan diam.
 7. Benda yang menahan atau menghalangi harus tetap terlihat saat ditahan. Lihat juga detik di sela pose, misalnya 1.8, 4.5, dan 7.3.
 
+### Bab kaya ilustrasi
+Pembaca sering hanya melihat gambarnya dan mencoba tombolnya. Inti bab harus tetap sampai. Contohnya "Cara menyuruh AI".
+
+**Susunan:** adegan pembuka, lalu 3 adegan sela dan 2 sampai 3 interaksi, berselang-seling. Satu bagian isi: `subjudul`, gambar, lalu paling banyak satu paragraf pendek. Jangan ada tiga blok teks berurutan tanpa gambar, kecuali di akhir bab. Pertahankan `prompt`, `catatan`, `cerita`, dan `latihan`; penjelasan lain dipotong atau masuk `rincian`.
+
+**Memilih yang digambar:** tulis tiap bagian menjadi satu kalimat, lalu pilih bentuknya.
+
+| Kalimatnya berbunyi | Bentuk |
+| --- | --- |
+| "Mula-mula A, lalu B, akhirnya C" | adegan sela |
+| "Kalau kamu melakukan X, hasilnya berubah" | interaksi |
+| "X artinya Y", atau harus disalin | teks biasa |
+| peringatan data atau uang | teks biasa, `catatan` |
+
+Tiap gambar hanya untuk satu gagasan. Gambar yang tidak bisa dipahami saat teksnya ditutup harus diganti.
+
+**Supaya tidak berulang:** paling banyak dua gambar bertokoh utuh per bab. Sisanya close-up tangan, wajah, surat besar, atau layang-layang. Bedakan letak layang-layang, arah gerak, dan benda utamanya.
+
+**Membuat adegan sela:**
+1. Buat `src/ilustrasi/sela/<slug>-<nama>.tsx` dan `.css`. Pakai `<CeritaLepas kelas="xx" tinggi={400}>`; bidangnya 680 lebar, dan yang keluar tepi terpotong.
+2. Rangkai dari `Layang`, `Tangan`, `Kepala`, `Kepalan`, dan `Ikon`. Letak di grup luar, gerak di grup `g-*` di dalamnya, seperti adegan pembuka. Ikon yang diperbesar lebih dari 1,5 kali memakai kelas `ikon sedang` atau `ikon tipis`.
+3. Satu benang berkelas `g-benang` harus bergerak, karena akhir geraknya menandai cerita selesai.
+4. Benda yang dibawa tangan memakai jarak dan persen yang sama dengan tangannya.
+5. Tambahkan `{ jenis: 'adegan', nama: '<slug>-<nama>' }` di isi bab, lalu catat di tabel "Adegan yang sudah ada".
+
+### Interaksi
+- Buat `src/ilustrasi/interaktif/<slug>-<nama>.tsx` yang menerima `GambarInteraktif`: `aktif` (hal mana yang sudah jelas) dan `label`. Kendali, teks, dan fokus sudah diurus `Interaksi.tsx`; gambar tidak punya tombol sendiri.
+- Tiap aksi mengubah gambar, bukan hanya teks: satu tanda tanya hilang, satu benda muncul. Saat semuanya lengkap, ada perubahan yang lebih besar, misalnya wajah tersenyum.
+- Keadaan awal menunjukkan masalahnya. Semua aksi bisa dibatalkan, dan tidak ada jawaban salah atau nilai.
+- Pakai `<Muncul saat={...}>` atau ubah `transform` bagian `g-*` di dalam kelas `interaktif`. Bagian itu bergeser sekali selama 0,5 detik, lalu diam. Jangan memakai `@keyframes` di sini.
+- Selama bergeser, cerita yang sedang jalan berhenti dulu (`tahanGiliran`), sehingga tetap satu yang bergerak.
+- Semua hasil sudah ditulis di `isi/*.ts`. Jangan memanggil AI atau memberi kesan bahwa AI sungguhan sedang menjawab.
+- Kendalinya `button` atau `input` bawaan, tinggi minimal 2.75rem. Balasan ada di `role="status"` dan paling panjang dua baris di ponsel.
+
 Jangan mengimpor `depan.css` di halaman bab; `main`, `h1`, dan `h2`-nya menimpa gaya bab.
 
 Keterangan berganti pada 26, 46, dan 60 persen di semua adegan. Kolom kedua berlaku untuk adegan yang memakai `Cerita`.
@@ -206,7 +255,7 @@ Keterangan berganti pada 26, 46, dan 60 persen di semua adegan. Kolom kedua berl
 
 ## 5. Gerak
 - Hanya `transform` dan `opacity`, lewat `@keyframes` CSS. Tidak ada `requestAnimationFrame`, `setInterval`, SMIL, kanvas, WebGL, video, Lottie, atau pustaka animasi.
-- Cerita berputar sekali, 10 detik, lalu diam. Tidak ada `infinite`. Di luar cerita tidak ada gerak: tanpa animasi saat gulir atau muncul.
+- Cerita berputar sekali, 10 detik, lalu diam. Tidak ada `infinite`. Di luar cerita, yang bergerak hanya gambar interaktif sesaat setelah pembaca bertindak. Tidak ada animasi saat gulir atau muncul.
 - Satu halaman boleh memuat beberapa adegan, tetapi hanya satu yang bergerak pada satu waktu: yang paling terlihat di antara yang belum selesai. Yang lain diam di tempatnya. Kalau sama-sama terlihat, yang lebih atas jalan dulu; kalau pembaca menekan tombol sebuah adegan, adegan itu didahulukan.
 - Aturan dasar `g-*` di CSS adalah pose akhir. Keyframes boleh berhenti sebelum 100%; sisanya kembali ke pose akhir. Dengan begitu pengguna `prefers-reduced-motion` langsung melihat hasil yang benar.
 - Semua `animation-name` dipasang di bawah kelas adegan dan `.main` di dalam `@media (prefers-reduced-motion: no-preference)`. Durasi, kurva, dan `backwards` sudah diatur untuk semua `g-*`; jangan diubah per bagian.
@@ -223,12 +272,15 @@ Batas gambar berlaku untuk tiap adegan, bukan untuk jumlah adegan dalam satu hal
 
 | Yang diukur | Batas | Acuan saat ditulis |
 | --- | --- | --- |
-| Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 10 kB | bab 8,7 sampai 9,2 kB |
-| Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,5 kB | 4,1 kB |
+| Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 10 kB | bab 9,1 sampai 9,6 kB |
+| Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,5 kB | 4,5 kB, sudah penuh |
 | Gerak bawaan (`Cerita`), sekali per halaman yang memakainya | 1,5 kB | 1,3 kB |
 | Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 1,1; bab 4 1,9; bab 5 2,0; bab 6 2,0; bab 7 2,0 kB |
-| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 34; bab 4 27; bab 5 28; bab 6 30; bab 7 28 |
-| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 58; bab 4 53; bab 5 54; bab 6 53; bab 7 47 |
+| Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`), sekali per halaman | 4 kB | 3,4 kB |
+| Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,6 sampai 1,8; interaktif 0,7 sampai 1,0 kB |
+| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 30 kB | bab 2 26,9 kB |
+| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 34; bab 4 27; bab 5 28; bab 6 30; bab 7 28; sela 15 sampai 18; interaktif 12 sampai 33 |
+| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 58; bab 4 53; bab 5 54; bab 6 53; bab 7 47; sela 24 sampai 29; interaktif 29 sampai 56 |
 | Adegan yang bergerak bersamaan | 1 | 1 |
 | Berkas huruf | 1 | 47 kB |
 | Dependensi baru, permintaan ke domain lain, gambar bitmap | 0 | 0 |
@@ -264,6 +316,8 @@ Sudah ditolak pemilik; jangan diusulkan lagi: hijau lumut, maskot Kinet, maskot 
 Sebelum menyatakan selesai:
 - [ ] `npm run build` lolos dan angka bagian 6 terpenuhi.
 - [ ] Dilihat pada lebar 1440px dan 390px; tidak ada gulir ke samping.
+- [ ] Tiap interaksi dicoba dengan klik, sentuh, dan papan ketik; gambarnya ikut berubah dan bisa dikembalikan.
+- [ ] Dengan teks ditutup, inti tiap gambar masih terbaca.
 - [ ] Adegan dilihat pada 1.2, 3.9, 5.5, 8.2 detik dan setelah selesai: tangan menyambung ke benang dan surat menempel pada benang.
 - [ ] Pose, isi tangan, dan benda kanannya tidak sama dengan adegan bab lain.
 - [ ] Bila halaman punya beberapa adegan, hanya satu yang bergerak pada satu waktu.

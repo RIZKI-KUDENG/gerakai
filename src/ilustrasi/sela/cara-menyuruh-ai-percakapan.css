@@ -1,0 +1,102 @@
+/*
+ * Sela "Percakapan yang membaik": koreksi disodorkan dari kanan, baris di draf berganti.
+ * Catatan dan tangan masuk dengan jarak 240px dan persen yang sama.
+ */
+
+/* Pose akhir */
+.mp .g-panjang { transform-origin: 0 222px; transform: scaleY(0); }
+.mp .g-uang { transform: scaleY(0); }
+.mp .g-tangan { transform: translate(-150px, 164px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mp.main .g-benang { animation-name: mp-benang; }
+  .mp.main .g-layang { animation-name: mp-layang; }
+  .mp.main .g-draf { animation-name: mp-draf; }
+  .mp.main .g-panjang { animation-name: mp-panjang; }
+  .mp.main .g-uang { animation-name: mp-uang; }
+  .mp.main .g-kirim { animation-name: mp-kirim; }
+  .mp.main .g-jam { animation-name: mp-jam; }
+  .mp.main .g-siap { animation-name: mp-siap; }
+  .mp.main .g-catatan-1 { animation-name: mp-catatan-1; }
+  .mp.main .g-catatan-2 { animation-name: mp-catatan-2; }
+  .mp.main .g-tangan { animation-name: mp-tangan; }
+  .mp.main .g-jempol { animation-name: mp-jempol; }
+}
+
+@keyframes mp-draf {
+  0%, 2% { transform: translate(-200px, 20px) scale(0); }
+  9% { transform: scale(1.03) rotate(2deg); }
+  12% { transform: none; }
+}
+@keyframes mp-uang {
+  0%, 14% { transform: none; }
+  16% { transform: scale(1.12) rotate(-3deg); }
+  18% { transform: scale(1.12) rotate(3deg); }
+  20% { transform: scale(1.12) rotate(-3deg); }
+  23%, 37% { transform: none; }
+  39.5% { transform: scaleY(0); }
+}
+@keyframes mp-kirim {
+  0%, 39.5% { transform: scaleY(0); }
+  42% { transform: scale(1.1); }
+  45% { transform: none; }
+}
+@keyframes mp-panjang {
+  0%, 47% { transform: none; }
+  50% { transform: scaleY(1.09); }
+  53% { transform: scaleY(0.97); }
+  56% { transform: scaleY(1.09); }
+  59%, 72% { transform: none; }
+  78% { transform: scaleY(0); }
+}
+@keyframes mp-jam {
+  0%, 77% { transform: scale(0); }
+  80.5% { transform: scale(1.1); }
+  83% { transform: none; }
+}
+@keyframes mp-siap {
+  0%, 84% { transform: scale(0); }
+  87% { transform: scale(1.25); }
+  90% { transform: none; }
+}
+@keyframes mp-catatan-1 {
+  0%, 27% { transform: translateX(240px); }
+  33% { transform: none; }
+}
+@keyframes mp-catatan-2 {
+  0%, 61% { transform: translateX(240px); }
+  67% { transform: none; }
+}
+@keyframes mp-tangan {
+  0%, 27% { transform: translateX(240px); }
+  33%, 35% { transform: none; }
+  40% { transform: translate(260px, 40px); }
+  61% { transform: translate(240px, 86px); }
+  67%, 69% { transform: translateY(86px); }
+  74%, 82% { transform: translate(260px, 164px); }
+}
+@keyframes mp-jempol {
+  0%, 76% { opacity: 0; }
+  77% { opacity: 1; }
+}
+@keyframes mp-benang {
+  0%, 3% { transform: scaleY(0.2); }
+  10% { transform: scaleY(1.2); }
+  14%, 38% { transform: none; }
+  41% { transform: scaleY(0.6); }
+  45%, 73% { transform: none; }
+  78% { transform: scaleY(0.5); }
+  84% { transform: none; }
+}
+@keyframes mp-layang {
+  0% { transform: scale(1.1); }
+  4% { transform: rotate(-14deg); }
+  9% { transform: rotate(8deg); }
+  13%, 35% { transform: none; }
+  38% { transform: scale(1.12); }
+  41% { transform: rotate(-12deg); }
+  45%, 70% { transform: none; }
+  73% { transform: scale(1.12); }
+  78% { transform: rotate(-12deg); }
+  84% { transform: none; }
+}

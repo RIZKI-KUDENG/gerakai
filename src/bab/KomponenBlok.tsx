@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
+import type { GambarBab } from './muatGambar';
 import type { Blok } from './tipe';
 
 async function salinTeks(teks: string): Promise<boolean> {
@@ -143,7 +144,7 @@ function BlokBanding({
   );
 }
 
-export function KomponenBlok({ blok }: { blok: Blok }) {
+export function KomponenBlok({ blok, gambar }: { blok: Blok; gambar: GambarBab }) {
   switch (blok.jenis) {
     case 'paragraf':
       return <p className="b-paragraf">{blok.teks}</p>;
@@ -201,6 +202,28 @@ export function KomponenBlok({ blok }: { blok: Blok }) {
           <p>{blok.teks}</p>
         </blockquote>
       );
+
+    case 'rincian':
+      return (
+        <details className="b-rincian">
+          <summary>{blok.judul}</summary>
+          {blok.teks.map((teks, i) => (
+            <p key={i}>{teks}</p>
+          ))}
+        </details>
+      );
+
+    case 'adegan': {
+      const Adegan = gambar.adegan[blok.nama];
+      return Adegan ? <Adegan /> : null;
+    }
+
+    case 'geser':
+    case 'racik':
+    case 'samar': {
+      const { Interaksi, interaktif } = gambar;
+      return Interaksi ? <Interaksi blok={blok} Gambar={interaktif[blok.gambar]} /> : null;
+    }
 
     case 'latihan':
       return (

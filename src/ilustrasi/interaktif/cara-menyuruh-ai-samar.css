@@ -1,0 +1,11 @@
+/* Kata samar: wajah bingung sampai ketiga gambar di pikirannya sampai ke bendera AI. */
+
+.pikiran { stroke-width: 3; }
+.is .g-kepala { transform: rotate(4deg); }
+.is .g-mata { transform: translate(2px, -3px); }
+.is .g-senyum { opacity: 0; }
+.is .g-kaget { opacity: 1; }
+.is.lengkap .g-kepala { transform: rotate(-4deg); }
+.is.lengkap .g-mata { transform: translate(3px, 0); }
+.is.lengkap .g-senyum { opacity: 1; }
+.is.lengkap .g-kaget { opacity: 0; }

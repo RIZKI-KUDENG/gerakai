@@ -1,0 +1,21 @@
+/* Racik bahan: duduk berpikir dengan tangan di dagu, lalu memberi jempol saat keempatnya ada. */
+
+.surat-racik { fill: var(--aksen); }
+.goresan-racik { fill: none; stroke: #fff; stroke-width: 4; }
+
+.ir .g-lengan-jauh { transform: rotate(-79deg); }
+.ir .g-siku-jauh { transform: rotate(-73deg); }
+.ir .g-benang { transform: rotate(var(--sudut)); }
+.ir .g-lengan-dekat { transform: rotate(-45deg); }
+.ir .g-siku-dekat { transform: rotate(-124deg); }
+.ir .g-kopi { transform: rotate(140deg); }
+.ir .g-kepala { transform: rotate(5deg); }
+.ir .g-senyum, .ir .g-jempol { opacity: 0; }
+.ir .g-kaget { opacity: 1; }
+
+.ir.lengkap .g-lengan-dekat { transform: rotate(-57deg); }
+.ir.lengkap .g-siku-dekat { transform: rotate(-79deg); }
+.ir.lengkap .g-kopi { transform: rotate(136deg); }
+.ir.lengkap .g-kepala { transform: rotate(-8deg); }
+.ir.lengkap .g-senyum, .ir.lengkap .g-jempol { opacity: 1; }
+.ir.lengkap .g-kaget { opacity: 0; }

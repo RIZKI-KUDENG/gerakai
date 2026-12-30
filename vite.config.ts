@@ -21,6 +21,10 @@ export default defineConfig({
           if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
             return 'react-vendor';
           }
+          // Satu berkas untuk kerangka ilustrasi, supaya tidak terpecah menjadi beberapa permintaan.
+          if (/src\/ilustrasi\/(KerangkaCerita|Panggung|potongan|giliran|usePemutarCerita|tokoh)\./.test(id)) {
+            return 'kerangka';
+          }
         },
       },
     },

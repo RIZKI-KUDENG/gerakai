@@ -1,0 +1,107 @@
+/*
+ * Sela "AI bertanya dulu": kertas naik turun di benang.
+ * Tiga titik di benang, dihitung dari letak akhir dekat tangan:
+ *   tangan 0, 0    tengah 98px, -44px    layang-layang 190px, -100px
+ */
+
+/* Pose akhir */
+.mt .g-kartu-1, .mt .g-kartu-2, .mt .g-pesan { transform: scale(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mt.main .g-benang { animation-name: mt-benang; }
+  .mt.main .g-tangan { animation-name: mt-tangan; }
+  .mt.main .g-layang { animation-name: mt-layang; }
+  .mt.main .g-pesan { animation-name: mt-pesan; }
+  .mt.main .g-kartu-1 { animation-name: mt-kartu-1; }
+  .mt.main .g-soal-1 { animation-name: mt-soal-1; }
+  .mt.main .g-jawab-1 { animation-name: mt-jawab-1; }
+  .mt.main .g-kartu-2 { animation-name: mt-kartu-2; }
+  .mt.main .g-soal-2 { animation-name: mt-soal-2; }
+  .mt.main .g-jawab-2 { animation-name: mt-jawab-2; }
+  .mt.main .g-hasil { animation-name: mt-hasil; }
+}
+
+@keyframes mt-pesan {
+  0%, 2% { transform: scale(0); }
+  6%, 11% { transform: scale(1); }
+  21% { transform: translate(190px, -100px) scale(1); }
+  24% { transform: translate(230px, -150px) scale(0); }
+}
+@keyframes mt-kartu-1 {
+  0%, 27% { transform: translate(230px, -150px) scale(0); }
+  30% { transform: translate(190px, -100px) scale(1); }
+  36%, 50.5% { transform: translate(0, 0) scale(1); }
+  54% { transform: translate(80px, -120px) scale(1); }
+  58% { transform: translate(190px, -140px) scale(1); }
+  60% { transform: translate(230px, -150px) scale(0); }
+}
+@keyframes mt-soal-1 {
+  0%, 47% { transform: none; }
+  48.5%, 100% { transform: scaleX(0); }
+}
+@keyframes mt-jawab-1 {
+  0%, 48.5% { transform: scaleX(0); }
+  50% { transform: none; }
+}
+@keyframes mt-kartu-2 {
+  0%, 36% { transform: translate(230px, -150px) scale(0); }
+  39% { transform: translate(190px, -100px) scale(1); }
+  44%, 51% { transform: translate(106px, -46px) scale(1); }
+  55%, 60% { transform: translate(0, 0) scale(1); }
+  66% { transform: translate(190px, -100px) scale(1); }
+  68% { transform: translate(230px, -150px) scale(0); }
+}
+@keyframes mt-soal-2 {
+  0%, 56% { transform: none; }
+  57.5%, 100% { transform: scaleX(0); }
+}
+@keyframes mt-jawab-2 {
+  0%, 57.5% { transform: scaleX(0); }
+  59% { transform: none; }
+}
+@keyframes mt-hasil {
+  0%, 71% { transform: translateY(-190px) scale(0); }
+  77% { transform: translateY(8px) scale(1.06); }
+  81% { transform: none; }
+}
+
+@keyframes mt-tangan {
+  0%, 6% { transform: none; }
+  9% { transform: translate(-10px, 10px); }
+  12% { transform: translate(14px, -8px); }
+  16%, 34% { transform: none; }
+  36% { transform: translate(-6px, 6px); }
+  39%, 46% { transform: none; }
+  48.5% { transform: translate(12px, -4px) rotate(-10deg); }
+  52%, 55% { transform: none; }
+  57.5% { transform: translate(12px, -4px) rotate(-10deg); }
+  61% { transform: none; }
+}
+@keyframes mt-benang {
+  0%, 11% { transform: none; }
+  14% { transform: scaleY(-0.4); }
+  18%, 28% { transform: none; }
+  31% { transform: scaleY(1.3); }
+  36% { transform: none; }
+  50% { transform: scaleY(1.2); }
+  53% { transform: scaleY(0.2); }
+  58% { transform: none; }
+  61% { transform: scaleY(-0.4); }
+  66%, 72% { transform: none; }
+  76% { transform: scaleY(1.3); }
+  82% { transform: none; }
+}
+@keyframes mt-layang {
+  0%, 22% { transform: none; }
+  24% { transform: scale(1.08); }
+  27% { transform: rotate(-14deg); }
+  31% { transform: rotate(6deg); }
+  36% { transform: rotate(-14deg); }
+  40%, 57% { transform: none; }
+  59.5% { transform: scale(1.08); }
+  62%, 66% { transform: none; }
+  68% { transform: scale(1.12); }
+  71% { transform: rotate(-12deg); }
+  77% { transform: rotate(8deg); }
+  82% { transform: none; }
+}

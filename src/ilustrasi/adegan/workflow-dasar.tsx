@@ -12,6 +12,7 @@ const SILANG = 'M-10 14l20 20M10 14l-20 20';
 export default function AdeganWorkflowDasar() {
   return (
     <Cerita
+      kelas="wd"
       label="Seorang programmer mengirim rencana yang dipecah menjadi beberapa bagian lewat benang layang-layang. Bendera pertama dan kedua muncul dengan tanda centang, lalu bendera ketiga bertanda silang. Ia memeriksa dan mengirim perbaikan sehingga tanda silang berubah menjadi centang, lalu bendera keempat selesai."
       langkah={[
         { judul: 'Rencanakan', teks: 'Pecah jadi bagian.' },

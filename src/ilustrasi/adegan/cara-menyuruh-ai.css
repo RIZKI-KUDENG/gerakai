@@ -3,40 +3,40 @@
 .surat-bab { fill: var(--aksen); }
 .goresan-bab { fill: none; stroke: #fff; stroke-width: 4; }
 .tanda-tanya { fill: none; stroke: var(--tinta); stroke-width: 6; }
-.g-tanya { opacity: 0; }
+.ma .g-tanya { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .main .g-bendera-1 { animation-name: bendera-1; }
-  .main .g-bendera-2 { animation-name: bendera-2; }
-  .main .g-bendera-3 { animation-name: bendera-3; }
-  .main .g-bendera-4 { animation-name: bendera-4; }
-  .main .g-tanya { animation-name: tanya; }
-  .main .g-jadi { animation-name: jadi; }
+  .ma.main .g-bendera-1 { animation-name: ma-bendera-1; }
+  .ma.main .g-bendera-2 { animation-name: ma-bendera-2; }
+  .ma.main .g-bendera-3 { animation-name: ma-bendera-3; }
+  .ma.main .g-bendera-4 { animation-name: ma-bendera-4; }
+  .ma.main .g-tanya { animation-name: ma-tanya; }
+  .ma.main .g-jadi { animation-name: ma-jadi; }
 }
 
 /* Muncul satu per satu mengikuti kibasan, lalu dibalik bersama saat surat kedua sampai */
-@keyframes bendera-1 {
+@keyframes ma-bendera-1 {
   0%, 28% { transform: scale(0); }
   31% { transform: scale(1.14) rotate(-10deg); }
   34%, 79% { transform: none; }
   81.5% { transform: scaleX(0); }
   84% { transform: none; }
 }
-@keyframes bendera-2 {
+@keyframes ma-bendera-2 {
   0%, 32.5% { transform: scale(0); }
   35.5% { transform: scale(1.14) rotate(10deg); }
   38.5%, 79% { transform: none; }
   81.5% { transform: scaleX(0); }
   84% { transform: none; }
 }
-@keyframes bendera-3 {
+@keyframes ma-bendera-3 {
   0%, 37% { transform: scale(0); }
   40% { transform: scale(1.14) rotate(-10deg); }
   43%, 79% { transform: none; }
   81.5% { transform: scaleX(0); }
   84% { transform: none; }
 }
-@keyframes bendera-4 {
+@keyframes ma-bendera-4 {
   0%, 41.5% { transform: scale(0); }
   44.5% { transform: scale(1.14) rotate(10deg); }
   47.5%, 79% { transform: none; }
@@ -45,11 +45,11 @@
 }
 
 /* Isi bendera berganti tepat saat bendera setipis garis */
-@keyframes tanya {
+@keyframes ma-tanya {
   0%, 81.4% { opacity: 1; }
   81.6% { opacity: 0; }
 }
-@keyframes jadi {
+@keyframes ma-jadi {
   0%, 81.4% { opacity: 0; }
   81.6% { opacity: 1; }
 }
