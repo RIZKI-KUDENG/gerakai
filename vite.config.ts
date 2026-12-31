@@ -24,6 +24,7 @@ export default defineConfig({
         'bab-tool-mcp': 'bab/tool-mcp/index.html',
         'bab-instruksi-skill-memori': 'bab/instruksi-skill-memori/index.html',
         'bab-banyak-agent': 'bab/banyak-agent/index.html',
+        'bab-loop-pengaman': 'bab/loop-pengaman/index.html',
       },
       output: {
         manualChunks(id) {

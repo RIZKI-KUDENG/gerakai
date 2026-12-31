@@ -1,0 +1,52 @@
+/*
+ * Sela "Kenapa izinnya dibatasi": surat 2 berisi suruhan titipan uang, tertahan pengaman.
+ * 0-26   mesin AI membaca surat 1 dan menulis baris 1 di rekap
+ * 26-46  surat 2 terbuka di atas mesin dengan perintah titipan uang->
+ * 46-60  lengan kuning AI menjulur ke kanan dan membentur tutup pengaman bergembok kotak uang
+ * 60-86  tangan pembaca dari kiri mencoret titipan pada surat 2, lalu AI menyelesaikan baris 3
+ */
+.lt .g-coret { fill: none; stroke: var(--aksen); stroke-width: 6; }
+.lt .g-dorong { transform-origin: 0 0; }
+
+/* Pose akhir */
+.lt .g-dorong { transform: scaleX(0); }
+.lt .g-tangan { transform: translateX(-340px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lt.main .g-baris-1 { animation-name: lt-baris-1; }
+  .lt.main .g-baris-3 { animation-name: lt-baris-3; }
+  .lt.main .g-titip { animation-name: lt-titip; }
+  .lt.main .g-dorong { animation-name: lt-dorong; }
+  .lt.main .g-coret { animation-name: lt-coret; }
+  .lt.main .g-tangan { animation-name: lt-tangan; }
+}
+
+@keyframes lt-baris-1 {
+  0%, 12% { opacity: 0; }
+  18% { opacity: 1; }
+}
+@keyframes lt-titip {
+  0%, 27% { transform: translate(-50px, 160px) scale(0); }
+  33%, 60% { transform: translate(166px, -18px); }
+  66% { transform: none; }
+}
+@keyframes lt-dorong {
+  0%, 46% { transform: scaleX(0); }
+  50% { transform: scaleX(0.84); }
+  53% { transform: scaleX(0.64); }
+  56%, 59% { transform: scaleX(0.84); }
+  64% { transform: scaleX(0); }
+}
+@keyframes lt-tangan {
+  0%, 64% { transform: translateX(-340px); }
+  69%, 74% { transform: translateX(62px); }
+  80% { transform: translateX(-340px); }
+}
+@keyframes lt-coret {
+  0%, 70% { opacity: 0; }
+  73% { opacity: 1; }
+}
+@keyframes lt-baris-3 {
+  0%, 79% { opacity: 0; }
+  83% { opacity: 1; }
+}

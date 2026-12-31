@@ -1,0 +1,58 @@
+/*
+ * Sela "Pasang batas berhenti": label kode batang sobek dan penghitung batas 3.
+ * 0-26   coba 1 lurus, gagal, kotak 1 silang
+ * 26-46  coba 2 miring kiri, gagal, kotak 2 silang
+ * 46-60  coba 3 miring kanan, gagal, kotak 3 silang, pemindai parkir
+ * 60-86  kartu laporan keluar ke tangan pembaca
+ */
+
+/* Pose akhir: parkir tegak miring ke kanan atas, bersih dari papan batas 3 dan kartu laporan */
+.lb .g-pemindai { transform: translate(20px, -16px) rotate(14deg); }
+.lb .g-sorot { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lb.main .g-pemindai { animation-name: lb-pemindai; }
+  .lb.main .g-sorot { animation-name: lb-sorot; }
+  .lb.main .g-silang-1 { animation-name: lb-silang-1; }
+  .lb.main .g-silang-2 { animation-name: lb-silang-2; }
+  .lb.main .g-silang-3 { animation-name: lb-silang-3; }
+  .lb.main .g-lapor { animation-name: lb-lapor; }
+  .lb.main .g-tangan { animation-name: lb-tangan; }
+}
+
+@keyframes lb-pemindai {
+  0%, 4% { transform: translateY(-18px); }
+  8%, 20% { transform: none; }
+  28%, 40% { transform: translate(-26px, 6px) rotate(-12deg); }
+  48%, 56% { transform: translate(28px, 6px) rotate(12deg); }
+  62% { transform: translate(20px, -16px) rotate(14deg); }
+}
+@keyframes lb-sorot {
+  0%, 7% { opacity: 0; }
+  9%, 19% { opacity: 1; }
+  21%, 28% { opacity: 0; }
+  30%, 39% { opacity: 1; }
+  41%, 48% { opacity: 0; }
+  50%, 56% { opacity: 1; }
+  58% { opacity: 0; }
+}
+@keyframes lb-silang-1 {
+  0%, 17% { transform: scale(0); }
+  21% { transform: none; }
+}
+@keyframes lb-silang-2 {
+  0%, 37% { transform: scale(0); }
+  41% { transform: none; }
+}
+@keyframes lb-silang-3 {
+  0%, 54% { transform: scale(0); }
+  58% { transform: none; }
+}
+@keyframes lb-lapor {
+  0%, 62% { transform: translateX(-180px) scale(0); }
+  70% { transform: none; }
+}
+@keyframes lb-tangan {
+  0%, 64% { transform: translateX(180px); }
+  72% { transform: none; }
+}
