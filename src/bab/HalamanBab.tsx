@@ -1,7 +1,7 @@
 import { Navigasi } from '../komponen/Navigasi';
-import { useEffect, useState, type ComponentType } from 'react';
+import { Fragment, useEffect, useState, type ComponentType } from 'react';
 import { KreditPembuat } from '../komponen/KreditPembuat';
-import { KomponenBlok } from './KomponenBlok';
+import { DaftarModul, KomponenBlok } from './KomponenBlok';
 import { cariInfoBab, daftarBab } from './daftar';
 import type { GambarBab } from './muatGambar';
 import type { Bab, Blok } from './tipe';
@@ -115,8 +115,11 @@ export function HalamanBab({ slug }: { slug: string }) {
             )}
 
             {status.keadaan === 'siap' &&
-              status.data.isi.map((blok, i) => (
-                <KomponenBlok key={i} blok={blok} gambar={status.gambar} />
+              status.data.isi.map((blok, i, isi) => (
+                <Fragment key={i}>
+                  {i === isi.findIndex((b) => b.jenis === 'modul') && <DaftarModul isi={isi} />}
+                  <KomponenBlok blok={blok} gambar={status.gambar} />
+                </Fragment>
               ))}
           </div>
         </article>

@@ -164,6 +164,100 @@ h1 {
   color: var(--aksen-teks);
 }
 
+/* Modul: daftar pilihan di awal bab, lalu kepala tiap bagian */
+
+.b-daftar-modul ul {
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.b-daftar-modul li {
+  border-top: 1px solid var(--garis);
+}
+
+.b-daftar-modul li:last-child {
+  border-bottom: 1px solid var(--garis);
+}
+
+.b-daftar-modul a {
+  position: relative;
+  display: block;
+  padding: 0.75rem 2rem 0.75rem 0;
+  color: var(--tinta-lembut);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.b-daftar-modul a::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 0.35rem);
+  right: 0.4rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid var(--aksen-teks);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.b-daftar-modul b {
+  display: block;
+  color: var(--tinta);
+}
+
+.b-daftar-modul a:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+.b-daftar-modul a:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+
+.isi-bab > .b-modul {
+  margin-top: 4rem;
+  padding-top: 1.75rem;
+  border-top: 3px solid var(--aksen);
+}
+
+.b-modul {
+  scroll-margin-top: 0.75rem; /* garis fokusnya tidak terpotong tepi layar */
+}
+
+.b-modul:focus {
+  outline: none;
+}
+
+.b-modul:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+
+.b-modul .b-subjudul {
+  margin-top: 0;
+}
+
+.b-modul dl {
+  max-width: 36em;
+  margin-top: 0.75rem;
+}
+
+.b-modul dl div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+}
+
+.b-modul dt {
+  font-weight: 700;
+}
+
+.b-modul dd {
+  color: var(--tinta-lembut);
+}
+
 /* Langkah */
 
 .b-langkah {

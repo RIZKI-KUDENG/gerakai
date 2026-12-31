@@ -1,6 +1,11 @@
 export type Blok =
   | { jenis: 'paragraf'; teks: string }
   | { jenis: 'subjudul'; teks: string }
+  /**
+   * Pembuka satu bagian yang bisa dibaca sendiri, pengganti `subjudul`. Daftar semua modul bab
+   * dibuat otomatis di atas modul pertama. `siapkan` dilewati bila tidak ada yang perlu disiapkan.
+   */
+  | { jenis: 'modul'; judul: string; siapkan?: string; hasil: string }
   | { jenis: 'daftar'; butir: string[] }
   | { jenis: 'langkah'; butir: { judul: string; teks: string }[] }
   | { jenis: 'istilah'; kata: string; arti: string }

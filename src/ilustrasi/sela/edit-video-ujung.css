@@ -1,0 +1,85 @@
+/*
+ * Adegan "Geser kedua ujungnya": satu video dipotong awal dan akhirnya di ponsel. Tanpa AI.
+ * 0-26   video diputar: garisnya menyusuri gambar lantai (3-20), telunjuk naik ke ujung kiri (18-25)
+ * 26-46  ujung kiri digeser (28-36), layar berganti ke tiup lilin (35), gambar lantainya jatuh (37-42)
+ * 46-60  telunjuk pindah (41-46), layar menunjukkan lantai lagi (47), ujung kanan digeser (48-55), gambarnya jatuh (56-61)
+ * 60-86  centang diketuk (68), telunjuk turun, video diputar dari tiup lilin (74-86)
+ */
+
+/* Tanpa .eu, karena salinan <use> tidak mengenali kelas di luar gambarnya */
+.tiup .g-kaget { opacity: 1; }
+.tiup .g-senyum { opacity: 0; }
+.eu .g-rel-kiri, .eu .g-rel-kanan { transform-origin: 340px 0; }
+
+/* Pose akhir */
+.eu .g-lantai { opacity: 0; }
+.eu .g-buang-kiri { transform: translate(-148px, 66px) rotate(-16deg); }
+.eu .g-buang-kanan { transform: translate(148px, 66px) rotate(14deg); }
+.eu .g-telunjuk { transform: translate(0, 34px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .eu.main .g-lantai { animation-name: eu-lantai; }
+  .eu.main .g-kiri { animation-name: eu-kiri; }
+  .eu.main .g-rel-kiri { animation-name: eu-rel-kiri; }
+  .eu.main .g-buang-kiri { animation-name: eu-buang-kiri; }
+  .eu.main .g-kanan { animation-name: eu-kanan; }
+  .eu.main .g-rel-kanan { animation-name: eu-rel-kanan; }
+  .eu.main .g-buang-kanan { animation-name: eu-buang-kanan; }
+  .eu.main .g-telunjuk { animation-name: eu-telunjuk; }
+  .eu.main .g-simpan { animation-name: eu-simpan; }
+  .eu.main .g-jalan { animation-name: eu-jalan; }
+}
+
+@keyframes eu-lantai {
+  0%, 34.5%, 47%, 54% { opacity: 1; }
+  35.5%, 46%, 55% { opacity: 0; }
+}
+@keyframes eu-kiri {
+  0%, 28% { transform: translateX(-89px); }
+  36% { transform: none; }
+}
+@keyframes eu-rel-kiri {
+  0%, 28% { transform: scaleX(2); }
+  36% { transform: scaleX(1); }
+}
+@keyframes eu-buang-kiri {
+  0%, 37% { transform: none; }
+  42% { transform: translate(-148px, 66px) rotate(-16deg); }
+}
+@keyframes eu-kanan {
+  0%, 48% { transform: translateX(89px); }
+  55% { transform: none; }
+}
+@keyframes eu-rel-kanan {
+  0%, 48% { transform: scaleX(2); }
+  55% { transform: scaleX(1); }
+}
+@keyframes eu-buang-kanan {
+  0%, 56% { transform: none; }
+  61% { transform: translate(148px, 66px) rotate(14deg); }
+}
+/* Selama 28-36 dan 48-55 telunjuk memakai jarak yang sama dengan ujung yang digesernya */
+@keyframes eu-telunjuk {
+  0%, 18% { transform: translate(-287px, 150px); }
+  25%, 28% { transform: translate(-287px, 0); }
+  36%, 38% { transform: translate(-198px, 0); }
+  42% { transform: translate(-60px, 40px); }
+  46%, 48% { transform: translate(89px, 0); }
+  55%, 58% { transform: none; }
+  65% { transform: translate(70px, -300px); }
+  68% { transform: translate(70px, -318px); }
+  70% { transform: translate(70px, -300px); }
+  78% { transform: translate(0, 34px); }
+}
+@keyframes eu-simpan {
+  0%, 67% { transform: none; }
+  69% { transform: scale(0.86); }
+  71% { transform: none; }
+}
+@keyframes eu-jalan {
+  0%, 3% { transform: translateX(-176px); opacity: 1; }
+  20%, 26% { transform: translateX(-96px); opacity: 1; }
+  28%, 73% { transform: translateX(-84px); opacity: 0; }
+  74% { transform: translateX(-84px); opacity: 1; }
+  88% { transform: none; opacity: 1; }
+}

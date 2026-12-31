@@ -13,9 +13,9 @@ export default function HubungkanAplikasiKunci({ aktif, label }: GambarInterakti
       <path className="surat kayu" d="M340 56H660V356H340Z" />
       {(
         [
-          ['obrolan', 420, 96],
-          ['hati', 580, 96],
-          ['kartu', 420, 236],
+          ['kartu', 420, 96],
+          ['berkas', 580, 96],
+          ['warga', 420, 236],
           ['sampah', 580, 236],
         ] as const
       ).map(([ikon, x, y]) => (
@@ -38,16 +38,16 @@ export default function HubungkanAplikasiKunci({ aktif, label }: GambarInterakti
               d="M-20 8a20 20 0 1 0 40 0a20 20 0 1 0-40 0M-6 28H6V92H22V104H6V112H-6Z"
             />
             <g transform="translate(0 8) scale(.620)">
-              <Ikon nama="warga" kelas="ikon putih" />
+              <Ikon nama="kalender" kelas="ikon putih" />
             </g>
           </g>
         </g>
       </g>
       {(
         [
-          ['obrolan', 420, 96, 55, -46, 141],
-          ['hati', 580, 96, 28, -33, 181],
-          ['kartu', 420, 236, -28, 33, 181],
+          ['kartu', 420, 96, 55, -46, 141],
+          ['berkas', 580, 96, 28, -33, 181],
+          ['warga', 420, 236, -28, 33, 181],
           ['sampah', 580, 236, -55, 46, 141],
         ] as const
       ).map(([ikon, x, y, sudut, gx, gy], i) => (

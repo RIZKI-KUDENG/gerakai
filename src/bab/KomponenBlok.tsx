@@ -85,6 +85,37 @@ function BlokPrompt({ judul, isi }: { judul: string; isi: string }) {
   );
 }
 
+/** Alamat modul di dalam halaman, misalnya `#beri-izin-seperlunya`. */
+const idModul = (judul: string) => judul.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/** Daftar isi bab yang tersusun dari modul. Kosong bila babnya tidak memakai modul. */
+export function DaftarModul({ isi }: { isi: Blok[] }) {
+  // Isi bab dimuat belakangan, jadi alamat seperti #potong perlu dituju ulang setelah tampil.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }, []);
+  return (
+    <nav className="b-daftar-modul" aria-labelledby="daftar-modul">
+      <h2 id="daftar-modul" className="b-subjudul">
+        Pilih yang kamu butuhkan
+      </h2>
+      <ul>
+        {isi.map(
+          (blok) =>
+            blok.jenis === 'modul' && (
+              <li key={blok.judul}>
+                <a href={`#${idModul(blok.judul)}`}>
+                  <b>{blok.judul}</b>
+                  <span>{blok.hasil}</span>
+                </a>
+              </li>
+            ),
+        )}
+      </ul>
+    </nav>
+  );
+}
+
 export function KomponenBlok({ blok, gambar }: { blok: Blok; gambar: GambarBab }) {
   switch (blok.jenis) {
     case 'paragraf':
@@ -92,6 +123,25 @@ export function KomponenBlok({ blok, gambar }: { blok: Blok; gambar: GambarBab }
 
     case 'subjudul':
       return <h2 className="b-subjudul">{blok.teks}</h2>;
+
+    case 'modul':
+      return (
+        <header className="b-modul" id={idModul(blok.judul)} tabIndex={-1}>
+          <h2 className="b-subjudul">{blok.judul}</h2>
+          <dl>
+            {blok.siapkan && (
+              <div>
+                <dt>Siapkan</dt>
+                <dd>{blok.siapkan}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Hasilnya</dt>
+              <dd>{blok.hasil}</dd>
+            </div>
+          </dl>
+        </header>
+      );
 
     case 'daftar':
       return (

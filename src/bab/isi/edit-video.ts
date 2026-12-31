@@ -4,30 +4,83 @@ const bab: Bab = {
   slug: 'edit-video',
   nomor: 4,
   judul: 'Praktik edit video',
-  ringkas: 'Buat video pendek dari naskah sampai revisi, dengan AI membantu di tiap tahap.',
+  ringkas: 'Potong, susun, beri teks, atau beri suara. Ambil yang kamu butuhkan saja.',
   menitBaca: 4,
   isi: [
     {
       jenis: 'paragraf',
-      teks: 'Mulai dari video 30 sampai 60 detik, misalnya mengenalkan warung. AI membantu di tiap tahap, tapi bahan asli dan pilihannya tetap darimu.',
+      teks: 'Alurnya: buka, potong, susun, beri teks atau suara, lalu simpan. Lewati yang tidak perlu.',
     },
-    { jenis: 'subjudul', teks: '1. Naskah' },
+    {
+      jenis: 'modul',
+      judul: 'Buka videonya',
+      siapkan: 'Video yang sudah kamu rekam.',
+      hasil: 'Videomu terbuka dan siap diedit.',
+    },
+    {
+      jenis: 'pilih',
+      judul: 'Kamu mau apa dulu?',
+      gambar: 'edit-video-alat',
+      pilihan: [
+        {
+          nama: 'Potong',
+          isi: 'Buka videonya di galeri ponsel, lalu ketuk Edit.',
+          akibat: 'Satu video cukup diedit di galeri. Belum perlu AI.',
+        },
+        {
+          nama: 'Gabung',
+          isi: 'Buka CapCut, ketuk New project, pilih videonya, lalu Add. Di iPhone, iMovie juga bisa.',
+          akibat: 'Videonya masuk ke aplikasi edit. AI-nya bisa membuat teks.',
+        },
+        {
+          nama: 'Cari ide',
+          isi: 'Buka chatbot, lalu ceritakan bahan yang kamu punya.',
+          akibat: 'Chatbot menulis idenya. Videonya tetap kamu ubah sendiri.',
+        },
+      ],
+    },
     {
       jenis: 'istilah',
-      kata: 'Naskah',
-      arti: 'Tulisan berisi apa yang diucapkan dan apa yang terlihat.',
-    },
-    { jenis: 'adegan', nama: 'edit-video-naskah' },
-    {
-      jenis: 'paragraf',
-      teks: 'Baca keras sambil melihat jam. Memotong naskah jauh lebih gampang daripada memotong video yang sudah jadi.',
+      kata: 'Klip',
+      arti: 'Satu potong rekaman. Video biasanya gabungan beberapa klip.',
     },
     {
       jenis: 'prompt',
-      judul: 'Buat naskah video pendek',
-      isi: `Buat naskah video 45 detik untuk mengenalkan [nama usaha atau acara]. Penontonnya [siapa].
-Fakta yang boleh dipakai hanya ini: [tulis faktanya].
-Buat tabel: nomor adegan, lama dalam detik, gambar yang tampil, kalimat yang diucapkan. Kalimatnya pendek dan enak dibaca keras. Jangan menambah klaim yang tidak ada di faktaku.`,
+      judul: 'Tanya letak tombolnya',
+      isi: `Aku memakai aplikasi [nama aplikasi] di [Android atau iPhone]. Aku mau [memotong awal video].
+Tulis langkahnya dan nama tombolnya. Kalau tidak yakin tombolnya masih ada, bilang.`,
+    },
+    {
+      jenis: 'modul',
+      judul: 'Potong awal dan akhir video',
+      siapkan: 'Satu video di galeri ponselmu.',
+      hasil: 'Video lebih pendek dan langsung ke momennya.',
+    },
+    { jenis: 'adegan', nama: 'edit-video-ujung' },
+    {
+      jenis: 'langkah',
+      butir: [
+        {
+          judul: 'Buka',
+          teks: 'Pilih videonya di galeri, lalu ketuk Edit. Gambar kecil yang berjajar adalah isi videomu dari awal sampai akhir.',
+        },
+        { judul: 'Geser ujung kiri', teks: 'Berhenti saat momennya mulai.' },
+        { judul: 'Geser ujung kanan', teks: 'Berhenti saat momennya selesai.' },
+        { judul: 'Simpan', teks: 'Pilih salinan kalau ditawari, supaya aslinya tetap utuh.' },
+      ],
+    },
+    {
+      jenis: 'rincian',
+      judul: 'Kalau mau dipotong AI',
+      teks: [
+        'Di CapCut namanya Auto Cut, kalau tersedia. Tonton sampai habis, karena momen penting bisa ikut terbuang.',
+      ],
+    },
+    {
+      jenis: 'modul',
+      judul: 'Susun beberapa klip',
+      siapkan: 'Tiga sampai enam klip atau foto.',
+      hasil: 'Satu video yang mudah diikuti.',
     },
     {
       jenis: 'urut',
@@ -61,111 +114,77 @@ Buat tabel: nomor adegan, lama dalam detik, gambar yang tampil, kalimat yang diu
       },
     },
     {
-      jenis: 'rincian',
-      judul: 'Kalau adegannya terasa penuh',
-      teks: [
-        'Tiap adegan cukup satu gambar dan satu kalimat. Kalau butuh dua kalimat panjang, pecah jadi dua adegan.',
-        'Kalau AI menulis "rekaman dari udara" dan kamu tidak punya alatnya, minta diganti.',
-      ],
+      jenis: 'prompt',
+      judul: 'Minta usulan urutan',
+      isi: `Aku punya klip dan foto ini: [tulis isinya satu per satu, beri nomor]. Penontonnya [siapa].
+Usulkan urutannya untuk video [30] detik. Tulis nomor bahan dan lamanya. Pakai bahan yang ada saja.`,
     },
-    { jenis: 'subjudul', teks: '2. Suara' },
-    {
-      jenis: 'istilah',
-      kata: 'Voice over',
-      arti: 'Suara narasi di atas gambar. Pembicaranya tidak harus terlihat.',
-    },
-    { jenis: 'adegan', nama: 'edit-video-suara' },
     {
       jenis: 'paragraf',
-      teks: 'Rekam sendiri atau pakai suara AI. Dengarkan sampai habis, terutama nama dan angka. Jangan meniru suara orang lain tanpa izin.',
+      teks: 'Di CapCut, ketuk New project, pilih klipnya, lalu Add. Tahan satu klip, lalu geser ke urutannya.',
     },
-    { jenis: 'subjudul', teks: '3. Kumpulkan bahan' },
+    {
+      jenis: 'modul',
+      judul: 'Beri teks yang terbaca',
+      siapkan: 'Video yang ada suara orangnya.',
+      hasil: 'Video yang jelas walau tanpa suara.',
+    },
+    {
+      jenis: 'paragraf',
+      teks: 'Buka videonya di CapCut, ketuk Captions, lalu Auto captions. AI mendengarkan videonya, lalu menuliskan ucapannya. Betulkan yang salah dengar.',
+    },
+    { jenis: 'adegan', nama: 'edit-video-tonton' },
+    {
+      jenis: 'modul',
+      judul: 'Beri musik atau suara',
+      siapkan: 'Video di aplikasi edit.',
+      hasil: 'Suara yang pas dengan panjang videonya.',
+    },
+    {
+      jenis: 'paragraf',
+      teks: 'Untuk musik di CapCut, ketuk Audio, lalu Sounds. Untuk penjelasan, minta AI menulis kalimatnya.',
+    },
     {
       jenis: 'prompt',
-      judul: 'Daftar gambar yang harus diambil',
-      isi: `Ini naskah videoku: [tempel naskah].
-Buat daftar foto dan rekaman yang perlu aku ambil dengan ponsel, urut per adegan. Untuk tiap bahan, beri saran sudut pengambilan yang mudah dilakukan orang biasa.`,
+      judul: 'Buat kalimat yang enak diucapkan',
+      isi: `Buat kalimat untuk dibacakan di video [45] detik tentang [topik]. Penontonnya [siapa].
+Faktanya hanya ini: [tulis faktanya]. Pakai kalimat pendek dan jangan menambah klaim lain.`,
     },
-    { jenis: 'subjudul', teks: '4. Susun lapis demi lapis' },
+    { jenis: 'adegan', nama: 'edit-video-naskah' },
     {
-      jenis: 'racik',
-      judul: 'Tambahkan lapisannya',
-      gambar: 'edit-video-lapis',
-      sisa: 'Lapisannya belum lengkap. Mulai dari suara lebih gampang.',
-      awal: 'Detik 1 sampai 5.',
-      bahan: [
+      jenis: 'paragraf',
+      teks: 'Rekam di tempat sepi, lalu masukkan ke aplikasi edit. Kalau memakai suara AI, dengarkan sampai habis. Jangan meniru suara orang lain tanpa izin.',
+    },
+    {
+      jenis: 'modul',
+      judul: 'Tonton, simpan, lalu kirim',
+      siapkan: 'Video yang selesai diedit.',
+      hasil: 'Video ada di galeri, siap dikirim.',
+    },
+    {
+      jenis: 'langkah',
+      butir: [
         {
-          nama: 'Suara',
-          isi: 'Terdengar: "Lapar pagi-pagi?"',
-          akibat: 'Suara jadi patokan panjang adegan.',
+          judul: 'Tonton sampai habis',
+          teks: 'Cek nama, tanggal, dan alamat. Cari juga pelat nomor yang ikut terekam.',
         },
-        {
-          nama: 'Gambar',
-          isi: 'Terlihat: kuah soto mengepul.',
-          akibat: 'Gambarnya cocok dengan kalimatnya.',
-        },
-        {
-          nama: 'Teks',
-          isi: 'Tertulis: "Soto ayam, buka jam 6".',
-          akibat: 'Yang menonton tanpa suara tetap paham.',
-        },
-        {
-          nama: 'Musik',
-          isi: 'Musik pelan di belakang.',
-          akibat: 'Kecilkan sampai narasinya tetap jelas.',
-        },
+        { judul: 'Simpan', teks: 'Di CapCut, ketuk Export. Hasilnya masuk ke galeri.' },
+        { judul: 'Kirim', teks: 'Buka dari galeri, lalu bagikan.' },
       ],
-      lengkap: 'Empat lapis untuk lima detik. Berikutnya tinggal mengulang.',
     },
     {
       jenis: 'catatan',
       teks: 'Minta izin sebelum menampilkan wajah orang, apalagi anak-anak. Pakai musik yang memang boleh kamu pakai.',
     },
     {
-      jenis: 'rincian',
-      judul: 'Bingung mencari tombol atau bahan?',
-      teks: [
-        'Tanya AI dengan menyebut nama aplikasimu dan apa yang mau kamu lakukan. Jawabannya bisa mengacu ke tampilan lama. Kalau menunya tidak ada, kirim tangkapan layar.',
-        'Beri nama tiap foto dan rekaman sesuai nomor adegannya, misalnya "03-dapur".',
-      ],
-    },
-    { jenis: 'subjudul', teks: '5. Tonton, lalu revisi' },
-    { jenis: 'adegan', nama: 'edit-video-tonton' },
-    {
-      jenis: 'paragraf',
-      teks: 'Tonton di ponsel seperti penonton biasa, lalu catat masalah beserta detiknya. AI biasanya tidak melihat hasil editanmu, jadi ceritakan. Beberapa putaran itu wajar.',
-    },
-    {
-      jenis: 'prompt',
-      judul: 'Ubah catatan tontonan jadi daftar revisi',
-      isi: `Ini catatanku setelah menonton videoku: [tempel catatan beserta detiknya].
-Urutkan dari yang paling mengganggu penonton. Untuk tiap masalah, sarankan perbaikan yang bisa kulakukan di [nama aplikasi edit].`,
-    },
-    {
-      jenis: 'cerita',
-      teks: 'Penulis panduan ini pernah membuat video peluncuran sebuah aplikasi pelabuhan. Ada naskah, suara buatan AI, serta ratusan foto dan video sebagai bahan. Videonya melewati beberapa kali revisi.',
-    },
-    { jenis: 'subjudul', teks: 'Cek sebelum dibagikan' },
-    {
-      jenis: 'daftar',
-      butir: [
-        'Nama, tanggal, alamat, dan angkanya benar.',
-        'Tidak ada pelat nomor atau isi layar ponsel yang ikut terekam.',
-        'Semua orang yang tampil sudah mengizinkan.',
-        'Tegak untuk status ponsel, mendatar untuk layar lebar. Tentukan sebelum memotret.',
-      ],
-    },
-    {
       jenis: 'latihan',
-      tugas: 'Buat video 30 detik tentang satu tempat atau benda di sekitarmu.',
+      tugas: 'Pilih satu video lama di ponselmu, lalu kerjakan satu bagian saja.',
       petunjuk: [
-        'Tulis tiga atau empat fakta, lalu minta AI menyusun naskahnya.',
-        'Siapkan paling banyak enam gambar.',
-        'Ikuti urutan: suara, gambar, teks, musik.',
-        'Tonton ulang dan lakukan minimal satu revisi.',
+        'Belum pernah mengedit? Mulai dari "Potong awal dan akhir video".',
+        'Minta satu orang menontonnya. Tanya apa yang ia tangkap.',
       ],
       contoh:
-        'Topik: tanaman di teras. Adegan 1 (7 detik) foto seluruh teras, adegan 2 sampai 4 foto dekat tiap tanaman, adegan 5 rekaman sedang menyiram. Revisi: teks di detik 12 terlalu kecil, jadi diperbesar.',
+        'Video tanaman di teras kupotong dari 40 menjadi 15 detik. Adikku langsung tahu mana yang berbunga.',
     },
   ],
 };

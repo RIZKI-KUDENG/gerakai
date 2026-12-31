@@ -11,9 +11,9 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 1. **AI itu apa** — Apa yang bisa ia bantu, dan apa yang tetap jadi keputusanmu.
 2. **Cara menyuruh AI** — Menulis perintah yang jelas supaya hasilnya tidak meleset.
 3. **Workflow dasar** — Rencanakan, kerjakan, periksa, perbaiki, lalu putar lagi.
-4. **Praktik edit video** — Dari naskah dan potongan gambar sampai video yang siap ditonton.
+4. **Praktik edit video** — Potong, susun, beri teks, atau beri suara. Ambil yang kamu butuhkan saja.
 5. **Praktik membuat web sederhana** — Dari catatan ide sampai halaman yang terbuka di browsermu.
-6. **Menghubungkan AI ke aplikasi lain** — Misalnya, AI membaca grup chat yang kamu izinkan. Pesan baru terkirim setelah kamu setujui.
+6. **Menghubungkan AI ke aplikasi lain** — Supaya AI bisa membaca jadwal, email, atau file yang kamu pilih, dengan izin darimu.
 7. **Kalau AI salah** — Mengenali jawaban yang melenceng, lalu menariknya kembali.
 
 ### Menengah

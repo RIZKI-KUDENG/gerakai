@@ -19,7 +19,8 @@ Baca seluruhnya sebelum mengubah tampilan, ilustrasi, atau teks. Dokumen ini ber
 | Kendali yang hanya dimuat bab pemakainya: `pilih`, `urut`, `setuju` | `src/bab/interaksi/<jenis>.tsx` |
 | Gambar interaktif | `src/ilustrasi/interaktif/` |
 | Contoh adegan dengan gerak bawaan | `src/beranda/CeritaHalo.tsx` |
-| Contoh pembuka bertokoh utuh dengan gerak sendiri | `hubungkan-aplikasi`, `kalau-ai-salah` di `src/ilustrasi/adegan/` |
+| Contoh pembuka bertokoh utuh dengan gerak sendiri | `kalau-ai-salah` di `src/ilustrasi/adegan/` |
+| Contoh bab modular | `src/bab/isi/edit-video.ts`, `src/bab/isi/hubungkan-aplikasi.ts` |
 | Contoh pembuka bertempat (`CeritaLepas`) | `cara-menyuruh-ai`, `web-sederhana` di `src/ilustrasi/adegan/` |
 | Ikon bab di beranda | `src/beranda/dataBab.ts` |
 | Judul, ringkasan, jenjang, warna per bab | `src/bab/daftar.ts` |
@@ -101,6 +102,7 @@ Isi bab ditulis sebagai data `Blok`, tanpa HTML atau markdown di dalam teks.
 | --- | --- | --- |
 | `paragraf` | bawaan; satu gagasan, 1 sampai 6 kalimat | menulis daftar panjang dalam kalimat |
 | `subjudul` | topik berganti; maksimal 6 kata | dua subjudul berurutan tanpa isi |
+| `modul` | pengganti `subjudul` untuk bab yang bagiannya bisa dibaca terpisah; `hasil` wajib, `siapkan` bila ada; daftar pilihannya dibuat otomatis di atas modul pertama | bab yang bagiannya harus dibaca berurutan; mencampurnya dengan `subjudul`; menyebut "bagian sebelumnya" di dalamnya |
 | `daftar` | butir setara, urutan tidak penting | kurang dari 3 butir |
 | `langkah` | urutan atau bahan yang perlu dirujuk nomornya | pilihan sejajar, misalnya Windows dan Mac: pakai `istilah` |
 | `istilah` | kata asing saat pertama muncul; arti 1 sampai 3 kalimat | kata yang sudah umum |
@@ -136,7 +138,7 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagia
 - **Harus beda antarbab:** jangan mengulang gabungan pose, isi tangan, dan benda kanan milik bab lain. Lihat tabel "Adegan yang sudah ada" sebelum memilih.
 - **Mewarnai:** bidang rata tanpa garis tepi untuk tokoh dan AI. Bagian jauh memakai warna `-gelap`, bagian dekat memakai warna dasar. Garis tinta hanya untuk benda tipis atau putih, misalnya surat, gelas, kacamata, bangku, atau benang. Tanpa gradasi, bayangan, filter, atau tekstur, kecuali elips `.tanah` di lantai.
 - **Mewarnai tempat:** beri bidang warna rata pada tempat dan benda utamanya supaya gambar tidak tampak seperti garis kosong. Pakai `.dinding`, `.kayu`, dan `.benda`; tambah `surat` di depannya bila perlu garis tepi. Putih dipakai untuk kertas dan layar. Paling banyak tiga warna netral per gambar, dan benda pokok tetap yang paling mencolok. Jangan memakai kuning untuk tempat.
-- **Warna bab di adegan:** hanya untuk satu jenis benda, yaitu pokok bab itu (lihat tabel "Adegan yang sudah ada"), dengan `fill: var(--aksen)`. Bab 2: surat perintah dan alat ukurnya, serta papan di gerobak risol; bab 3: surat rencana dan tanda cek; bab 4: penanda waktu, dan bunga di gambar pembukanya; bab 5: tombol, akhiran nama file, dan benang kode; bab 6: benda izin; bab 7: alat pembetulan; bab 8: label ukuran model; bab 9: tulisan pembaca, yaitu huruf di lontong, keping di cetakan, dan mobil kiriman, serta tepi kain sambungannya; bab 10: catatan "jangan pedas" milik pembaca, dan sandal yang dicari. Goresan di atasnya putih setebal 4 sampai 5, paling banyak 3 garis per surat supaya terbaca di ponsel. Surat lain tetap putih. AI dan hasil kerjanya tetap kuning di semua bab.
+- **Warna bab di adegan:** hanya untuk satu jenis benda, yaitu pokok bab itu (lihat tabel "Adegan yang sudah ada"), dengan `fill: var(--aksen)`. Bab 2: surat perintah dan alat ukurnya, serta papan di gerobak risol; bab 3: surat rencana dan tanda cek; bab 4: penanda waktu, ujung potongan, dan penunjuk aplikasi, serta bunga di gambar pembukanya; bab 5: tombol, akhiran nama file, dan benang kode; bab 6: benda izin; bab 7: alat pembetulan; bab 8: label ukuran model; bab 9: tulisan pembaca, yaitu huruf di lontong, keping di cetakan, dan mobil kiriman, serta tepi kain sambungannya; bab 10: catatan "jangan pedas" milik pembaca, dan sandal yang dicari. Goresan di atasnya putih setebal 4 sampai 5, paling banyak 3 garis per surat supaya terbaca di ponsel. Surat lain tetap putih. AI dan hasil kerjanya tetap kuning di semua bab.
 - **Bahu:** lengan dekat sewarna badan (`--baju`) dan pangkalnya di belakang tudung, jadi bahunya menyatu. Tepi lengan di atas badan ditunjukkan oleh `.lipatan`: garis `--baju-gelap` yang sedikit lebih lebar, dipotong bentuk badan, dan dimulai di bawah bahu. Jangan memberi lengan warna lain atau garis penuh sampai ke bahu; keduanya membuatnya tampak seperti tempelan.
 - **Garis:** pakai kelas yang ada di bagian "Warna dan goresan gambar" `tokoh.css`, dengan ujung dan sudut membulat. Benang 2, wajah dan rangka 3, bangku 6; lengan, betis, dan paha adalah garis tebal, bukan bidang. Garis baru minimal 2 satuan karena di ponsel gambar mengecil menjadi separuh.
 - **Bidang gambar tokoh utuh:** `viewBox="0 0 680 480"`; pada layar lebar 1 satuan = 1px. Tokoh di kiri dengan kaki di lantai `y` sekitar 455, AI di kanan atas. Benda besar di kanan memakai `x` 450 sampai 656 dan berhenti sebelum `y` 460. `CeritaLepas` boleh menggambar sampai tepi. Tulisan di surat paling banyak 4 huruf atau satu simbol, kecuali akhiran `.html`; di bendera satu huruf per bendera. Kata utuh boleh dipakai bila tulisannya sendiri yang dijelaskan, seperti di bab 9, asal terbaca pada lebar 390px. Gambar huruf sebagai path, bukan `<text>`: pakai `tulisan()` dari `huruf.ts`, dan tambahkan huruf yang belum ada di sana. Bendera digambar pada `y` 0 sampai 54 dan hurufnya pada `y` 8 sampai 39.
@@ -170,12 +172,12 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagia
 | 3 sela `timbang` (`wt`) | tanpa tokoh | tidak ada | lengan timbangan jatuh, lalu rata | telur pengganti |
 | 4 `edit-video` (`ev`) | buku tulis di meja, close-up tangan | membalik halaman, lalu memindahkan satu lembar | gambar di pojok buku berganti, bunga muncul sebelum tunas, lalu urutannya dibetulkan | bunga di dalam lembar |
 | 4 sela `naskah` (`en`) | wajah dari dekat, membaca keras | tidak ada | pita naskah digunting di batas waktu | penanda dan batas waktu |
-| 4 sela `suara` (`es`) | wajah dari dekat, memakai penyuara telinga | tidak ada | gelombang patah menjadi tiga bukit | bilah kemajuan |
+| 4 sela `ujung` (`eu`) | layar ponsel, telunjuk (tanpa AI) | menggeser kedua ujung video, lalu mengetuk centang | gambar lantai di awal dan akhir jatuh ke kiri dan kanan ponsel | ujung potongan |
 | 4 sela `tonton` (`et`) | close-up tangan | memegang ponsel | bilah aplikasi menutup tulisan, tulisan ditarik naik | bilah kemajuan |
 | 5 `web-sederhana` (`ws`) | di balik pagar, lalu melongok dari lubang halaman | memegang benang | bagian halaman dipasang, potongan jam menutup lubang | tombol halaman |
 | 5 sela `simpan` (`sw`) | close-up tangan | membalik label akhiran file | mesin fotokopi mengeluarkan kode, lalu halaman | label .html |
 | 5 sela `lebar` (`sl`) | tanpa tokoh | tidak ada | tepi jendela menutup seperti gorden, isi menjadi satu kolom | tombol halaman |
-| 6 `hubungkan-aplikasi` (`ha`) | berdiri | telapak menahan, lalu jempol | pesan meluncur, tertahan jepitan, masuk ponsel | surat persetujuan |
+| 6 `hubungkan-aplikasi` (`ha`) | setengah badan di balik meja, menghadap kiri | menarik laci | satu laci dibuka, kalender terangkat, stabilo kuning menandai tanggalnya | laci yang dibuka |
 | 6 sela `kurir` (`hk`) | close-up tangan | mengantar kertas, lalu mencolokkan | kertas mengalir di kabel | colokan |
 | 6 sela `kail` (`hi`) | close-up tangan | menarik benang | layang-layang terseret, daftar membentur palang, lalu pulang | palang |
 | 7 `kalau-ai-salah` (`ks`) | berdiri, badan condong | menarik benang | benang kusut digulung lalu diulur lagi | gulungan benang |
@@ -269,7 +271,8 @@ Tiap gambar hanya untuk satu gagasan. Gambar yang tidak bisa dipahami saat teksn
 1. Buat `src/ilustrasi/sela/<slug>-<nama>.tsx` dan `.css`. Pakai `<CeritaLepas kelas="xx" tinggi={400}>`; bidangnya 680 lebar, dan yang keluar tepi terpotong.
 2. Gambar tempat dan bendanya, lalu pakai `Tangan`, `Kepala`, `Ikon`, atau `Layang` bila perlu. `Tangan` punya pose `jepit`, `genggam`, dan `jempol`, dipakai pada skala 0,9 sampai 1; untuk `jepit`, taruh `JariJepit` di belakang kertas dengan letak dan gerak yang sama. `Kepalan` hanya untuk tokoh utuh karena terlalu polos bila diperbesar. Letak di grup luar, gerak di grup `g-*` di dalamnya, seperti adegan pembuka. Ikon yang diperbesar lebih dari 1,5 kali memakai kelas `ikon sedang` atau `ikon tipis`.
 3. Benda yang dibawa tangan memakai jarak dan persen yang sama dengan tangannya.
-4. Tambahkan `{ jenis: 'adegan', nama: '<slug>-<nama>' }` di isi bab, lalu catat di tabel "Adegan yang sudah ada".
+4. Gambar yang sama persis boleh diulang dengan `<use>` (id berawalan kelas adegan). Salinannya tidak mengenali kelas di luar gambarnya, jadi aturan CSS-nya jangan bergantung pada `.xx`; contohnya `.tiup` di `edit-video-ujung`.
+5. Tambahkan `{ jenis: 'adegan', nama: '<slug>-<nama>' }` di isi bab, lalu catat di tabel "Adegan yang sudah ada".
 
 ### Interaksi
 - Buat `src/ilustrasi/interaktif/<slug>-<nama>.tsx` yang menerima `GambarInteraktif`: `aktif`, `label`, dan `urutan` (hanya `urut`). Arti `aktif`: hal yang sudah jelas pada `geser`, `racik`, dan `samar`; pilihan yang aktif pada `pilih`; potongan yang sudah dipasang pada `urut`; `[dibetulkan, disetujui]` pada `setuju`. Kendali, teks, dan fokus sudah diurus; gambar tidak punya tombol sendiri.
@@ -312,15 +315,15 @@ Batas gambar berlaku untuk tiap adegan, bukan untuk jumlah adegan dalam satu hal
 
 | Yang diukur | Batas | Acuan saat ditulis |
 | --- | --- | --- |
-| Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 12 kB | bab 9,2 sampai 11,0 kB (naik setelah navbar masuk) |
+| Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 12 kB | bab 11,1 sampai 11,6 kB (naik setelah navbar dan blok `modul` masuk) |
 | Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,8 kB | 4,7 kB, hampir penuh |
 | Gerak bawaan (`Cerita`), sekali per halaman yang memakainya | 1,5 kB | 1,3 kB |
-| Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 3 1,4; bab 4 1,6; bab 5 2,0; bab 6 2,0; bab 7 2,0; bab 8 2,1 (termasuk label ukuran yang dipakai kelima gambarnya); bab 9 1,7; bab 10 1,7 kB |
+| Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 3 1,4; bab 4 1,6; bab 5 2,0; bab 6 1,9; bab 7 2,0; bab 8 2,1 (termasuk label ukuran yang dipakai kelima gambarnya); bab 9 1,7; bab 10 1,7 kB |
 | Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`, `potongan`), sekali per halaman | 6 kB | 5,5 kB; ditambah `pilih` 0,4, `urut` 0,5, `setuju` 0,5 bila dipakai |
 | Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,5 sampai 2,0; interaktif 0,7 sampai 1,3 kB; huruf untuk gambar bab 2 dan 9 0,8 kB, dimuat sekali |
-| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 32 kB | bab 2 29,1; bab 3 25,5; bab 4 27,6; bab 6 26,8; bab 8 28,2; bab 9 27,9; bab 10 27,1 kB |
-| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 18; bab 3 26; bab 4 10; bab 5 19; bab 6 30; bab 7 28; bab 8 20; bab 9 23; bab 10 15; sela 9 sampai 23; interaktif 12 sampai 33 |
-| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 46; bab 3 53; bab 4 28; bab 5 46; bab 6 53; bab 7 47; bab 8 41; bab 9 45; bab 10 38; sela 20 sampai 55; interaktif 26 sampai 58 |
+| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 32 kB | bab 2 29,1; bab 3 25,5; bab 4 29,0; bab 6 28,5; bab 8 28,2; bab 9 27,9; bab 10 27,1 kB |
+| Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 18; bab 3 26; bab 4 10; bab 5 19; bab 6 17; bab 7 28; bab 8 20; bab 9 23; bab 10 15; sela 9 sampai 23; interaktif 12 sampai 33 |
+| Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 46; bab 3 53; bab 4 28; bab 5 46; bab 6 44; bab 7 47; bab 8 41; bab 9 45; bab 10 38; sela 20 sampai 55; interaktif 26 sampai 58 |
 | Adegan yang bergerak bersamaan | 1 | 1 |
 | Berkas huruf | 1 | 47 kB |
 | Dependensi baru, permintaan ke domain lain, gambar bitmap | 0 | 0 |

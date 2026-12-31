@@ -56,7 +56,7 @@ export const daftarBab: InfoBab[] = [
     slug: 'edit-video',
     nomor: 4,
     judul: 'Praktik edit video',
-    ringkas: 'Dari naskah dan potongan gambar sampai video yang siap ditonton.',
+    ringkas: 'Potong, susun, beri teks, atau beri suara. Ambil yang kamu butuhkan saja.',
     jenjang: 'dasar',
     warna: '#e8382c',
     warnaTeks: '#d3362e',
@@ -74,8 +74,7 @@ export const daftarBab: InfoBab[] = [
     slug: 'hubungkan-aplikasi',
     nomor: 6,
     judul: 'Menghubungkan AI ke aplikasi lain',
-    ringkas:
-      'Misalnya, AI membaca grup chat yang kamu izinkan. Pesan baru terkirim setelah kamu setujui.',
+    ringkas: 'Supaya AI bisa membaca jadwal, email, atau file yang kamu pilih, dengan izin darimu.',
     jenjang: 'dasar',
     warna: '#0aa3a8',
     warnaTeks: '#127e88',
