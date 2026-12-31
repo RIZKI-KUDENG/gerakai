@@ -1,0 +1,62 @@
+/*
+ * Sela "Mencari tetangga terdekat": catatan di atas tikar.
+ * 0-26   tangan menaruh pertanyaan di antara catatan
+ * 26-46  pita ukur memanjang ke keempat catatan, satu per satu
+ * 46-60  pita yang panjang ditarik kembali, tinggal yang terpendek
+ * 60-86  tangan mengangkat catatan di ujung pita itu
+ * Letak dasar tangan ada di catatan yang diambil; pertanyaan ada di -182 86 dari sana.
+ */
+
+.ec .tipis { stroke-width: 7; }
+
+/* Pose akhir */
+.ec [class*='g-ukur'] { transform: scale(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ec.main .g-tanya { animation-name: ec-tanya; }
+  .ec.main .g-tangan { animation-name: ec-tangan; }
+  .ec.main .g-ukur-1 { animation-name: ec-ukur-1; }
+  .ec.main .g-ukur-2 { animation-name: ec-ukur-2; }
+  .ec.main .g-ukur-3 { animation-name: ec-ukur-3; }
+  .ec.main .g-dekat { animation-name: ec-dekat; }
+  .ec.main .g-catatan { animation-name: ec-catatan; }
+}
+
+@keyframes ec-tanya {
+  0%, 3% { transform: translateY(260px); }
+  14% { transform: none; }
+}
+@keyframes ec-tangan {
+  0%, 3% { transform: translate(-182px, 346px); }
+  14%, 17% { transform: translate(-182px, 86px); }
+  24%, 25% { transform: translate(-182px, 346px); }
+  26%, 60% { transform: translateY(260px); }
+  67%, 68% { transform: translateY(10px); }
+  75% { transform: none; }
+}
+@keyframes ec-ukur-1 {
+  0%, 26% { transform: scale(0); }
+  30%, 47% { transform: none; }
+  51% { transform: scale(0); }
+}
+@keyframes ec-ukur-2 {
+  0%, 30% { transform: scale(0); }
+  34%, 47% { transform: none; }
+  51% { transform: scale(0); }
+}
+@keyframes ec-ukur-3 {
+  0%, 34% { transform: scale(0); }
+  38%, 47% { transform: none; }
+  51% { transform: scale(0); }
+}
+@keyframes ec-dekat {
+  0%, 38% { transform: scale(0); }
+  42% { transform: none; }
+}
+/* 0.77 mengembalikan catatan ke ukuran tetangganya sebelum diangkat */
+@keyframes ec-catatan {
+  0%, 51% { transform: translateY(14px) scale(0.77); }
+  54% { transform: translateY(14px) scale(0.9); }
+  57%, 68% { transform: translateY(14px) scale(0.77); }
+  75% { transform: none; }
+}

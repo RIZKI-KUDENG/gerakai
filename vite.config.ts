@@ -19,6 +19,7 @@ export default defineConfig({
         'bab-model-llm': 'bab/model-llm/index.html',
         'bab-token': 'bab/token/index.html',
         'bab-konteks': 'bab/konteks/index.html',
+        'bab-embedding': 'bab/embedding/index.html',
       },
       output: {
         manualChunks(id) {

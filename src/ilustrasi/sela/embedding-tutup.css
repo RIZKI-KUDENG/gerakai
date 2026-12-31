@@ -1,0 +1,32 @@
+/*
+ * Sela "Dekat belum tentu benar": toko terdekat ternyata tutup.
+ * 0-26   tangan mengangkat kartu BUKA
+ * 26-46  AI menarik jalur kuning ke toko yang paling dekat
+ * 46-60  kartu dibawa ke sana, lalu tertahan di pintu gulung
+ * 60-86  kartu diteruskan ke warung yang buka
+ * Kartu dan tangan memakai satu gerak yang sama.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .eo.main .g-dicari, .eo.main .g-tangan { animation-name: eo-bawa; }
+  .eo.main .g-rute { animation-name: eo-rute; }
+  .eo.main .g-lanjut { animation-name: eo-lanjut; }
+}
+
+@keyframes eo-bawa {
+  0%, 3% { transform: translate(-432px, 240px); }
+  14%, 45% { transform: translate(-432px, -12px); }
+  51% { transform: translate(-262px, -6px); }
+  53% { transform: translate(-280px, -6px); }
+  55% { transform: translate(-256px, -6px); }
+  57%, 62% { transform: translate(-262px, -6px); }
+  73% { transform: none; }
+}
+@keyframes eo-rute {
+  0%, 27% { transform: scaleX(0); }
+  39% { transform: none; }
+}
+@keyframes eo-lanjut {
+  0%, 62% { transform: scaleX(0); }
+  73% { transform: none; }
+}

@@ -115,6 +115,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#0a8f64',
     warnaTeks: '#08805a',
   },
+  {
+    slug: 'embedding',
+    nomor: 11,
+    judul: 'Embedding',
+    ringkas: 'Bagaimana komputer tahu dua hal mirip, walaupun kata-katanya berbeda.',
+    jenjang: 'menengah',
+    warna: '#c94f1a',
+    warnaTeks: '#b84818',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

@@ -21,6 +21,7 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 8. **Model dan LLM** — Beda LLM, model, dan agent, dan kapan model kecil sudah cukup.
 9. **Token** — Cara AI memotong tulisan, dan kenapa itu menentukan biaya dan batas.
 10. **Konteks** — Apa saja yang dibaca AI sebelum menjawab, dan kenapa ia bisa lupa.
+11. **Embedding** — Bagaimana komputer tahu dua hal mirip, walaupun kata-katanya berbeda.
 
 ## Menjalankan
 

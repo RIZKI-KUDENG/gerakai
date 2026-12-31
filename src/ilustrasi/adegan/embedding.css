@@ -1,0 +1,91 @@
+/*
+ * Pembuka "Embedding": HP dan ponsel di rak kardus.
+ * 0-26   tangan mengangkat kartu HP
+ * 26-46  kartu didekatkan ke tiga label bergiliran; hurufnya tidak ada yang cocok
+ * 46-60  kartu kembali, AI menyambungkannya ke kardus "ponsel"
+ * 60-86  kardus itu dibuka, isinya memang ponsel
+ * Di kardus ketiga kartunya berhenti di kiri label, supaya lengan tidak menutupi tulisan "ponsel".
+ * Kartu dan tangan memakai jarak dan persen yang sama; tangan hanya ditambah putaran di titik jepitnya.
+ */
+
+/* Pose akhir */
+.em [class*='g-coret'] { transform: scale(0); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .em.main .g-dicari { animation-name: em-dicari; }
+  .em.main .g-tangan { animation-name: em-tangan; }
+  .em.main .g-coret-1 { animation-name: em-coret-1; }
+  .em.main .g-coret-2 { animation-name: em-coret-2; }
+  .em.main .g-coret-3 { animation-name: em-coret-3; }
+  .em.main .g-pita { animation-name: em-pita; }
+  .em.main .g-tutup { animation-name: em-tutup; }
+  .em.main .g-ponsel { animation-name: em-ponsel; }
+  .em.main .g-kepala { animation-name: em-kepala; }
+  .em.main .g-senyum { animation-name: em-senyum; }
+  .em.main .g-kaget { animation-name: em-kaget; }
+}
+
+@keyframes em-dicari {
+  0%, 3% { transform: translateY(260px); }
+  14%, 26% { transform: none; }
+  30%, 33% { transform: translateX(170px); }
+  36%, 39% { transform: translateX(348px); }
+  42%, 45% { transform: translate(134px, 22px); }
+  50% { transform: none; }
+}
+@keyframes em-tangan {
+  0%, 3% { transform: translateY(260px); }
+  14%, 26% { transform: none; }
+  30%, 33% { transform: translateX(170px) rotate(12deg); }
+  36%, 39% { transform: translateX(348px) rotate(6deg); }
+  42%, 45% { transform: translate(134px, 22px) rotate(18deg); }
+  50% { transform: none; }
+}
+@keyframes em-coret-1 {
+  0%, 30% { transform: scale(0); }
+  32%, 48% { transform: none; }
+  50% { transform: scale(0); }
+}
+@keyframes em-coret-2 {
+  0%, 36% { transform: scale(0); }
+  38%, 48% { transform: none; }
+  50% { transform: scale(0); }
+}
+@keyframes em-coret-3 {
+  0%, 42% { transform: scale(0); }
+  44%, 48% { transform: none; }
+  50% { transform: scale(0); }
+}
+@keyframes em-pita {
+  0%, 51% { transform: scale(0); }
+  57% { transform: none; }
+}
+@keyframes em-tutup {
+  0%, 62% { transform: scaleY(0); }
+  67% { transform: scaleY(1.15); }
+  69% { transform: none; }
+}
+@keyframes em-ponsel {
+  0%, 67% { transform: translateY(64px); }
+  74% { transform: translateY(-6px); }
+  77% { transform: none; }
+}
+@keyframes em-kepala {
+  0%, 5% { transform: rotate(4deg); }
+  15%, 27% { transform: none; }
+  32%, 39% { transform: rotate(-6deg); }
+  44%, 50% { transform: rotate(5deg); }
+  57%, 66% { transform: rotate(3deg); }
+  75% { transform: rotate(-3deg); }
+  84% { transform: none; }
+}
+@keyframes em-senyum {
+  0%, 41% { opacity: 1; }
+  42%, 74% { opacity: 0; }
+  75% { opacity: 1; }
+}
+@keyframes em-kaget {
+  0%, 41% { opacity: 0; }
+  42%, 74% { opacity: 1; }
+  75% { opacity: 0; }
+}

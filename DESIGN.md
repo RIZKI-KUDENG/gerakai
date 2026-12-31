@@ -72,7 +72,7 @@ Pakai `var(--nama)`. Jangan menulis hex baru di komponen.
 | `--aksen-teks` (bab) | teks berwarna bab |
 
 - Latar halaman putih, hanya mode terang.
-- Warna bab diambil dari `warna` di `src/bab/daftar.ts`; `masuk.tsx` memasangnya sebagai `--aksen`. Urutan bab 1 sampai 7: merah muda, oranye, hijau, merah, biru, toska, ungu; bab 8 biru langit; bab 9 magenta; bab 10 hijau zamrud. Bab yang bersebelahan jangan memakai warna yang mirip.
+- Warna bab diambil dari `warna` di `src/bab/daftar.ts`; `masuk.tsx` memasangnya sebagai `--aksen`. Urutan bab 1 sampai 7: merah muda, oranye, hijau, merah, biru, toska, ungu; bab 8 biru langit; bab 9 magenta; bab 10 hijau zamrud; bab 11 bata. Bab yang bersebelahan jangan memakai warna yang mirip.
 - Satu halaman bab memakai satu warna aksen: miliknya sendiri. Kuning AI dan warna tokoh di dalam ilustrasi tidak dihitung. Beranda memakai semuanya hanya pada ikon daftar bab.
 - `--aksen` tidak boleh menjadi warna teks karena kontrasnya kurang. Pakai `--aksen-teks`, dan hanya di atas putih: di atas `--latar-halus` sebagian turun di bawah 4,5:1.
 - Bab baru: pilih `warna`, lalu gelapkan menjadi `warnaTeks` sampai kontrasnya terhadap putih minimal 4,8:1.
@@ -106,7 +106,7 @@ Isi bab ditulis sebagai data `Blok`, tanpa HTML atau markdown di dalam teks.
 | `daftar` | butir setara, urutan tidak penting | kurang dari 3 butir |
 | `langkah` | urutan atau bahan yang perlu dirujuk nomornya | pilihan sejajar, misalnya Windows dan Mac: pakai `istilah` |
 | `istilah` | kata asing saat pertama muncul; arti 1 sampai 3 kalimat | kata yang sudah umum |
-| `prompt` | perintah yang layak disalin; 1 sampai 3 per bab | contoh potongan satu kalimat: tulis di `paragraf` |
+| `prompt` | perintah yang layak disalin; 1 sampai 3 per bab. Potongan kode pendek yang bisa disalin juga memakai blok ini, asal lebarnya muat di 390px dan sudah dijalankan | contoh potongan satu kalimat: tulis di `paragraf` |
 | `catatan` | satu peringatan yang berakibat bila terlewat; 1 per bab | rangkuman atau pujian |
 | `cerita` | pengalaman nyata penulis; maksimal 1 per bab | cerita karangan |
 | `rincian` | penjelasan tambahan yang boleh dilewati; pembaca membukanya sendiri | hal yang wajib tahu, atau peringatan data dan uang |
@@ -138,10 +138,10 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagia
 - **Harus beda antarbab:** jangan mengulang gabungan pose, isi tangan, dan benda kanan milik bab lain. Lihat tabel "Adegan yang sudah ada" sebelum memilih.
 - **Mewarnai:** bidang rata tanpa garis tepi untuk tokoh dan AI. Bagian jauh memakai warna `-gelap`, bagian dekat memakai warna dasar. Garis tinta hanya untuk benda tipis atau putih, misalnya surat, gelas, kacamata, bangku, atau benang. Tanpa gradasi, bayangan, filter, atau tekstur, kecuali elips `.tanah` di lantai.
 - **Mewarnai tempat:** beri bidang warna rata pada tempat dan benda utamanya supaya gambar tidak tampak seperti garis kosong. Pakai `.dinding`, `.kayu`, dan `.benda`; tambah `surat` di depannya bila perlu garis tepi. Putih dipakai untuk kertas dan layar. Paling banyak tiga warna netral per gambar, dan benda pokok tetap yang paling mencolok. Jangan memakai kuning untuk tempat.
-- **Warna bab di adegan:** hanya untuk satu jenis benda, yaitu pokok bab itu (lihat tabel "Adegan yang sudah ada"), dengan `fill: var(--aksen)`. Bab 2: surat perintah dan alat ukurnya, serta papan di gerobak risol; bab 3: surat rencana dan tanda cek; bab 4: penanda waktu, ujung potongan, dan penunjuk aplikasi, serta bunga di gambar pembukanya; bab 5: tombol, akhiran nama file, dan benang kode; bab 6: benda izin; bab 7: alat pembetulan; bab 8: label ukuran model; bab 9: tulisan pembaca, yaitu huruf di lontong, keping di cetakan, dan mobil kiriman, serta tepi kain sambungannya; bab 10: catatan "jangan pedas" milik pembaca, dan sandal yang dicari. Goresan di atasnya putih setebal 4 sampai 5, paling banyak 3 garis per surat supaya terbaca di ponsel. Surat lain tetap putih. AI dan hasil kerjanya tetap kuning di semua bab.
+- **Warna bab di adegan:** hanya untuk satu jenis benda, yaitu pokok bab itu (lihat tabel "Adegan yang sudah ada"), dengan `fill: var(--aksen)`. Bab 2: surat perintah dan alat ukurnya, serta papan di gerobak risol; bab 3: surat rencana dan tanda cek; bab 4: penanda waktu, ujung potongan, dan penunjuk aplikasi, serta bunga di gambar pembukanya; bab 5: tombol, akhiran nama file, dan benang kode; bab 6: benda izin; bab 7: alat pembetulan; bab 8: label ukuran model; bab 9: tulisan pembaca, yaitu huruf di lontong, keping di cetakan, dan mobil kiriman, serta tepi kain sambungannya; bab 10: catatan "jangan pedas" milik pembaca, dan sandal yang dicari; bab 11: hal yang sedang dicari atau ditaruh di peta. Goresan di atasnya putih setebal 4 sampai 5, paling banyak 3 garis per surat supaya terbaca di ponsel. Surat lain tetap putih. AI dan hasil kerjanya tetap kuning di semua bab.
 - **Bahu:** lengan dekat sewarna badan (`--baju`) dan pangkalnya di belakang tudung, jadi bahunya menyatu. Tepi lengan di atas badan ditunjukkan oleh `.lipatan`: garis `--baju-gelap` yang sedikit lebih lebar, dipotong bentuk badan, dan dimulai di bawah bahu. Jangan memberi lengan warna lain atau garis penuh sampai ke bahu; keduanya membuatnya tampak seperti tempelan.
 - **Garis:** pakai kelas yang ada di bagian "Warna dan goresan gambar" `tokoh.css`, dengan ujung dan sudut membulat. Benang 2, wajah dan rangka 3, bangku 6; lengan, betis, dan paha adalah garis tebal, bukan bidang. Garis baru minimal 2 satuan karena di ponsel gambar mengecil menjadi separuh.
-- **Bidang gambar tokoh utuh:** `viewBox="0 0 680 480"`; pada layar lebar 1 satuan = 1px. Tokoh di kiri dengan kaki di lantai `y` sekitar 455, AI di kanan atas. Benda besar di kanan memakai `x` 450 sampai 656 dan berhenti sebelum `y` 460. `CeritaLepas` boleh menggambar sampai tepi. Tulisan di surat paling banyak 4 huruf atau satu simbol, kecuali akhiran `.html`; di bendera satu huruf per bendera. Kata utuh boleh dipakai bila tulisannya sendiri yang dijelaskan, seperti di bab 9, asal terbaca pada lebar 390px. Gambar huruf sebagai path, bukan `<text>`: pakai `tulisan()` dari `huruf.ts`, dan tambahkan huruf yang belum ada di sana. Bendera digambar pada `y` 0 sampai 54 dan hurufnya pada `y` 8 sampai 39.
+- **Bidang gambar tokoh utuh:** `viewBox="0 0 680 480"`; pada layar lebar 1 satuan = 1px. Tokoh di kiri dengan kaki di lantai `y` sekitar 455, AI di kanan atas. Benda besar di kanan memakai `x` 450 sampai 656 dan berhenti sebelum `y` 460. `CeritaLepas` boleh menggambar sampai tepi. Tulisan di surat paling banyak 4 huruf atau satu simbol, kecuali akhiran `.html`; di bendera satu huruf per bendera. Kata utuh boleh dipakai bila tulisannya sendiri yang dijelaskan, seperti di bab 9 dan 11, asal terbaca pada lebar 390px. Gambar huruf sebagai path, bukan `<text>`: pakai `tulisan()` dari `huruf.ts`, dan tambahkan huruf yang belum ada di sana. Bendera digambar pada `y` 0 sampai 54 dan hurufnya pada `y` 8 sampai 39.
 
 ### Prop Panggung
 `surat` dan `bendera` mengisi benang dan ekor. Sisanya opsional; tanpa prop itu gambarnya duduk memangku laptop.
@@ -192,6 +192,9 @@ Satu tokoh untuk seluruh situs. Gambarnya hanya ada di `Panggung.tsx` dan `bagia
 | 10 `konteks` (`kt`) | setengah badan di dalam ruangan, dekat jendela | memegang benang, menempel catatan | kertas di kaca bergeser, catatan pertama keluar ke dinding, lalu ditempel lagi | catatan "jangan pedas" |
 | 10 sela `ramai` (`kd`) | close-up tangan | memegang benang | sandal memenuhi teras, yang salah terambil, lalu teras dikosongkan | sandal yang dicari |
 | 10 sela `pindah` (`kb`) | pos ronda malam hari, close-up tangan | menempel catatan, lalu membawa lembar ringkasan | ringkasan muncul dari tumpukan kertas, syaratnya ditempel, lalu lembarnya dipindah ke meja kosong | catatan "jangan pedas" |
+| 11 `embedding` (`em`) | setengah badan di depan rak kardus | memegang kartu "HP" | kartu dicocokkan ke tiga label, pita menyambungkannya ke "ponsel", kardusnya terbuka | kartu yang dicari |
+| 11 sela `cari` (`ec`) | tikar dari atas, close-up tangan | menaruh pertanyaan, lalu mengangkat catatan | pita ukur memanjang ke semua catatan, tinggal yang terpendek | catatan pertanyaan |
+| 11 sela `tutup` (`eo`) | deretan toko, close-up tangan | membawa kartu "BUKA" | jalur kuning ke toko terdekat yang tutup, lalu kartu diteruskan ke warung yang buka | kartu yang dicari |
 
 ### Struktur grup
 Urutan di berkas menentukan yang di depan:
@@ -315,13 +318,13 @@ Batas gambar berlaku untuk tiap adegan, bukan untuk jumlah adegan dalam satu hal
 
 | Yang diukur | Batas | Acuan saat ditulis |
 | --- | --- | --- |
-| Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 12 kB | bab 11,1 sampai 11,6 kB (naik setelah navbar dan blok `modul` masuk) |
+| Halaman tanpa ilustrasi, JS + CSS, gzip, tanpa `react-vendor` dan huruf | 12 kB | bab 11,1 sampai 11,9 kB (naik setelah navbar dan blok `modul` masuk; bab 11 paling besar) |
 | Kerangka bersama (`KerangkaCerita`), sekali per halaman | 4,8 kB | 4,7 kB, hampir penuh |
 | Gerak bawaan (`Cerita`), sekali per halaman yang memakainya | 1,5 kB | 1,3 kB |
-| Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 3 1,4; bab 4 1,6; bab 5 2,0; bab 6 1,9; bab 7 2,0; bab 8 2,1 (termasuk label ukuran yang dipakai kelima gambarnya); bab 9 1,7; bab 10 1,7 kB |
+| Isi satu adegan, gzip, JS + CSS | 2 kB | bab 2 2,0; bab 3 1,4; bab 4 1,6; bab 5 2,0; bab 6 1,9; bab 7 2,0; bab 8 2,1 (termasuk label ukuran yang dipakai kelima gambarnya); bab 9 1,7; bab 10 1,7; bab 11 1,7 kB |
 | Bekal bab kaya ilustrasi (`muatGambar`, `Interaksi`, `ikon`, `potongan`), sekali per halaman | 6 kB | 5,5 kB; ditambah `pilih` 0,4, `urut` 0,5, `setuju` 0,5 bila dipakai |
-| Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,5 sampai 2,0; interaktif 0,7 sampai 1,3 kB; huruf untuk gambar bab 2 dan 9 0,8 kB, dimuat sekali |
-| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 32 kB | bab 2 29,1; bab 3 25,5; bab 4 29,0; bab 6 28,5; bab 8 28,2; bab 9 27,9; bab 10 27,1 kB |
+| Satu adegan sela atau gambar interaktif, gzip, JS + CSS | 2 kB | sela 1,2 sampai 2,0; interaktif 0,7 sampai 1,3 kB; huruf untuk gambar bab 2, 9, dan 11 0,9 kB, dimuat sekali |
+| Seluruh bab kaya ilustrasi, tanpa `react-vendor` dan huruf | 32 kB | bab 2 29,1; bab 3 25,5; bab 4 29,0; bab 6 28,5; bab 8 28,2; bab 9 27,9; bab 10 27,1; bab 11 28,8 kB |
 | Bagian bergerak (`g-*` dan keterangan) per adegan | 35 | beranda 26; bab 2 18; bab 3 26; bab 4 10; bab 5 19; bab 6 17; bab 7 28; bab 8 20; bab 9 23; bab 10 15; sela 9 sampai 23; interaktif 12 sampai 33 |
 | Elemen bentuk SVG (`path`, `circle`, `ellipse`) per adegan | 60 | beranda 54; bab 2 46; bab 3 53; bab 4 28; bab 5 46; bab 6 44; bab 7 47; bab 8 41; bab 9 45; bab 10 38; sela 20 sampai 55; interaktif 26 sampai 58 |
 | Adegan yang bergerak bersamaan | 1 | 1 |
