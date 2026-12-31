@@ -151,6 +151,16 @@ export const daftarBab: InfoBab[] = [
     warna: '#7d4e00',
     warnaTeks: '#734800',
   },
+  {
+    slug: 'loop-pengaman',
+    nomor: 16,
+    judul: 'Loop dan pengaman: jalan sendiri, ada remnya',
+    ringkas:
+      'Cara menyuruh AI mencoba sendiri sampai selesai, lengkap dengan batas berhenti dan izin darimu.',
+    jenjang: 'lanjut',
+    warna: '#5c6600',
+    warnaTeks: '#4f5900',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {
