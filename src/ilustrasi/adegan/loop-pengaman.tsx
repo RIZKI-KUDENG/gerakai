@@ -46,7 +46,7 @@ export default function AdeganLoopPengaman() {
       ))}
 
       <path className="surat kayu" d="M652 90H686V170H652Z" />
-      <path className="surat benda" d="M498 118H652V142H498ZM600 98H616V118H600ZM222 234H378V246H222Z" />
+      <path className="surat benda" d="M498 118H652V142H498ZM600 98H616V118H600Z" />
       <path className="bangku" d="M584 96H632" />
 
       <g transform="translate(480 130)">
@@ -68,7 +68,7 @@ export default function AdeganLoopPengaman() {
       <g transform="translate(300 396)">
         <g className="g-isi"><path className="benda" d="M-70 0V-110H70V0Z" /></g>
       </g>
-      <path className="surat kosong" d="M230 244H370V396H230Z" />
+      <path className="surat kosong" d="M218 238H230V396H370V238H382" />
 
       <g transform="translate(176 286)">
         <g className="g-tangan"><g transform="rotate(-12) scale(.880)"><JariJepit /></g></g>

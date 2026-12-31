@@ -32,54 +32,54 @@ const bab: Bab = {
         {
           nama: 'Sampai sempurna',
           isi: 'Perbaiki terus daftar nomor telepon ini sampai sempurna.',
-          akibat: 'Tidak ada ukuran sempurna. AI membongkar ulang tanpa henti.',
+          akibat: 'Tidak ada ukuran sempurna. AI bisa membongkar ulang terus.',
         },
         {
           nama: '4 baris terisi',
-          isi: 'Isi nomor telepon dari catatan sampai ke-4 nama punya nomor.',
+          isi: 'Salin nomor dari catatan sampai ke-4 nama terisi. Jangan menebak.',
           akibat: 'Keempat baris bisa dihitung. Begitu lengkap, AI berhenti.',
         },
       ],
     },
     {
       jenis: 'paragraf',
-      teks: 'Kata "sampai bagus" membuat ia berhenti asal atau berputar terus. Tulis ukuran yang bisa dihitung, misalnya semua 20 nama sudah punya nomor, atau tertulis "kosong" bila tidak ditemukan.',
+      teks: 'Kata "sampai bagus" bisa membuat ia berhenti asal atau mengulang terus. Tulis ukuran yang bisa dihitung, misalnya semua 20 nama sudah punya nomor, atau tertulis "kosong" bila tidak ditemukan.',
     },
     { jenis: 'subjudul', teks: 'Pasang batas berhenti' },
     { jenis: 'adegan', nama: 'loop-pengaman-batas' },
     {
       jenis: 'paragraf',
-      teks: 'Kadang satu bahan memang rusak atau belum ada. Batas percobaan, waktu, atau biaya membuat AI berhenti sebelum jatahmu habis, lalu melaporkan bagian yang macet.',
+      teks: 'Kadang satu bahan memang rusak atau belum ada. Tulis batas percobaan supaya AI berhenti dan melaporkan bagian yang macet. Batas biaya perlu dipasang di pengaturan aplikasinya, kalau ada.',
     },
     { jenis: 'subjudul', teks: 'Pasang rem sebelum jalan' },
     {
       jenis: 'racik',
       judul: 'Nyalakan tiga pengaman di meja kerja',
       gambar: 'loop-pengaman-rem',
-      sisa: 'Meja belum berpengaman. Berkas asli dan kiriman masih terbuka.',
+      sisa: 'Belum semua pengaman menyala. Sisanya masih terbuka untuk AI.',
       awal: 'Rapikan daftar iuran ini sampai semua baris terisi.',
       bahan: [
         {
           nama: 'Salinan',
-          isi: 'Kerjakan di berkas salinan, jangan ubah yang asli.',
+          isi: 'Ini salinannya, yang asli kusimpan.',
           akibat: 'Berkas asli aman di rak. Salah pun mudah diulang.',
         },
         {
           nama: 'Batasi izin',
-          isi: 'Hanya baca dan tulis daftar, jangan menghapus berkas.',
-          akibat: 'Tombol hapus terkunci. Tidak ada berkas hilang.',
+          isi: 'Izin menghapus sudah kumatikan di pengaturan.',
+          akibat: 'Tombol hapus terkunci, walaupun AI mencoba menekannya.',
         },
         {
           nama: 'Tanya dulu',
-          isi: 'Tunjukkan draf pesan dan tunggu aku setuju sebelum mengirim.',
+          isi: 'Izin mengirim kusetel harus bertanya dulu.',
           akibat: 'Pesan tertahan di meja sampai kamu menyetujuinya.',
         },
       ],
-      lengkap: 'AI bebas memutar di salinan, dan berhenti saat perlu izinmu.',
+      lengkap: 'AI bebas mengulang di salinan, dan berhenti saat perlu izinmu.',
     },
     {
       jenis: 'paragraf',
-      teks: 'Biarkan ia berputar sendiri di salinan dengan izin sekecil mungkin. Sebelum mengirim pesan, menghapus berkas, atau membayar, ia wajib berhenti menunggu keputusanmu.',
+      teks: 'Biarkan ia mengulang sendiri di salinan dengan izin sekecil mungkin. Sebelum mengirim pesan, menghapus berkas, atau membayar, ia wajib berhenti menunggu keputusanmu.',
     },
     {
       jenis: 'istilah',
@@ -95,11 +95,11 @@ const bab: Bab = {
     { jenis: 'adegan', nama: 'loop-pengaman-titipan' },
     {
       jenis: 'paragraf',
-      teks: 'Saat membaca email atau halaman web dari luar, AI bisa menemukan perintah titipan atau prompt injection, seperti di bab 6. Karena izin uangnya dikunci sejak awal, titipan itu tertahan walaupun AI sedang memutar sendiri.',
+      teks: 'Di tiap putaran, AI bisa membaca email atau halaman baru tanpa kamu lihat. Kalau satu saja berisi suruhan titipan (prompt injection, bab 6), ia bisa mengira itu perintahmu. Izin uang yang dikunci sejak awal menahannya.',
     },
     {
       jenis: 'catatan',
-      teks: 'Menulis "jangan hapus" di perintah masih bisa terlanggar. Matikan juga izinnya di pengaturan aplikasi, dan baca rinciannya sebelum menekan setuju.',
+      teks: 'Menulis "jangan hapus" di perintah masih bisa terlanggar. Kalau aplikasimu punya pilihannya, matikan izin itu di pengaturan. Kalau tidak ada, beri AI salinannya saja, dan baca rinciannya sebelum menekan setuju.',
     },
     { jenis: 'subjudul', teks: 'Tulis perintah berulangmu' },
     {
@@ -109,7 +109,7 @@ const bab: Bab = {
 Kerjakan sendiri dan periksa hasilnya di tiap putaran.
 
 Syarat selesai:
-- [Semua 20 nama sudah punya nomor, atau tertulis "kosong"]
+- [Semua 20 nama punya nomor yang disalin dari catatan. Yang tidak ada ditulis "kosong", jangan ditebak]
 - [Tidak ada nama warga yang terlewat atau ganda]
 
 Batas berhenti:
@@ -122,7 +122,7 @@ Tanya aku dulu sebelum:
     },
     {
       jenis: 'paragraf',
-      teks: 'Di sini satu agent saja yang memutar pekerjaannya dari awal sampai akhir. Walaupun aplikasimu belum punya pengatur putaran otomatis, pola ini tetap menjaga AI memeriksa hasilnya sebelum berhenti.',
+      teks: 'Di sini satu agent saja yang memutar pekerjaannya dari awal sampai akhir. Kalau aplikasimu tidak mengulang sendiri, pola ini tetap membantu AI memeriksa hasilnya. Pemeriksaannya bisa keliru, jadi cocokkan sendiri hasil akhirnya dengan syaratmu.',
     },
 
     // Penjelasan tambahan: opsional seluruhnya.
@@ -140,15 +140,15 @@ Tanya aku dulu sebelum:
       jenis: 'rincian',
       judul: 'Batasnya diatur di mana',
       teks: [
-        'Di aplikasi seperti Claude, ChatGPT, dan Gemini, izin tiap sambungan atau tool bisa dipilih di pengaturan: boleh jalan langsung, harus bertanya dulu, atau tidak diizinkan.',
-        'Pada alat perakit agent dari Anthropic, OpenAI, dan Google, batas jumlah putaran, waktu, atau biaya dipasang di pengaturan program di luar teks perintah.',
+        'Pilihannya berbeda di tiap aplikasi. Di Claude, tiap tool bisa jalan langsung, bertanya dulu, atau diblokir. Di ChatGPT dan Gemini, kamu mengatur kapan ia harus bertanya, tetapi pilihan memblokir satu tindakan belum tentu ada.',
+        'Pada alat perakit agent, batasnya dipasang di pengaturan program. Anthropic punya batas putaran dan biaya, OpenAI batas putaran, dan Google batas jumlah panggilan ke model.',
       ],
     },
     {
       jenis: 'rincian',
       judul: 'Dari mana ini diketahui',
       teks: [
-        'Panduan Building Effective Agents dan Loop engineering dari Anthropic menjelaskan perlunya syarat selesai yang bisa diperiksa serta batas jumlah putaran atau biaya.',
+        'Syarat selesai yang bisa diperiksa dan batas putaran dirujuk dari dua tulisan Anthropic: Building effective agents (Desember 2024) dan Loop engineering: Getting started with loops (Juni 2026). Batas biaya dirujuk dari dokumentasi Claude Agent SDK.',
         'Angka sekitar 93 persen persetujuan izin dan penggunaan ruang terbatas (sandbox) diambil dari tulisan teknik Anthropic, How we contain Claude across products (Mei 2026).',
         'Pembagian guardrail otomatis, jeda human in the loop, serta pembatasan izin terhadap prompt injection dirujuk dari dokumentasi agent OpenAI dan Google Gemini (dicek 31 Desember 2026).',
       ],

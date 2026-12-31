@@ -13,7 +13,7 @@ export default function SelaLoopTitipan() {
       label="Di meja ada nampan surat masuk, mesin kuning bertulisan AI dengan lembar rekap di depannya, serta kotak uang yang ditutup pengaman hijau zaitun bergembok. Mesin AI membaca surat 1 lalu menulis baris 1 di rekap. Saat surat 2 dibuka, di dalamnya ada suruhan titipan ambil uang sehingga lengan kuning AI menjulur ke kotak uang, tetapi tertahan tutup gemboknya. Tangan pembaca mencoret perintah titipan pada surat 2, lalu AI lanjut merekap surat 3."
       langkah={[
         { judul: 'Surat 1', teks: 'Masuk ke rekap.' },
-        { judul: 'Surat 2', teks: 'Ada titipan uang.' },
+        { judul: 'Surat 2', teks: 'Terselip suruhan.' },
         { judul: 'Tertahan', teks: 'Kotak uang terkunci.' },
         { judul: 'Coret, lanjut', teks: 'Surat 3 selesai.' },
       ]}
