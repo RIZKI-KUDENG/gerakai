@@ -28,6 +28,9 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 
 13. **Tool dan MCP: alat kerja untuk AI** — Cara AI mengecek cuaca atau mengisi kalender, padahal ia hanya menulis.
 14. **Instruksi, skill, dan memori: cukup bilang sekali** — Cara menitipkan keterangan ke AI supaya tidak kamu ketik di tiap obrolan.
+15. **Bekerja dengan banyak agent: bagi, lalu satukan** — Cara memecah pekerjaan besar ke beberapa agent, dan kapan satu saja sudah cukup.
+16. **Loop dan pengaman: jalan sendiri, ada remnya** — Cara menyuruh AI mencoba sendiri sampai selesai, lengkap dengan batas berhenti dan izin darimu.
+17. **Praktik: tanya jawab dari dokumenmu sendiri** — Pilah berkasnya, tanyakan isinya, lalu cek jawabannya sampai ke kalimat aslinya.
 
 ## Menjalankan
 
