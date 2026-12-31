@@ -72,13 +72,14 @@ body {
 
 .nav-bab a:focus-visible,
 .b-tombol-salin:focus-visible,
-.b-latihan-contoh summary:focus-visible,
-.b-rincian summary:focus-visible {
+.b-daftar-modul a:focus-visible,
+.isi-bab summary:focus-visible {
   outline: 3px solid var(--tinta);
   outline-offset: 2px;
 }
 
-main:focus {
+main:focus,
+.b-modul:focus {
   outline: none;
 }
 
@@ -207,17 +208,6 @@ h1 {
   color: var(--tinta);
 }
 
-.b-daftar-modul a:hover b {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-}
-
-.b-daftar-modul a:focus-visible {
-  outline: 3px solid var(--tinta);
-  outline-offset: 2px;
-}
-
 .isi-bab > .b-modul {
   margin-top: 4rem;
   padding-top: 1.75rem;
@@ -226,10 +216,6 @@ h1 {
 
 .b-modul {
   scroll-margin-top: 0.75rem; /* garis fokusnya tidak terpotong tepi layar */
-}
-
-.b-modul:focus {
-  outline: none;
 }
 
 .b-modul:focus-visible {
@@ -310,12 +296,10 @@ h1 {
 
 .b-istilah {
   max-width: 36em;
-  padding: 0;
 }
 
 .b-istilah dt {
   font-weight: 700;
-  color: var(--tinta);
 }
 
 .b-istilah dd {
@@ -367,7 +351,6 @@ h1 {
 }
 
 .b-prompt-isi {
-  margin: 0;
   padding: 1.1rem 1.25rem 1.25rem;
   overflow-x: auto;
   white-space: pre-wrap;
@@ -375,7 +358,6 @@ h1 {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--tinta);
 }
 
 .b-prompt-isi code {
@@ -389,7 +371,6 @@ h1 {
   padding: 0.9rem 0;
   border-top: 1px solid var(--garis);
   border-bottom: 1px solid var(--garis);
-  color: var(--tinta);
   text-wrap: pretty;
 }
 
@@ -429,8 +410,7 @@ h1 {
   margin-top: 1.25rem;
 }
 
-.b-latihan-contoh summary,
-.b-rincian summary {
+.isi-bab summary {
   display: list-item;
   padding: 0.5rem 0;
   font-weight: 700;
@@ -439,8 +419,7 @@ h1 {
   width: fit-content;
 }
 
-.b-latihan-contoh summary:hover,
-.b-rincian summary:hover {
+.isi-bab summary:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
@@ -450,7 +429,6 @@ h1 {
   margin-top: 0.5rem;
   padding-left: 1rem;
   border-left: 2px solid var(--garis);
-  color: var(--tinta);
   text-wrap: pretty;
 }
 
@@ -496,7 +474,8 @@ h1 {
   padding: 0.25rem 0;
 }
 
-.nav-bab a:hover .nav-bab-judul {
+.nav-bab a:hover .nav-bab-judul,
+.b-daftar-modul a:hover b {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.22em;

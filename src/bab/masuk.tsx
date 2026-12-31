@@ -9,11 +9,7 @@ if (!wadah) {
   throw new Error('Elemen #root tidak ditemukan.');
 }
 
-const slug =
-  document.documentElement.dataset.bab ||
-  document.body.dataset.bab ||
-  wadah.dataset.bab ||
-  '';
+const slug = document.body.dataset.bab ?? '';
 
 const info = cariInfoBab(slug);
 if (info) {

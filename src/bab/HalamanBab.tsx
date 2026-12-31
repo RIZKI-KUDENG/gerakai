@@ -9,7 +9,7 @@ import type { Bab, Blok } from './tipe';
 type ModulBab = { default: Bab };
 type ModulAdegan = { default: ComponentType };
 
-const pemuatBab = import.meta.glob<ModulBab>('./isi/*.ts');
+const pemuatBab: Partial<Record<string, () => Promise<ModulBab>>> = import.meta.glob<ModulBab>('./isi/*.ts');
 const pemuatAdegan = import.meta.glob<ModulAdegan>('../ilustrasi/adegan/*.tsx');
 
 type StatusMuat =
@@ -33,21 +33,14 @@ export function HalamanBab({ slug }: { slug: string }) {
   const berikutnya =
     urutan >= 0 && urutan < daftarBab.length - 1 ? daftarBab[urutan + 1] : undefined;
 
-  const [status, setStatus] = useState<StatusMuat>(() => {
-    const kunci = `./isi/${slug}.ts`;
-    return kunci in pemuatBab ? { keadaan: 'memuat' } : { keadaan: 'belum-ada' };
-  });
+  // `slug` tetap selama halaman terbuka: tiap bab adalah halaman sendiri.
+  const muat = pemuatBab[`./isi/${slug}.ts`];
+  const [status, setStatus] = useState<StatusMuat>({ keadaan: muat ? 'memuat' : 'belum-ada' });
 
   useEffect(() => {
-    const kunci = `./isi/${slug}.ts`;
-    const muat = pemuatBab[kunci];
-    if (!muat) {
-      setStatus({ keadaan: 'belum-ada' });
-      return;
-    }
+    if (!muat) return;
 
     let aktif = true;
-    setStatus({ keadaan: 'memuat' });
 
     // Dimuat bersama supaya halaman tidak melompat. Tanpa ilustrasi pun, isi bab tetap tampil.
     const adegan = pemuatAdegan[`../ilustrasi/adegan/${slug}.tsx`]?.().catch(() => undefined);
@@ -87,7 +80,7 @@ export function HalamanBab({ slug }: { slug: string }) {
 
       <div className="halaman-bab">
         <main id="isi-bab" tabIndex={-1}>
-        <article className="artikel-bab">
+        <article>
           <header className="kepala-bab">
             {/* Hanya dari daftar.ts, supaya kepala bab tidak berubah saat isi selesai dimuat */}
             {info && <p className="nomor-bab">Bab {info.nomor}</p>}
@@ -127,7 +120,7 @@ export function HalamanBab({ slug }: { slug: string }) {
 
         {(sebelumnya || berikutnya) && (
           <nav className="nav-bab" aria-label="Navigasi antarbab">
-            <div className="nav-bab-slot nav-bab-sebelum">
+            <div>
               {sebelumnya && (
                 <a href={`/bab/${sebelumnya.slug}/`}>
                   <span className="nav-bab-arah">
@@ -137,7 +130,7 @@ export function HalamanBab({ slug }: { slug: string }) {
                 </a>
               )}
             </div>
-            <div className="nav-bab-slot nav-bab-berikut">
+            <div className="nav-bab-berikut">
               {berikutnya && (
                 <a href={`/bab/${berikutnya.slug}/`}>
                   <span className="nav-bab-arah">
