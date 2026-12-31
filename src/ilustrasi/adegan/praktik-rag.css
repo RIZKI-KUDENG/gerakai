@@ -1,0 +1,36 @@
+/* Pose akhir: aturan terbaru terbuka, aturan lama keluar, daftar pribadi tertutup. */
+.pr .g-baru { transform: translate(-40px, -72px) rotate(-5deg); }
+.pr .g-lama { transform: translate(40px, 12px) rotate(5deg); }
+.pr .g-rahasia { transform: translateY(16px); }
+.pr .g-tutup { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pr.main .g-baru { animation-name: pr-baru; }
+  .pr.main .g-lama { animation-name: pr-lama; }
+  .pr.main .g-rahasia { animation-name: pr-rahasia; }
+  .pr.main .g-tutup { animation-name: pr-tutup; }
+  .pr.main .g-kepala { animation-name: pr-kepala; }
+}
+
+@keyframes pr-baru {
+  0%, 5% { transform: translate(0, -10px) rotate(0); }
+  14%, 100% { transform: translate(-40px, -72px) rotate(-5deg); }
+}
+@keyframes pr-lama {
+  0%, 29% { transform: translate(0, 0) rotate(0); }
+  42%, 100% { transform: translate(40px, 12px) rotate(5deg); }
+}
+@keyframes pr-rahasia {
+  0%, 48% { transform: translate(0, 0); }
+  59%, 100% { transform: translateY(16px); }
+}
+@keyframes pr-tutup {
+  0%, 48% { opacity: 0; }
+  59%, 100% { opacity: 1; }
+}
+@keyframes pr-kepala {
+  0%, 26% { transform: none; }
+  34%, 48% { transform: rotate(4deg); }
+  54%, 68% { transform: rotate(-5deg); }
+  82%, 100% { transform: none; }
+}

@@ -1,0 +1,29 @@
+/* Pose akhir membuka halaman asli di bawah kutipan. */
+.prb .g-baris { transform: translateY(0); }
+.prb .g-kartu { transform: translate(150px, -10px) rotate(7deg); }
+.prb .g-arah { opacity: 1; }
+.prb .g-tangan { transform: translate(-68px, -58px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prb.main .g-baris { animation-name: prb-baris; }
+  .prb.main .g-kartu { animation-name: prb-kartu; }
+  .prb.main .g-arah { animation-name: prb-arah; }
+  .prb.main .g-tangan { animation-name: prb-tangan; }
+}
+
+@keyframes prb-baris {
+  0%, 48% { transform: translateY(34px); }
+  62%, 100% { transform: none; }
+}
+@keyframes prb-kartu {
+  0%, 26% { transform: translate(0, 0) rotate(0); }
+  40%, 100% { transform: translate(150px, -10px) rotate(7deg); }
+}
+@keyframes prb-arah {
+  0%, 44% { opacity: 0; }
+  60%, 100% { opacity: 1; }
+}
+@keyframes prb-tangan {
+  0%, 60% { transform: translate(0, 0); }
+  76%, 100% { transform: translate(-68px, -58px); }
+}
