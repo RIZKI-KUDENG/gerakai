@@ -1,0 +1,80 @@
+/*
+ * Pembuka "Praktik: tanya jawab dari dokumenmu": kotak berkas yang diisi tanpa dipilah.
+ * 0-26   tiga berkas kos masuk sekaligus ke kotak AI
+ * 26-46  ditanya soal kamar 2, KTP penghuni lain ikut keluar
+ * 46-60  aturan lama dan KTP dipindah ke kotak bergembok
+ * 60-86  ditanya soal memasak, dijawab dari aturan yang berlaku
+ */
+
+/* Pose akhir */
+.pr .g-bocor, .pr .g-tanya-1 { transform: scale(0); }
+.pr .g-tangan { transform: translateY(-330px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pr.main .g-masuk { animation-name: pr-masuk; }
+  .pr.main .g-pindah { animation-name: pr-pindah; }
+  .pr.main .g-tangan { animation-name: pr-tangan; }
+  .pr.main .g-bocor { animation-name: pr-bocor; }
+  .pr.main .g-jawab { animation-name: pr-jawab; }
+  .pr.main .g-tanya-1 { animation-name: pr-tanya-1; }
+  .pr.main .g-tanya-2 { animation-name: pr-tanya-2; }
+  .pr.main .g-kepala { animation-name: pr-kepala; }
+  .pr.main .g-kaget { animation-name: pr-kaget; }
+  .pr.main .g-senyum { animation-name: pr-senyum; }
+}
+
+@keyframes pr-masuk {
+  0%, 3% { transform: translateY(-310px); }
+  12% { transform: none; }
+}
+/* Dua berkas yang tidak boleh ikut: 192 ke kiri berarti masih di kotak AI */
+@keyframes pr-pindah {
+  0%, 3% { transform: translate(-192px, -310px); }
+  12%, 49% { transform: translate(-192px, 0); }
+  52% { transform: translate(-192px, -52px); }
+  56% { transform: translateY(-52px); }
+  59% { transform: none; }
+}
+@keyframes pr-tangan {
+  0%, 3% { transform: translate(-192px, -310px); }
+  12%, 14% { transform: translate(-192px, 0); }
+  19%, 44% { transform: translate(-192px, -330px); }
+  48%, 49% { transform: translate(-192px, 0); }
+  52% { transform: translate(-192px, -52px); }
+  56% { transform: translateY(-52px); }
+  59%, 60% { transform: none; }
+  65% { transform: translateY(-330px); }
+}
+@keyframes pr-tanya-1 {
+  0%, 21% { transform: scale(0); }
+  26%, 42% { transform: none; }
+  46% { transform: scale(0); }
+}
+@keyframes pr-bocor {
+  0%, 28% { transform: scaleY(0); }
+  34%, 46% { transform: none; }
+  50% { transform: scaleY(0); }
+}
+@keyframes pr-tanya-2 {
+  0%, 62% { transform: scale(0); }
+  67% { transform: none; }
+}
+@keyframes pr-jawab {
+  0%, 71% { transform: scaleY(0); }
+  78% { transform: none; }
+}
+@keyframes pr-kepala {
+  0%, 31% { transform: none; }
+  35%, 44% { transform: rotate(-7deg); }
+  50% { transform: none; }
+}
+@keyframes pr-kaget {
+  0%, 32% { opacity: 0; }
+  33%, 58% { opacity: 1; }
+  59% { opacity: 0; }
+}
+@keyframes pr-senyum {
+  0%, 32% { opacity: 1; }
+  33%, 58% { opacity: 0; }
+  59% { opacity: 1; }
+}

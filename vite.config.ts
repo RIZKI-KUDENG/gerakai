@@ -25,6 +25,7 @@ export default defineConfig({
         'bab-instruksi-skill-memori': 'bab/instruksi-skill-memori/index.html',
         'bab-banyak-agent': 'bab/banyak-agent/index.html',
         'bab-loop-pengaman': 'bab/loop-pengaman/index.html',
+        'bab-praktik-rag': 'bab/praktik-rag/index.html',
       },
       output: {
         manualChunks(id) {

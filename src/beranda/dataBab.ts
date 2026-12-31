@@ -109,4 +109,11 @@ export const IKON_BAB: Record<string, PathIkon[]> = {
     { className: 'p', d: 'M58 32H36A7 7 0 0 0 36 46H60A7 7 0 0 0 60 37M52 26 60 32 52 38' },
     { className: 'p', d: 'M24 78H36M42 78H54M60 78H72' },
   ],
+  'praktik-rag': [
+    { className: 't', d: 'M48 0V96' },
+    { className: 'w', d: 'M16 14H80V82H16Z' },
+    { className: 'p', d: 'M28 30H68M28 44H62M28 58H50' },
+    { className: 'm', d: 'M56 56H82V86H56Z' },
+    { className: 'p', d: 'M64 66H74M64 74H70' },
+  ],
 };

@@ -170,6 +170,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#5c6600',
     warnaTeks: '#4f5900',
   },
+  {
+    slug: 'praktik-rag',
+    nomor: 17,
+    judul: 'Praktik: tanya jawab dari dokumenmu sendiri',
+    ringkas: 'Pilah berkasnya, tanyakan isinya, lalu cek jawabannya sampai ke kalimat aslinya.',
+    jenjang: 'lanjut',
+    warna: '#46566b',
+    warnaTeks: '#354152',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

@@ -1,0 +1,49 @@
+/*
+ * Sela "Buka sumbernya": kapan sampah diambil.
+ * 0-26   AI menjawab Selasa, dengan nomor sumber
+ * 26-46  nomornya diketuk, aturan aslinya terbuka
+ * 46-60  baris yang dipakai AI ternyata menyebut jam
+ * 60-86  gerobak lewat dan kantongnya terangkut
+ */
+
+/* Pose akhir */
+.ps .g-tangan { transform: translate(300px, -260px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ps.main .g-tangan { animation-name: ps-tangan; }
+  .ps.main .g-nomor { animation-name: ps-nomor; }
+  .ps.main .g-aturan { animation-name: ps-aturan; }
+  .ps.main .g-baris { animation-name: ps-baris; }
+  .ps.main .g-gerobak { animation-name: ps-gerobak; }
+  .ps.main .g-kantong { animation-name: ps-kantong; }
+}
+
+@keyframes ps-tangan {
+  0%, 22% { transform: translate(300px, -260px); }
+  28% { transform: translate(14px, -10px); }
+  30%, 31% { transform: none; }
+  34% { transform: translate(14px, -10px); }
+  42% { transform: translate(300px, -260px); }
+}
+@keyframes ps-nomor {
+  0%, 29% { transform: none; }
+  31% { transform: scale(0.82); }
+  34% { transform: none; }
+}
+@keyframes ps-aturan {
+  0%, 32% { transform: scaleY(0); }
+  40% { transform: none; }
+}
+@keyframes ps-baris {
+  0%, 46% { transform: scaleY(0); }
+  51% { transform: none; }
+}
+@keyframes ps-gerobak {
+  0%, 62% { transform: translateX(320px); }
+  76% { transform: none; }
+}
+@keyframes ps-kantong {
+  0%, 77% { transform: translate(-186px, 72px); }
+  82% { transform: translate(-80px, -90px); }
+  87% { transform: none; }
+}
