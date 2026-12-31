@@ -89,4 +89,10 @@ export const IKON_BAB: Record<string, PathIkon[]> = {
     { className: 'w', d: 'M36 26H60L72 41 60 56H36L24 41Z' },
     { className: 'w', d: 'M42 54H54V74L62 80V91H34V80L42 74Z' },
   ],
+  'instruksi-skill-memori': [
+    { className: 't', d: 'M48 0V96' },
+    { className: 'w', d: 'M10 8H86V56H10Z' },
+    { className: 'p', d: 'M22 24H74M22 40H56' },
+    { className: 'm', d: 'M42 56H54V82H70V90H26V82H42Z' },
+  ],
 };

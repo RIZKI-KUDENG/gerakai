@@ -1,0 +1,96 @@
+/*
+ * Pembuka "Instruksi, skill, dan memori": kaktus yang terus disiram.
+ * 0-26   obrolan 1 menyiram kaktus, pembaca bilang jangan
+ * 26-46  obrolan 2 mulai dari nol, pembaca bilang lagi
+ * 46-60  pantangannya ditancapkan sebagai papan
+ * 60-86  obrolan 3 berhenti di kaktus, lalu pindah ke tanaman lain
+ */
+.gembor { stroke-width: 13; }
+.tetes { fill: none; stroke: var(--tinta); stroke-width: 3.4; }
+
+/* Pose akhir */
+.im .g-ucap { transform: scale(0); transform-origin: -34px 64px; }
+.im .g-tangan { transform: translate(-60px, 290px); }
+.im .g-siram-1, .im .g-siram-2 { transform: translate(280px, -60px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .im.main .g-siram-1 { animation-name: im-siram-1; }
+  .im.main .g-siram-2 { animation-name: im-siram-2; }
+  .im.main .g-siram-3 { animation-name: im-siram-3; }
+  .im.main .g-siram-1 .g-air { animation-name: im-air-1; }
+  .im.main .g-siram-2 .g-air { animation-name: im-air-2; }
+  .im.main .g-siram-3 .g-air { animation-name: im-air-3; }
+  .im.main .g-kaktus { animation-name: im-kaktus; }
+  .im.main .g-ucap { animation-name: im-ucap; }
+  .im.main .g-kaget { animation-name: im-kaget; }
+  .im.main .g-senyum { animation-name: im-senyum; }
+  .im.main .g-papan { animation-name: im-papan; }
+  .im.main .g-tangan { animation-name: im-tangan; }
+}
+
+@keyframes im-siram-1 {
+  0% { transform: translate(280px, -60px); }
+  6%, 20% { transform: translateX(-80px); }
+  26% { transform: translate(280px, -60px); }
+}
+@keyframes im-siram-2 {
+  0%, 26% { transform: translate(280px, -60px); }
+  31%, 41% { transform: translateX(-80px); }
+  46% { transform: translate(280px, -60px); }
+}
+@keyframes im-siram-3 {
+  0%, 60% { transform: translate(280px, -60px); }
+  66%, 70% { transform: translateX(-80px); }
+  76% { transform: none; }
+}
+@keyframes im-air-1 {
+  0%, 7% { opacity: 0; }
+  9%, 17% { opacity: 1; }
+  19% { opacity: 0; }
+}
+@keyframes im-air-2 {
+  0%, 32% { opacity: 0; }
+  33%, 39% { opacity: 1; }
+  41% { opacity: 0; }
+}
+@keyframes im-air-3 {
+  0%, 77% { opacity: 0; }
+  80% { opacity: 1; }
+}
+@keyframes im-kaktus {
+  0%, 9% { transform: none; }
+  13%, 21% { transform: rotate(-13deg); }
+  26%, 33% { transform: none; }
+  36%, 43% { transform: rotate(-13deg); }
+  50% { transform: none; }
+}
+@keyframes im-ucap {
+  0%, 11% { transform: scale(0); }
+  14%, 23% { transform: none; }
+  26%, 33% { transform: scale(0); }
+  36%, 43% { transform: none; }
+  46% { transform: scale(0); }
+}
+@keyframes im-kaget {
+  0%, 10% { opacity: 0; }
+  11%, 24% { opacity: 1; }
+  25%, 33% { opacity: 0; }
+  34%, 45% { opacity: 1; }
+  46% { opacity: 0; }
+}
+@keyframes im-senyum {
+  0%, 10% { opacity: 1; }
+  11%, 24% { opacity: 0; }
+  25%, 33% { opacity: 1; }
+  34%, 45% { opacity: 0; }
+  46% { opacity: 1; }
+}
+@keyframes im-papan {
+  0%, 46% { transform: translate(-60px, 290px); }
+  52% { transform: none; }
+}
+@keyframes im-tangan {
+  0%, 46% { transform: translate(-60px, 290px); }
+  52%, 56% { transform: none; }
+  60% { transform: translate(-60px, 290px); }
+}

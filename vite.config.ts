@@ -22,6 +22,7 @@ export default defineConfig({
         'bab-embedding': 'bab/embedding/index.html',
         'bab-rag': 'bab/rag/index.html',
         'bab-tool-mcp': 'bab/tool-mcp/index.html',
+        'bab-instruksi-skill-memori': 'bab/instruksi-skill-memori/index.html',
       },
       output: {
         manualChunks(id) {

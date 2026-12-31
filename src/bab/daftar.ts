@@ -142,6 +142,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#0b5b69',
     warnaTeks: '#0a5360',
   },
+  {
+    slug: 'instruksi-skill-memori',
+    nomor: 14,
+    judul: 'Instruksi, skill, dan memori: cukup bilang sekali',
+    ringkas: 'Cara menitipkan keterangan ke AI supaya tidak kamu ketik di tiap obrolan.',
+    jenjang: 'lanjut',
+    warna: '#7d4e00',
+    warnaTeks: '#734800',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

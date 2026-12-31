@@ -27,6 +27,7 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 ### Lanjut
 
 13. **Tool dan MCP: alat kerja untuk AI** — Cara AI mengecek cuaca atau mengisi kalender, padahal ia hanya menulis.
+14. **Instruksi, skill, dan memori: cukup bilang sekali** — Cara menitipkan keterangan ke AI supaya tidak kamu ketik di tiap obrolan.
 
 ## Menjalankan
 
