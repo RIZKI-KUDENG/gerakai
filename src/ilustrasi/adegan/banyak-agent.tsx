@@ -4,20 +4,23 @@ import { Ikon } from '../ikon';
 import { JariJepit, Kepala, Tangan } from '../potongan';
 import './banyak-agent.css';
 
-/** Pel kuning, satu agent. `0 0` di lantai, tepat di tengah kain pelnya. */
+const SUMBU = 'M-9-46Q-46-44-48-9M-9-46Q-32-36-32-3M-9-46Q-17-34-16-7M0-46V-2M9-46Q17-34 16-7M9-46Q32-36 32-3M9-46Q46-44 48-9';
+
+/** Pel sumbu kuning, satu agent. `0 0` di lantai, tepat di tengah sumbunya. */
 function Pel({ kotor }: { kotor?: boolean }) {
   return (
     <>
-      <path className="rute sumbu" d="M-14-44Q-32-26-36-7M-7-44Q-18-24-18-5M0-44V-5M7-44Q18-24 18-5M14-44Q32-26 36-7" />
-      {kotor && <path className="rute sumbu g-kotor" d="M-35-14-36-7M-18-12V-5M0-12V-5M18-12V-5M35-14 36-7" />}
-      <path className="goresan" d="M-15-38Q-26-20-27-6M-5-38Q-9-20-9-6M5-38Q9-20 9-6M15-38Q26-20 27-6" />
-      <path className="kertas" d="M-5-126H5V-72H-5ZM-24-72H24V-40H-24Z" />
-      <path className="ikon sedang" transform="translate(-14 -44) scale(.740)" d={tulisan('AI')} />
+      <path className="surat benda" d="M-4-136H4V-70H-4Z" />
+      <path className="goresan tepi" d={SUMBU} />
+      <path className="rute sumbu" d={SUMBU} />
+      {kotor && <path className="rute sumbu g-kotor" d="M-48-14v5M-32-8v5M-16-12v5M0-8v5M16-12v5M32-8v5M48-14v5" />}
+      <path className="kertas" d="M-22-78H22V-48H-22Z" />
+      <path className="ikon sedang" transform="translate(-13 -52) scale(.7)" d={tulisan('AI')} />
     </>
   );
 }
 
-const LUMPUR = 'M-50 2Q-54-10-36-9-28-18-10-12 6-20 18-11 40-14 44-2 50 8 30 8 14 16-4 9-30 14-50 2ZM54-12a7 4 0 1 0 14 0a7 4 0 1 0-14 0M-70 12a7 4 0 1 0 14 0a7 4 0 1 0-14 0';
+const LUMPUR = 'M-50 2Q-54-10-36-9-28-18-10-12 6-20 18-11 40-14 44-2 50 8 30 8 14 16-4 9-30 14-50 2M54-12a7 4 0 1 0 14 0 7 4 0 1 0-14 0M-70 12a7 4 0 1 0 14 0 7 4 0 1 0-14 0';
 
 /** Tiga potong daftar: letak akhirnya di tiap ruang, lalu gambar tugasnya. */
 const KARTU: [number, number, React.ReactNode][] = [
@@ -32,7 +35,7 @@ export default function AdeganBanyakAgent() {
     <CeritaLepas
       kelas="bp"
       tinggi={440}
-      label="Satu pel kuning mengepel teras, dapur, lalu kamar, sehingga lumpur teras terbawa sampai ke kasur. Pembaca menyobek daftar tugasnya menjadi tiga. Tiap ruang mendapat satu pel, ketiganya bekerja bersamaan, dan rumahnya bersih."
+      label="Satu pel kuning mengepel teras, dapur, lalu kamar. Lumpur teras terbawa sampai ke kasur. Pembaca menyobek daftarnya menjadi tiga. Tiap ruang mendapat satu pel. Ketiganya bekerja bersamaan sampai bersih."
       langkah={[
         { judul: 'Satu pel', teks: 'Teras dulu.' },
         { judul: 'Lumpurnya ikut', teks: 'Sampai ke kasur.' },
@@ -48,15 +51,10 @@ export default function AdeganBanyakAgent() {
       <path className="benda" d="M46 222H388V245H46ZM16 370H418V403H16Z" />
       <path className="surat kayu" d="M217 18 446 112H-12ZM8 240H426V254H8ZM209 254H221V404H209Z" />
 
-      {/* Teras: pintu dan sandal */}
-      <path className="surat kayu" d="M104 280H172V370H104Z" />
-      {/* Dapur: kompor dan panci */}
-      <path className="surat kayu" d="M312 322H410V370H312Z" />
-      <path className="surat benda" d="M330 288H392V322H330ZM320 296H330M392 296H402" />
-      {/* Kamar: kasur dan bantal */}
-      <path className="surat kayu" d="M186 150H198V222H186ZM198 194H374V222H198Z" />
+      {/* Pintu teras, meja kompor, ranjang; lalu kasur; lalu panci dan bantal */}
+      <path className="surat kayu" d="M104 280H172V370H104ZM312 322H410V370H312ZM186 150H198V222H186ZM198 194H374V222H198Z" />
       <path className="surat" d="M198 174H374V196H198Z" />
-      <path className="surat benda" d="M204 158H250V176H204Z" />
+      <path className="surat benda" d="M330 288H392V322H330ZM320 296H330M392 296H402M204 158H250V176H204Z" />
 
       <g transform="translate(112 388)"><path className="siluet g-lumpur-1" d={LUMPUR} /></g>
       <g transform="translate(322 388)"><path className="siluet g-lumpur-2" d={LUMPUR} /></g>
@@ -64,16 +62,16 @@ export default function AdeganBanyakAgent() {
 
       <g transform="translate(112 396)"><g className="g-pel-1"><g className="g-gosok"><Pel kotor /></g></g></g>
       <g transform="translate(314 396)"><g className="g-pel-2"><g className="g-gosok"><Pel /></g></g></g>
-      <g transform="translate(300 240)"><g className="g-pel-3"><g className="g-gosok"><Pel /></g></g></g>
+      <g transform="translate(300 240)"><g className="g-pel-2"><g className="g-gosok"><Pel /></g></g></g>
 
       {/* Pembaca, menghadap rumahnya */}
       <path className="baju" d="M514 440V356Q520 316 562 310H626Q672 316 678 356V440Z" />
-      <g transform="translate(600 322) scale(-1.250 1.250)">
+      <g transform="translate(600 322) scale(-1.25 1.25)">
         <g className="g-kepala"><Kepala /></g>
       </g>
 
       {/* Daftar di tangan pembaca, lalu tersobek menjadi tiga kartu */}
-      <g transform="translate(476 319)"><g className="g-tangan"><g transform="rotate(-80) scale(.900)"><JariJepit /></g></g></g>
+      <g transform="translate(476 319)"><g className="g-tangan"><g transform="rotate(-80) scale(.9)"><JariJepit /></g></g></g>
       {KARTU.map(([x, y, gambar], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
           <g className={`g-kartu-${i + 1}`}>
@@ -82,7 +80,7 @@ export default function AdeganBanyakAgent() {
           </g>
         </g>
       ))}
-      <g transform="translate(476 319)"><g className="g-tangan"><g transform="rotate(-80) scale(.900)"><Tangan pose="jepit" /></g></g></g>
+      <g transform="translate(476 319)"><g className="g-tangan"><g transform="rotate(-80) scale(.9)"><Tangan pose="jepit" /></g></g></g>
     </CeritaLepas>
   );
 }

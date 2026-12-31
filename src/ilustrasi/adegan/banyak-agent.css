@@ -6,6 +6,7 @@
  * 60-86  tiga pel bekerja bersamaan
  */
 .sumbu { stroke-width: 13; }
+.bp .tepi { stroke-width: 16; }
 .bp .g-kotor { stroke: var(--celana); }
 
 /* Pose akhir */
@@ -15,7 +16,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .bp.main .g-pel-1 { animation-name: bp-pel-1; }
   .bp.main .g-pel-2 { animation-name: bp-pel-2; }
-  .bp.main .g-pel-3 { animation-name: bp-pel-2; }
   .bp.main .g-gosok { animation-name: bp-gosok; }
   .bp.main .g-kotor { animation-name: bp-kotor; }
   .bp.main .g-lumpur-1 { animation-name: bp-lumpur-1; }
