@@ -151,6 +151,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#7d4e00',
     warnaTeks: '#734800',
   },
+  {
+    slug: 'banyak-agent',
+    nomor: 15,
+    judul: 'Bekerja dengan banyak agent: bagi, lalu satukan',
+    ringkas: 'Cara memecah pekerjaan besar ke beberapa agent, dan kapan satu saja sudah cukup.',
+    jenjang: 'lanjut',
+    warna: '#3f4aa0',
+    warnaTeks: '#3a4494',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

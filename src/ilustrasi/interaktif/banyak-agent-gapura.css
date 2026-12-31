@@ -1,0 +1,3 @@
+/* Wajah pembaca baru tersenyum setelah kedua hasilnya cocok */
+.bg:not(.cocok) .g-senyum { opacity: 0; }
+.bg:not(.cocok) .g-kaget { opacity: 1; }

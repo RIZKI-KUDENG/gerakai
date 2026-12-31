@@ -23,6 +23,7 @@ export default defineConfig({
         'bab-rag': 'bab/rag/index.html',
         'bab-tool-mcp': 'bab/tool-mcp/index.html',
         'bab-instruksi-skill-memori': 'bab/instruksi-skill-memori/index.html',
+        'bab-banyak-agent': 'bab/banyak-agent/index.html',
       },
       output: {
         manualChunks(id) {

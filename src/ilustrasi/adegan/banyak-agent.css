@@ -1,0 +1,102 @@
+/*
+ * Pembuka "Bekerja dengan banyak agent": satu pel untuk seluruh rumah.
+ * 0-26   pel mengepel teras, kepalanya kena lumpur
+ * 26-46  pel yang sama masuk dapur dan kamar, lumpurnya ikut
+ * 46-60  daftar tugas disobek, tiap ruang dapat satu kartu
+ * 60-86  tiga pel bekerja bersamaan
+ */
+.sumbu { stroke-width: 13; }
+.bp .g-kotor { stroke: var(--celana); }
+
+/* Pose akhir */
+.bp .g-lumpur-1, .bp .g-lumpur-2, .bp .g-lumpur-3, .bp .g-kotor { opacity: 0; }
+.bp .g-tangan { transform: translate(40px, 260px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp.main .g-pel-1 { animation-name: bp-pel-1; }
+  .bp.main .g-pel-2 { animation-name: bp-pel-2; }
+  .bp.main .g-pel-3 { animation-name: bp-pel-2; }
+  .bp.main .g-gosok { animation-name: bp-gosok; }
+  .bp.main .g-kotor { animation-name: bp-kotor; }
+  .bp.main .g-lumpur-1 { animation-name: bp-lumpur-1; }
+  .bp.main .g-lumpur-2 { animation-name: bp-lumpur-2; }
+  .bp.main .g-lumpur-3 { animation-name: bp-lumpur-3; }
+  .bp.main .g-kartu-1 { animation-name: bp-kartu-1; }
+  .bp.main .g-kartu-2 { animation-name: bp-kartu-2; }
+  .bp.main .g-kartu-3 { animation-name: bp-kartu-3; }
+  .bp.main .g-tangan { animation-name: bp-tangan; }
+  .bp.main .g-kaget { animation-name: bp-kaget; }
+  .bp.main .g-senyum { animation-name: bp-senyum; }
+}
+
+@keyframes bp-pel-1 {
+  0% { transform: translateX(-220px); }
+  5% { transform: translateX(-30px); }
+  9% { transform: translateX(34px); }
+  13% { transform: translateX(-30px); }
+  17%, 23% { transform: none; }
+  27% { transform: translateX(168px); }
+  30% { transform: translateX(224px); }
+  33% { transform: translateX(188px); }
+  37% { transform: translate(148px, -156px); }
+  40% { transform: translate(226px, -200px); }
+  43%, 47% { transform: translate(176px, -200px); }
+  53% { transform: none; }
+}
+@keyframes bp-pel-2 {
+  0%, 60% { transform: scale(0); }
+  64% { transform: none; }
+}
+@keyframes bp-gosok {
+  0%, 65% { transform: none; }
+  69% { transform: translateX(-26px); }
+  73% { transform: translateX(26px); }
+  77% { transform: translateX(-26px); }
+  81% { transform: translateX(26px); }
+  86% { transform: none; }
+}
+@keyframes bp-kotor {
+  0%, 9% { opacity: 0; }
+  12%, 48% { opacity: 1; }
+  52% { opacity: 0; }
+}
+@keyframes bp-lumpur-1 {
+  0%, 11% { opacity: 1; }
+  15% { opacity: 0; }
+}
+@keyframes bp-lumpur-2 {
+  0%, 27% { opacity: 0; }
+  30%, 73% { opacity: 1; }
+  79% { opacity: 0; }
+}
+@keyframes bp-lumpur-3 {
+  0%, 37% { opacity: 0; }
+  40%, 73% { opacity: 1; }
+  79% { opacity: 0; }
+}
+@keyframes bp-kartu-1 {
+  0%, 48% { transform: translate(424px, -134px); }
+  54% { transform: none; }
+}
+@keyframes bp-kartu-2 {
+  0%, 50% { transform: translate(224px, -76px); }
+  56% { transform: none; }
+}
+@keyframes bp-kartu-3 {
+  0%, 52% { transform: translate(388px, 114px); }
+  58% { transform: none; }
+}
+@keyframes bp-tangan {
+  0%, 56% { transform: none; }
+  61% { transform: translate(40px, 260px); }
+}
+@keyframes bp-kaget {
+  0%, 36% { opacity: 0; }
+  37%, 73% { opacity: 1; }
+  74% { opacity: 0; }
+}
+@keyframes bp-senyum {
+  0%, 36% { opacity: 1; }
+  37%, 73% { opacity: 0; }
+  74% { opacity: 1; }
+}

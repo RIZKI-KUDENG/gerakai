@@ -1,0 +1,87 @@
+/*
+ * Sela "Pipeline": selembar kain dioper lewat tiga agent.
+ * 0-26   canting menggambar tiga kelopak
+ * 26-46  pembaca memegang kainnya, kelopak keempat dilengkapi
+ * 46-60  kain dioper ke bak, keluar biru
+ * 60-86  kain dioper ke panci, lilinnya hilang, bunganya putih
+ */
+.gagang-canting { stroke-width: 13; }
+
+/* Pose akhir */
+.bt .g-lilin, .bt .g-kurang { opacity: 0; }
+.bt .g-tangan { transform: translateY(-260px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bt.main .g-kain { animation-name: bt-kain; }
+  .bt.main .g-nila { animation-name: bt-nila; }
+  .bt.main .g-lilin { animation-name: bt-lilin; }
+  .bt.main .g-kelopak-1 { animation-name: bt-kelopak-1; }
+  .bt.main .g-kelopak-2 { animation-name: bt-kelopak-2; }
+  .bt.main .g-kelopak-3 { animation-name: bt-kelopak-3; }
+  .bt.main .g-kelopak-4 { animation-name: bt-kelopak-4; }
+  .bt.main .g-kurang { animation-name: bt-kurang; }
+  .bt.main .g-canting { animation-name: bt-canting; }
+  .bt.main .g-tangan { animation-name: bt-tangan; }
+  .bt.main .g-uap { animation-name: bt-uap; }
+}
+
+@keyframes bt-kain {
+  0%, 47% { transform: translateX(-458px); }
+  51% { transform: translateX(-230px); }
+  54%, 55% { transform: translate(-230px, 168px); }
+  59%, 62% { transform: translateX(-230px); }
+  67% { transform: none; }
+  71%, 74% { transform: translateY(168px); }
+  79% { transform: none; }
+}
+@keyframes bt-nila {
+  0%, 54% { opacity: 0; }
+  55% { opacity: 1; }
+}
+@keyframes bt-lilin {
+  0%, 72% { opacity: 1; }
+  73% { opacity: 0; }
+}
+@keyframes bt-kelopak-1 {
+  0%, 5% { transform: scale(0); }
+  9% { transform: none; }
+}
+@keyframes bt-kelopak-2 {
+  0%, 11% { transform: scale(0); }
+  15% { transform: none; }
+}
+@keyframes bt-kelopak-3 {
+  0%, 17% { transform: scale(0); }
+  21% { transform: none; }
+}
+@keyframes bt-kelopak-4 {
+  0%, 38% { transform: scale(0); }
+  42% { transform: none; }
+}
+@keyframes bt-kurang {
+  0%, 30% { opacity: 0; }
+  32%, 41% { opacity: 1; }
+  42% { opacity: 0; }
+}
+@keyframes bt-canting {
+  0% { transform: none; }
+  5% { transform: translate(-8px, -126px); }
+  9% { transform: translate(-58px, -176px); }
+  11% { transform: translate(-8px, -126px); }
+  15% { transform: translate(48px, -178px); }
+  17% { transform: translate(-8px, -126px); }
+  21% { transform: translate(48px, -72px); }
+  25%, 35% { transform: none; }
+  38% { transform: translate(-8px, -126px); }
+  42% { transform: translate(-60px, -72px); }
+  46% { transform: none; }
+}
+@keyframes bt-tangan {
+  0%, 26% { transform: translateY(-260px); }
+  30%, 80% { transform: none; }
+  86% { transform: translateY(-260px); }
+}
+@keyframes bt-uap {
+  0%, 68% { opacity: 0; }
+  72% { opacity: 1; }
+}

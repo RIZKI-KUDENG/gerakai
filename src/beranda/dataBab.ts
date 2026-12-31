@@ -95,4 +95,11 @@ export const IKON_BAB: Record<string, PathIkon[]> = {
     { className: 'p', d: 'M22 24H74M22 40H56' },
     { className: 'm', d: 'M42 56H54V82H70V90H26V82H42Z' },
   ],
+  'banyak-agent': [
+    { className: 't', d: 'M48 0V96M20 52V38H76V52' },
+    { className: 'w', d: 'M28 6H68V34H28Z' },
+    { className: 'p', d: 'M37 16H59M37 25H50' },
+    { className: 'm', d: 'M8 52H32V80H8ZM64 52H88V80H64Z' },
+    { className: 'w', d: 'M36 52H60V80H36Z' },
+  ],
 };

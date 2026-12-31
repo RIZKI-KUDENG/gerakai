@@ -1,0 +1,56 @@
+/*
+ * Sela "Voting": soal yang sama untuk tiga agent.
+ * 0-26   pertanyaan muncul, tiga jawaban keluar bergantian
+ * 26-46  jawaban yang berbeda bergoyang
+ * 46-60  pembaca mengeluarkan tiketnya
+ * 60-86  dua jawaban dicoret, keretanya datang
+ */
+.bs [class*='g-jawab'] { transform-origin: 6px -64px; }
+
+/* Pose akhir */
+.bs .g-tanya { transform: scale(0); transform-origin: -76px 72px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bs.main .g-tanya { animation-name: bs-tanya; }
+  .bs.main .g-jawab-1 { animation-name: bs-jawab-1; }
+  .bs.main .g-jawab-2 { animation-name: bs-jawab-2; }
+  .bs.main .g-jawab-3 { animation-name: bs-jawab-3; }
+  .bs.main .g-tiket { animation-name: bs-tiket; }
+  .bs.main .g-coret { animation-name: bs-coret; }
+  .bs.main .g-kereta { animation-name: bs-kereta; }
+}
+
+@keyframes bs-tanya {
+  0%, 1% { transform: scale(0); }
+  5%, 44% { transform: none; }
+  48% { transform: scale(0); }
+}
+@keyframes bs-jawab-1 {
+  0%, 9% { transform: scale(0); }
+  13% { transform: none; }
+}
+@keyframes bs-jawab-2 {
+  0%, 14% { transform: scale(0); }
+  18% { transform: none; }
+}
+@keyframes bs-jawab-3 {
+  0%, 19% { transform: scale(0); }
+  23%, 28% { transform: none; }
+  31% { transform: rotate(7deg); }
+  34% { transform: rotate(-7deg); }
+  37% { transform: rotate(7deg); }
+  40% { transform: rotate(-4deg); }
+  43% { transform: none; }
+}
+@keyframes bs-tiket {
+  0%, 46% { transform: translate(170px, 240px); }
+  53% { transform: none; }
+}
+@keyframes bs-coret {
+  0%, 60% { opacity: 0; }
+  63% { opacity: 1; }
+}
+@keyframes bs-kereta {
+  0%, 63% { transform: translateX(-480px); }
+  78% { transform: none; }
+}
