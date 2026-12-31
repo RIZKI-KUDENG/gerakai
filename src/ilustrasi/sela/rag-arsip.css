@@ -1,0 +1,50 @@
+/*
+ * Sela "Cari yang cocok, lalu jawab": tangga di rak map.
+ * 0-26   pertanyaan turun
+ * 26-46  tangga AI bergeser, dua kali berhenti di map lain, lalu map 4 terangkat
+ * 46-60  selembar turun ke meja, jawabannya tumbuh di sebelahnya
+ * 60-86  pembaca mengangkat lembar itu ke dekat jawabannya
+ */
+
+.rs .tangga { stroke-width: 9; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rs.main .g-tanya { animation-name: rs-tanya; }
+  .rs.main .g-tangga { animation-name: rs-tangga; }
+  .rs.main .g-map { animation-name: rs-map; }
+  .rs.main .g-lembar { animation-name: rs-lembar; }
+  .rs.main .g-jawab { animation-name: rs-jawab; }
+  .rs.main .g-tangan { animation-name: rs-tangan; }
+}
+
+@keyframes rs-tanya {
+  0%, 4% { transform: translateY(-140px); }
+  13% { transform: none; }
+}
+@keyframes rs-tangga {
+  0%, 27% { transform: translateX(-238px); }
+  31%, 33% { transform: translateX(-170px); }
+  36%, 38% { transform: translateX(-68px); }
+  41% { transform: none; }
+}
+@keyframes rs-map {
+  0%, 42% { transform: translateY(16px); }
+  45% { transform: none; }
+}
+@keyframes rs-lembar {
+  0%, 45% { transform: translate(-203px, -68px) scale(.25); opacity: 0; }
+  46% { transform: translate(-203px, -68px) scale(.25); opacity: 1; }
+  53%, 69% { transform: none; }
+  73%, 78% { transform: translateY(-14px); }
+  82% { transform: none; }
+}
+@keyframes rs-jawab {
+  0%, 54% { transform: scale(0); }
+  59% { transform: none; }
+}
+@keyframes rs-tangan {
+  0%, 62% { transform: translateY(200px); }
+  68%, 69% { transform: none; }
+  73%, 78% { transform: translateY(-14px); }
+  82% { transform: none; }
+}

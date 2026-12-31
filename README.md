@@ -22,6 +22,7 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 9. **Token** — Cara AI memotong tulisan, dan kenapa itu menentukan biaya dan batas.
 10. **Konteks** — Apa saja yang dibaca AI sebelum menjawab, dan kenapa ia bisa lupa.
 11. **Embedding** — Bagaimana komputer tahu dua hal mirip, walaupun kata-katanya berbeda.
+12. **RAG: cari dulu, baru jawab** — Supaya AI menjawab dari dokumenmu, dan kamu bisa mengecek sumbernya.
 
 ## Menjalankan
 

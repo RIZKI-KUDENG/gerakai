@@ -1,0 +1,73 @@
+/*
+ * Sela "Buka sumbernya": AI bilang dua koper, sumbernya menulis satu.
+ * 0-26   jawaban AI tumbuh, pitanya menunjuk ke lembar sumber
+ * 26-46  tangan membuka lembar itu
+ * 46-60  angka satu membesar sebentar
+ * 60-86  tangan memasukkan satu koper ke bagasi, lalu mengangkat yang lain untuk dibawa pulang
+ * Tangan dan koper yang dipegangnya memakai jarak dan persen yang sama.
+ */
+
+/* Pose akhir */
+.rk .g-lipat { transform: scaleX(0); }
+.rk .g-buka { transform: translate(-175px, 220px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rk.main .g-jawab { animation-name: rk-jawab; }
+  .rk.main .g-pita { animation-name: rk-pita; }
+  .rk.main .g-buka { animation-name: rk-buka; }
+  .rk.main .g-lipat { animation-name: rk-lipat; }
+  .rk.main .g-sampul { animation-name: rk-sampul; }
+  .rk.main .g-satu { animation-name: rk-satu; }
+  .rk.main .g-tangan { animation-name: rk-tangan; }
+  .rk.main .g-koper-1 { animation-name: rk-koper-1; }
+  .rk.main .g-koper-2 { animation-name: rk-koper-2; }
+}
+
+@keyframes rk-jawab {
+  0%, 3% { transform: scale(0); }
+  10% { transform: none; }
+}
+@keyframes rk-pita {
+  0%, 12% { transform: scaleY(0); }
+  18% { transform: none; }
+}
+@keyframes rk-buka {
+  0%, 28% { transform: translateY(220px); }
+  34%, 36% { transform: none; }
+  40% { transform: translateX(-130px); }
+  44% { transform: translateX(-175px); }
+  48% { transform: translate(-175px, 220px); }
+}
+@keyframes rk-lipat {
+  0%, 36% { transform: none; }
+  40% { transform: scaleX(0); }
+}
+@keyframes rk-sampul {
+  0%, 40% { transform: scaleX(0); }
+  44% { transform: none; }
+}
+@keyframes rk-satu {
+  0%, 48% { transform: none; }
+  51% { transform: scale(1.15); }
+  54% { transform: none; }
+}
+@keyframes rk-tangan {
+  0%, 60% { transform: translate(112px, -316px); }
+  64%, 65% { transform: translate(112px, 14px); }
+  67% { transform: translate(130px, -36px); }
+  71%, 72% { transform: translate(274px, -24px); }
+  75% { transform: translate(274px, -330px); }
+  75.1% { transform: translate(30px, -330px); }
+  78% { transform: translate(30px, -76px); }
+  80%, 81% { transform: translateY(14px); }
+  85% { transform: none; }
+}
+@keyframes rk-koper-1 {
+  0%, 81% { transform: translateY(14px); }
+  85% { transform: none; }
+}
+@keyframes rk-koper-2 {
+  0%, 65% { transform: translate(-162px, 38px); }
+  67% { transform: translate(-144px, -12px); }
+  71% { transform: none; }
+}

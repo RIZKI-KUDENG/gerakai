@@ -124,6 +124,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#c94f1a',
     warnaTeks: '#b84818',
   },
+  {
+    slug: 'rag',
+    nomor: 12,
+    judul: 'RAG: cari dulu, baru jawab',
+    ringkas: 'Supaya AI menjawab dari dokumenmu, dan kamu bisa mengecek sumbernya.',
+    jenjang: 'menengah',
+    warna: '#962456',
+    warnaTeks: '#8a2150',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

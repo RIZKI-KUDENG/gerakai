@@ -1,0 +1,107 @@
+/*
+ * Pembuka "RAG": kode E3 di mesin cuci.
+ * 0-26   pembaca bertanya, E3 di layar mesin membesar sebentar
+ * 26-46  AI menebak pintunya; pintu ditekan, E3 tetap menyala
+ * 46-60  buku petunjuk terbuka, AI menandai halaman E3
+ * 60-86  saringan ditarik keluar, mesin jalan lagi
+ * Tangan memegang alas saringan. Saringan membesar dari pusatnya, jadi jarak tangannya ikut dikurangi.
+ */
+
+/* Pose akhir */
+.rg .g-tanya, .rg .g-tebak, .rg .g-coret { transform: scale(0); }
+.rg .g-dorong { transform: translate(-560px, 243px); }
+.rg .g-tutup { transform: scaleY(-.35); }
+.rg .g-kode { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rg.main .g-tanya { animation-name: rg-tanya; }
+  .rg.main .g-kode { animation-name: rg-kode; }
+  .rg.main .g-tebak { animation-name: rg-tebak; }
+  .rg.main .g-dorong { animation-name: rg-dorong; }
+  .rg.main .g-coret { animation-name: rg-coret; }
+  .rg.main .g-buku { animation-name: rg-buku; }
+  .rg.main .g-tab { animation-name: rg-tab; }
+  .rg.main .g-tutup { animation-name: rg-tutup; }
+  .rg.main .g-tangan { animation-name: rg-tangan; }
+  .rg.main .g-saringan { animation-name: rg-saringan; }
+  .rg.main .g-beres, .rg.main .g-senyum { animation-name: rg-beres; }
+  .rg.main .g-kaget { animation-name: rg-kaget; }
+  .rg.main .g-cucian { animation-name: rg-cucian; }
+  .rg.main .g-kepala { animation-name: rg-kepala; }
+}
+
+@keyframes rg-tanya {
+  0%, 4% { transform: scale(0); }
+  12%, 26% { transform: none; }
+  28% { transform: scale(0); }
+}
+@keyframes rg-kode {
+  0%, 15% { transform: none; opacity: 1; }
+  18% { transform: scale(1.2); }
+  21% { transform: none; }
+  76% { opacity: 1; }
+  77% { opacity: 0; }
+}
+@keyframes rg-tebak {
+  0%, 27% { transform: scale(0); }
+  32%, 46% { transform: none; }
+  49% { transform: scale(0); }
+}
+@keyframes rg-dorong {
+  0%, 31% { transform: translate(-560px, 243px); }
+  37%, 38% { transform: none; }
+  39% { transform: translate(8px, -4px); }
+  40% { transform: none; }
+  42% { transform: translate(8px, -4px); }
+  43%, 46% { transform: none; }
+  50% { transform: translate(-560px, 243px); }
+}
+@keyframes rg-coret {
+  0%, 43% { transform: scale(0); }
+  45%, 46% { transform: none; }
+  49% { transform: scale(0); }
+}
+@keyframes rg-buku {
+  0%, 48% { transform: translateY(250px); }
+  54% { transform: none; }
+}
+@keyframes rg-tab {
+  0%, 55% { transform: translateY(40px); }
+  58% { transform: none; }
+}
+@keyframes rg-tutup {
+  0%, 61% { transform: none; }
+  65% { transform: scaleY(-.35); }
+}
+@keyframes rg-tangan {
+  0%, 61% { transform: translate(103px, 240px); }
+  67%, 68% { transform: translate(103px, 16px); }
+  75% { transform: none; }
+}
+@keyframes rg-saringan {
+  0%, 62% { transform: translate(103px, 41px) scale(.5); opacity: 0; }
+  63%, 68% { transform: translate(103px, 41px) scale(.5); opacity: 1; }
+  75% { transform: none; }
+}
+@keyframes rg-beres {
+  0%, 76% { opacity: 0; }
+  77% { opacity: 1; }
+}
+@keyframes rg-kaget {
+  0%, 76% { opacity: 1; }
+  77% { opacity: 0; }
+}
+@keyframes rg-cucian {
+  0%, 78% { transform: none; }
+  81% { transform: rotate(12deg); }
+  84% { transform: rotate(-12deg); }
+  87% { transform: rotate(8deg); }
+  90% { transform: none; }
+}
+@keyframes rg-kepala {
+  0%, 27% { transform: none; }
+  32%, 46% { transform: rotate(-5deg); }
+  54%, 62% { transform: rotate(5deg); }
+  76% { transform: rotate(-3deg); }
+  84% { transform: none; }
+}

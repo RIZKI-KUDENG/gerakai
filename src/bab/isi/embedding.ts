@@ -106,7 +106,7 @@ const bab: Bab = {
     },
     {
       jenis: 'paragraf',
-      teks: 'Catatan yang ditemukan juga bisa diberikan ke AI sebagai bacaan sebelum ia menjawab.',
+      teks: 'Catatan yang ditemukan juga bisa diberikan ke AI sebagai bacaan sebelum ia menjawab. Itu isi bab berikutnya, RAG.',
     },
 
     // Bagian teknis: opsional seluruhnya.
