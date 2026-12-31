@@ -155,7 +155,7 @@ export const daftarBab: InfoBab[] = [
     slug: 'praktik-rag',
     nomor: 17,
     judul: 'Praktik: tanya jawab dari dokumenmu sendiri',
-    ringkas: 'Pilih panduan yang aman, tanyakan isinya, lalu periksa jawabannya sampai ke sumber.',
+    ringkas: 'Pilah berkasnya, tanyakan isinya, lalu cek jawabannya sampai ke kalimat aslinya.',
     jenjang: 'lanjut',
     warna: '#46566b',
     warnaTeks: '#354152',

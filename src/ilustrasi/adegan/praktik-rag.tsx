@@ -1,59 +1,124 @@
-import { KerangkaCerita } from '../KerangkaCerita';
-import { tulisan } from '../huruf';
+import { CeritaLepas } from '../KerangkaCerita';
+import { lebarTulisan, tulisan } from '../huruf';
+import { Ikon } from '../ikon';
+import { Kepala, Tangan } from '../potongan';
 import './praktik-rag.css';
 
-/** Tiga map di meja balai; hanya panduan baru dan aman yang ikut masuk. */
+/** `d` tulisan yang rata tengah di `0`. */
+export const tengah = (teks: string) => tulisan(teks, -lebarTulisan(teks) / 2);
+
+/** Berkas aturan kos, `0 0` di tengah tepi atas. Yang berlaku berwarna bab, yang usang terlipat ujungnya. */
+export function Aturan({ tahun }: { tahun: '2022' | '2026' }) {
+  const baru = tahun === '2026';
+  return (
+    <>
+      <path className={baru ? 'surat aksen' : 'surat kayu'} d={baru ? 'M-46 0H46V190H-46Z' : 'M-46 0H26L46 20V190H-46Z'} />
+      {!baru && <path className="surat" d="M26 0V20H46Z" />}
+      <path className={baru ? 'ikon putih' : 'ikon'} transform="translate(0 62) scale(.660)" d={tengah(tahun)} />
+      <path className={baru ? 'ikon putih sedang' : 'ikon sedang'} d="M-30 84H30M-30 100H14" />
+    </>
+  );
+}
+
+/** Nomor penunjuk sumber, sama di jawaban dan di barisnya. */
+export function Nomor() {
+  return (
+    <>
+      <path className="surat aksen" d="M-22 0a22 22 0 1 0 44 0a22 22 0 1 0-44 0" />
+      <path className="ikon putih" transform="translate(-3 13) scale(.740)" d={tengah('1')} />
+    </>
+  );
+}
+
+/** Kartu penduduk milik penghuni lain, `0 0` di tengah tepi atas. */
+function Ktp() {
+  return (
+    <>
+      <path className="surat benda" d="M-46 0H46V190H-46Z" />
+      <path className="ikon" transform="translate(0 42) scale(.660)" d={tengah('KTP')} />
+      <g transform="translate(0 78) scale(1.050)"><Ikon nama="orang" kelas="ikon sedang" /></g>
+    </>
+  );
+}
+
+/** Kotak berkas milik AI: yang dibaca hanya yang ada di dalamnya. `lebar` dari `x` 0. */
+export function KotakAI({ lebar }: { lebar: number }) {
+  return (
+    <>
+      <path className="kertas" d={`M0 0H${lebar}V102H0Z`} />
+      <path className="ikon" transform={`translate(${lebar / 2} 72) scale(1.200)`} d={tengah('AI')} />
+    </>
+  );
+}
+
+/** Semua berkas kos dimasukkan begitu saja, lalu data penghuni lain ikut keluar sebagai jawaban. */
 export default function AdeganPraktikRag() {
   return (
-    <KerangkaCerita
+    <CeritaLepas
       kelas="pr"
-      label="Di meja balai bercampur aturan tahun 2026, aturan lama, dan daftar nomor pribadi. Pembaca memilih aturan terbaru, menyisihkan aturan lama, lalu menutup daftar rahasia. Hanya bahan yang aman dibawa masuk untuk ditanyakan."
+      tinggi={440}
+      label="Aturan kos 2026, aturan 2022, dan KTP penghuni dimasukkan sekaligus ke kotak kuning AI. Saat pembaca bertanya soal kamar 2, KTP itu ikut keluar. Pembaca kaget, lalu memindahkan aturan lama dan KTP ke kotak bergembok. Pertanyaan soal memasak kini dijawab dari aturan 2026: di dapur."
       langkah={[
-        { judul: 'Periksa tahun', teks: '2026 di map.' },
-        { judul: 'Sisihkan lama', teks: 'Aturan 2022 keluar.' },
-        { judul: 'Jaga rahasia', teks: 'Daftar nomor ditutup' },
-        { judul: 'Pilih sumber', teks: 'Hanya yang aman.' },
+        { judul: 'Masukkan semua', teks: 'Tanpa dipilah.' },
+        { judul: 'KTP ikut keluar', teks: 'Punya penghuni lain.' },
+        { judul: 'Sisihkan', teks: 'Lama dan rahasia.' },
+        { judul: 'Tanya lagi', teks: 'Dijawab: di dapur.' },
       ]}
-      surat={<></>}
-      belakang={
-        <>
-          <path className="dinding" d="M0 292H680V480H0Z" />
-          <path className="kayu" d="M382 382H680V402H382ZM400 402H414V455H400ZM650 402H664V455H650Z" />
-          <path className="tanah" d="M0 462H680V480H0Z" />
-        </>
-      }
-      depan={
-        <>
-          {/* Panduan terbaru di meja */}
-          <g transform="translate(452 369)">
-            <g className="g-baru">
-              <path className="surat aksen" d="M-62-80H62V80H-62Z" />
-              <path className="ikon putih" transform="translate(-43 -22) scale(.62)" d={tulisan('2026')} />
-              <path className="ikon putih" d="M-38 20H38M-38 42H24" />
-            </g>
-          </g>
-          {/* Aturan lama bergeser keluar dari map yang dipakai */}
-          <g transform="translate(534 369)">
-            <g className="g-lama">
-              <path className="surat kayu" d="M-60-76H60V76H-60Z" />
-              <path className="ikon" transform="translate(-42 -18) scale(.58)" d={tulisan('2022')} />
-              <path className="coret" d="M-35 25 34 47M-34 48 34 24" />
-            </g>
-          </g>
-          {/* Daftar kontak tetap tertutup */}
-          <g transform="translate(612 369)">
-            <g className="g-rahasia">
-              <path className="surat benda" d="M-56-72H56V72H-56Z" />
-              <path className="ikon" d="M-34-32H-8M6-32H34M-34-8H-8M6-8H34M-34 16H-8M6 16H34" />
-              <g className="g-tutup">
-                <path className="surat kayu" d="M-44 32H44V58H-44Z" />
-                <path className="ikon" d="M-21 44H21" />
-              </g>
-            </g>
-          </g>
-          <path className="surat kayu" d="M376 454H672V462H376Z" />
-        </>
-      }
-    />
+    >
+      <path className="dinding" d="M0 0H680V404H0Z" />
+      <path className="tanah" d="M0 404H680V440H0Z" />
+
+      {/* Berkas di belakang muka kotak */}
+      <g transform="translate(246 104)"><g className="g-masuk"><Aturan tahun="2026" /></g></g>
+      <g transform="translate(532 104)"><g className="g-pindah"><Aturan tahun="2022" /></g></g>
+      <g transform="translate(626 104)"><g className="g-pindah"><Ktp /></g></g>
+
+      {/* Tangan pembaca memindahkan yang lama dan yang rahasia */}
+      <g transform="translate(579 100)">
+        <g className="g-tangan"><g transform="rotate(90) scale(.950)"><Tangan pose="genggam" /></g></g>
+      </g>
+
+      {/* Meja, kotak AI, dan kotak bergembok */}
+      <path className="surat kayu" d="M188 316H700V334H188ZM214 334H230V404H214Z" />
+      <g transform="translate(196 214)"><KotakAI lebar={286} /></g>
+      <path className="surat benda" d="M486 212H674V316H486Z" />
+      <g transform="translate(580 264) scale(1.900)"><Ikon nama="gembok" kelas="ikon tipis" /></g>
+
+      {/* Jawaban keluar dari bawah kotak */}
+      <path className="tinta" d="M228 302H450V312H228Z" />
+      <g transform="translate(339 308)">
+        <g className="g-bocor">
+          <path className="kertas" d="M-86 0H86V112H-86Z" />
+          <path className="surat benda" d="M-70 18H70V98H-70Z" />
+          <g transform="translate(-36 56) scale(1.200)"><Ikon nama="orang" kelas="ikon sedang" /></g>
+          <path className="ikon sedang" transform="translate(32 54) scale(.640)" d={tengah('KTP')} />
+          <path className="ikon sedang" d="M4 70H58M4 84H44" />
+        </g>
+        <g className="g-jawab">
+          <path className="kertas" d="M-102 0H102V84H-102Z" />
+          <path className="ikon" transform="translate(0 58) scale(.900)" d={tengah('di dapur')} />
+        </g>
+      </g>
+
+      {/* Pertanyaan pembaca */}
+      <g transform="translate(100 118)">
+        <g className="g-tanya-1">
+          <path className="surat" d="M-90-98H92V-22H26L4 4 2-22H-90Z" />
+          <path className="ikon sedang" transform="translate(-17 -48) scale(.700)" d={tengah('kamar 2')} />
+          <g transform="translate(72 -61) scale(.950)"><Ikon nama="tanya" /></g>
+        </g>
+        <g className="g-tanya-2">
+          <path className="surat" d="M-90-98H92V-22H26L4 4 2-22H-90Z" />
+          <path className="ikon sedang" transform="translate(-18 -48) scale(.860)" d={tengah('masak')} />
+          <g transform="translate(66 -61) scale(.950)"><Ikon nama="tanya" /></g>
+        </g>
+      </g>
+
+      {/* Pembaca, pengurus berkas kos */}
+      <path className="baju" d="M6 440V370Q12 330 56 324H120Q170 330 176 370V440Z" />
+      <g transform="translate(84 336) scale(1.300)">
+        <g className="g-kepala"><Kepala /></g>
+      </g>
+    </CeritaLepas>
   );
 }

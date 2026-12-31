@@ -45,6 +45,7 @@ const HURUF: Record<string, [number, string]> = {
   2: [20, 'm0-27q1-9 10-9t9 9q0 8-19 27h20'],
   3: [18, 'm1-33q3-3 8-3 9 0 9 8t-9 8q9 0 9 10t-10 10q-6 0-9-5'],
   4: [20, 'm15 0v-36l-15 25h20'],
+  6: [20, 'm16-36q-16 9-16 25a10 11 0 1 0 20 0a10 11 0 1 0-20 0'],
 };
 /** Jarak antarhuruf; rapatkan hanya untuk kata panjang di tempat sempit. */
 const JARAK = 11;

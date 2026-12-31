@@ -4,137 +4,188 @@ const bab: Bab = {
   slug: 'praktik-rag',
   nomor: 17,
   judul: 'Praktik: tanya jawab dari dokumenmu sendiri',
-  ringkas: 'Pilih panduan yang aman, tanyakan isinya, lalu periksa jawabannya sampai ke sumber.',
+  ringkas: 'Pilah berkasnya, tanyakan isinya, lalu cek jawabannya sampai ke kalimat aslinya.',
   menitBaca: 5,
   isi: [
+    // Badan utama: harus utuh tanpa bagian rincian di bawah.
     {
       jenis: 'paragraf',
-      teks: 'Di map balai warga ada panduan terbaru, jadwal, aturan lama, dan daftar nomor pribadi. Pilih bahan yang masih berlaku dan aman dibaca AI.',
+      teks: 'Kamu membantu mengurus kos. Penghuninya terus menanyakan hal yang sama, padahal jawabannya ada di berkasmu. AI bisa mencarikannya, tapi ia membaca semua yang kamu masukkan. Kos di bab ini karangan. Berkasmu bisa aturan RT atau buku panduan alat.',
     },
+    { jenis: 'subjudul', teks: '1. Pilah berkasnya' },
     {
-      jenis: 'paragraf',
-      teks: 'Contoh dokumennya rekaan: panduan balai 2026 menyebut tutup pukul 21.00 dan permohonan paling awal 30 hari sebelum acara. Soal parkir tidak dibahas.',
-    },
-    { jenis: 'subjudul', teks: 'Pilih bahan yang akan dibaca' },
-    {
-      jenis: 'racik',
-      judul: 'Masukkan dokumen balai',
+      jenis: 'pilih',
+      judul: 'Boleh masak nasi di mana?',
       gambar: 'praktik-rag-berkas',
-      awal: 'Sumber yang dipilih muncul di map kerja.',
-      bahan: [
+      pilihan: [
+        {
+          nama: 'Aturan 2022',
+          isi: 'Aturan 2022: boleh masak nasi di kamar.',
+          akibat: 'Aturannya sudah usang. Listrik kamar tidak kuat, sekos padam.',
+        },
         {
           nama: 'Aturan 2026',
-          isi: 'Aturan balai versi 2026.',
-          akibat: 'Panduan terbaru masuk. Pastikan tahun dan isinya cocok.',
+          isi: 'Aturan 2026: masak nasi di dapur saja.',
+          akibat: 'Aturannya masih berlaku. Nasi matang, lampu tetap menyala.',
         },
         {
-          nama: 'Jadwal pekan ini',
-          isi: 'Jadwal pemakaian balai pekan ini.',
-          akibat: 'Jadwal yang sedang dipakai ikut terbaca.',
-        },
-        {
-          nama: 'Formulir kosong',
-          isi: 'Formulir peminjaman tanpa nama pengisi.',
-          akibat: 'Formulir kosong bisa membantu menjawab soal pengisian.',
+          nama: 'Dua-duanya',
+          isi: 'Aturan 2022: di kamar boleh. Aturan 2026: di dapur saja.',
+          akibat: 'Dua aturan berlawanan. AI bisa saja mengambil yang lama.',
         },
       ],
-      lengkap: 'Tiga sumber terpilih. Periksa lagi sebelum menambahkannya.',
-    },
-    {
-      jenis: 'adegan',
-      nama: 'praktik-rag-pindai',
     },
     {
       jenis: 'paragraf',
-      teks: 'Dokumentasi Google menyebut beberapa jenis gambar mungkin belum bekerja sebaik yang lain. Periksa pratinjau foto atau pindai, lalu ganti bila tulisannya tidak jelas.',
+      teks: 'Menambah yang baru belum cukup. Yang lama harus keluar. Untuk percobaan pertama, dua atau tiga berkas sudah pas.',
     },
     {
       jenis: 'catatan',
-      teks: 'Jangan unggah nomor identitas, telepon, alamat, data kesehatan, kata sandi, atau dokumen rahasia. Pakai contoh rekaan atau salinan yang disamarkan.',
+      teks: 'Jangan mengunggah KTP, nomor telepon, data kesehatan, kata sandi, atau rahasia orang lain. Kalau satu halaman memuatnya, buat salinan tanpa bagian itu.',
     },
-    { jenis: 'subjudul', teks: 'Buat tempat bertanya' },
+    { jenis: 'subjudul', teks: '2. Pastikan tulisannya terbaca' },
+    { jenis: 'adegan', nama: 'praktik-rag-noda' },
+    {
+      jenis: 'paragraf',
+      teks: 'Foto yang gelap, miring, atau ternoda bisa terbaca sebagian saja. Setelah berkasnya masuk, buka dan cari satu kalimat penting. Kalau tidak ada, ketik ulang bagian itu.',
+    },
+    { jenis: 'subjudul', teks: '3. Masukkan, lalu tanya' },
     {
       jenis: 'langkah',
       butir: [
-        { judul: 'Buka', teks: 'Pilih NotebookLM, yang dokumentasi Google sebut Gemini Notebook. Akun tanpa paket berbayar memakai batas standar. Buat notebook baru.' },
-        { judul: 'Masukkan', teks: 'Pilih Add sources, lalu tambahkan aturan, jadwal, dan formulir yang sudah kamu periksa.' },
-        { judul: 'Tanya', teks: 'Di chat notebook, tulis pertanyaan. Minta jawaban hanya dari sumber serta nama berkas dan kutipan.' },
+        {
+          judul: 'Buka',
+          teks: 'Masuk ke notebook.google.com dengan akun Google. Namanya Gemini Notebook, dulu NotebookLM, dan ada versi gratisnya.',
+        },
+        {
+          judul: 'Buat notebook',
+          teks: 'Pilih Create new notebook. Satu notebook seperti satu kotak: isinya tidak tercampur dengan notebook lain.',
+        },
+        {
+          judul: 'Masukkan berkas',
+          teks: 'Pilih Upload a source, lalu berkas yang sudah kamu pilah. Mau menambah lagi? Pilih Add sources.',
+        },
+        { judul: 'Tanya', teks: 'Tulis di kotak chat. Satu pertanyaan sekali kirim.' },
       ],
-    },
-    {
-      jenis: 'prompt',
-      judul: 'Minta jawaban yang bisa diperiksa',
-      isi: `Jawab hanya dari sumber di notebook ini.
-Sebutkan nama sumber dan kutipan pendek untuk setiap jawaban.
-Kalau jawabannya tidak ada, tulis "Tidak kutemukan di dokumen". Jangan menebak.`,
     },
     {
       jenis: 'istilah',
-      kata: 'Kutipan sumber',
-      arti: 'Potongan dokumen yang ditunjuk jawaban. Buka kutipannya dan cocokkan dengan halaman asli.',
+      kata: 'Source',
+      arti: 'Sumber, yaitu tiap berkas yang kamu masukkan ke notebook. AI menjawab dari sini.',
     },
-    { jenis: 'subjudul', teks: 'Uji jawaban dan sumbernya' },
+    {
+      jenis: 'prompt',
+      judul: 'Pertanyaan pertama',
+      isi: `[Kapan sampah diambil?]
+Jawab hanya dari sumber di notebook ini, dan salin kalimat aslinya.
+Kalau tidak ada, tulis "Tidak ada di dokumen". Jangan ditebak.`,
+    },
+    { jenis: 'subjudul', teks: '4. Buka sumbernya' },
+    { jenis: 'adegan', nama: 'praktik-rag-sumber' },
+    {
+      jenis: 'paragraf',
+      teks: '"Selasa" memang benar, tapi jamnya tidak disebut. Di Gemini Notebook, pilih penanda sumber di jawabannya untuk melompat ke kalimat asli. Baca juga kalimat sebelum dan sesudahnya.',
+    },
+    { jenis: 'subjudul', teks: '5. Tanyakan yang tidak ada' },
+    {
+      jenis: 'paragraf',
+      teks: 'Aturan kos ini belum membahas cat tembok. Justru itu yang kamu tanyakan, supaya kelihatan AI mengaku atau mengarang.',
+    },
     {
       jenis: 'pilih',
-      judul: 'Coba dua pertanyaan pada panduan balai',
+      judul: 'Boleh mengecat kamar?',
       gambar: 'praktik-rag-uji',
       pilihan: [
         {
-          nama: 'Ada di panduan',
-          isi: 'Jam berapa balai tutup?',
-          akibat: 'Jawaban baik menyebut jam serta sumber dan halaman yang memang memuatnya.',
+          nama: 'Mengarang',
+          isi: 'AI: "Boleh."',
+          akibat: 'Tidak ada sumbernya. Temboknya telanjur hitam dan kena denda.',
         },
         {
-          nama: 'Tidak ada',
-          isi: 'Apakah parkir motor gratis?',
-          akibat: 'Kalau aturan parkir tidak dimuat, jawaban baik mengaku tidak menemukannya.',
+          nama: 'Mengaku',
+          isi: 'AI: "Tidak ada di dokumen."',
+          akibat: 'Jawaban yang baik. Catnya ditutup dulu, tanya pemilik kosnya.',
+        },
+        {
+          nama: 'Bersumber',
+          isi: 'AI: "Boleh, asal catnya putih." (1)',
+          akibat: 'Aturannya sudah kamu tambahkan. Angka 1 menunjuk ke barisnya.',
         },
       ],
     },
     {
-      jenis: 'adegan',
-      nama: 'praktik-rag-buka-sumber',
+      jenis: 'istilah',
+      kata: 'Pertanyaan uji',
+      arti: 'Pertanyaan yang jawabannya sudah kamu tahu, dipakai untuk memeriksa AI. Di dunia AI, ujian seperti ini disebut eval.',
     },
+    { jenis: 'subjudul', teks: '6. Perbaiki, lalu uji lagi' },
     {
       jenis: 'paragraf',
-      teks: 'Buka penunjuk sumber. Cocokkan kalimatnya, nomor halaman, dan tanggal dokumen. Kalau sumbernya tidak mendukung jawaban, jangan pakai jawaban itu.',
+      teks: 'Jawaban yang meleset sering berawal dari berkasnya. Tambahkan aturan yang kurang, masukkan versi barunya, dan hapus versi lamanya dari notebook. Lalu ulangi semua pertanyaan uji, termasuk yang tadi sudah benar.',
     },
     {
-      jenis: 'paragraf',
-      teks: 'Uji lagi setelah membetulkan dokumen. Tambahkan aturan parkir yang benar ke panduan, masukkan versi barunya, lalu ulangi pertanyaan tadi.',
+      jenis: 'prompt',
+      judul: 'Daftar pertanyaan uji',
+      isi: `1. [Kapan sampah diambil?]
+   Seharusnya: [Selasa pukul 6]
+2. [Boleh masak nasi di mana?]
+   Seharusnya: [di dapur saja]
+3. [Boleh mengecat kamar?]
+   Seharusnya: tidak ada`,
     },
     {
       jenis: 'daftar',
       butir: [
-        'Jam berapa balai tutup? Ada di panduan.',
-        'Berapa hari sebelumnya boleh meminjam? Ada di panduan.',
-        'Apakah parkir motor gratis? Tidak ada di panduan.',
+        'Sumbernya memuat jawaban itu: boleh dipakai.',
+        'Sumbernya ada, tapi isinya lain: jangan dipakai. Perjelas pertanyaan atau berkasnya.',
+        'AI mengaku tidak menemukan, dan memang tidak ada: lulus.',
+        'AI menjawab hal yang tidak ada di berkas: jangan dipakai.',
+      ],
+    },
+
+    // Rincian: opsional seluruhnya.
+    { jenis: 'subjudul', teks: 'Rincian, kalau perlu' },
+    { jenis: 'paragraf', teks: 'Bagian ini boleh dilewati.' },
+    {
+      jenis: 'rincian',
+      judul: 'Kalau kamu memakai ChatGPT atau Claude',
+      teks: [
+        'Keduanya punya Projects: tempat menyimpan berkas dan obrolan untuk satu urusan. Langkah memilah dan mengujinya sama.',
+        'ChatGPT: akun gratis bisa menyimpan 5 berkas di tiap proyek.',
+        'Claude: akun gratis bisa membuat paling banyak 5 proyek.',
       ],
     },
     {
-      jenis: 'paragraf',
-      teks: 'Projects di ChatGPT juga menyimpan berkas dan petunjuk dalam satu tempat; akun Free mendukung sampai lima berkas per proyek. Projects di Claude tersedia untuk akun gratis, dengan batas lima proyek. Pilih yang sudah kamu punya jika lebih mudah.',
+      jenis: 'rincian',
+      judul: 'Batas Gemini Notebook',
+      teks: [
+        'Versi gratisnya memuat sampai 50 sumber per notebook. Jatah pemakaiannya dibatasi, lalu terisi lagi tiap 5 jam sampai batas mingguannya habis.',
+        'Satu sumber paling besar 200 MB atau 500.000 kata. PDF yang dikunci dari penyalinan tidak bisa dimasukkan.',
+        'Berkas unggahan adalah salinan. Mengubah berkas di komputermu tidak mengubah yang di notebook. Berkas dari Google Drive ikut diperbarui otomatis.',
+        'Kalau berkasnya pendek sekali, AI bisa menunjuk seluruh berkas, tanpa kalimat tertentu. Cari sendiri kalimatnya.',
+        'Usiamu harus memenuhi batas akun Google di negaramu. Aplikasi ponselnya belum tentu selengkap versi browser.',
+      ],
     },
     {
       jenis: 'rincian',
-      judul: 'Sumber resmi dan batas paket',
+      judul: 'Dari mana ini diketahui',
       teks: [
-        'Google Gemini Notebook Help: “Create a notebook”, “Add or discover new sources”, dan “Use chat in Gemini Notebook”. Akun tanpa paket berbayar memakai batas standar; batas dapat berubah. Google mencantumkan hingga 50 sumber untuk akun gratis.',
-        'OpenAI Help Center: “Projects in ChatGPT”. Projects tersedia lintas paket; batas akun Free adalah lima berkas per proyek.',
-        'Claude Help Center: “How can I create and manage projects?”. Akun gratis dapat membuat maksimal lima proyek. RAG otomatis saat basis pengetahuan mendekati batas konteks hanya dijelaskan untuk paket berbayar.',
+        'Nama, tombol, dan batas di atas diambil dari halaman bantuan Google, OpenAI, dan Claude pada 31 Desember 2026. Semuanya bisa berubah.',
+        'Google menulis bahwa isi notebook tidak dipakai melatih Gemini Notebook, kecuali kamu mengirim masukan. Masukan jempol naik atau turun bisa ikut membawa berkasmu, dan bisa dibaca peninjau.',
+        'Langkahnya disusun dari halaman bantuan itu. Penulis panduan ini belum mencobanya dengan berkas kos.',
       ],
     },
     {
       jenis: 'latihan',
-      tugas: 'Buat tanya jawab dari dua atau tiga dokumen milikmu yang aman dibagikan.',
+      tugas: 'Buat tanya jawab dari dua berkas milikmu, lalu uji dengan tiga pertanyaan.',
       petunjuk: [
-        'Pilih satu panduan terbaru dan satu jadwal yang masih berlaku. Sisihkan dokumen lama dan rahasia.',
-        'Pastikan tulisan terbaca, lalu masukkan berkas ke NotebookLM atau notebook Google yang tersedia di akunmu.',
-        'Tanyakan dua hal yang jawabannya ada. Buka sumber dan cocokkan jawabannya.',
-        'Tanyakan satu hal yang tidak tertulis. Nilai baik bila AI berkata tidak menemukan jawaban.',
-        'Tambahkan informasi yang benar ke dokumen, masukkan versi terbaru, lalu uji lagi.',
+        'Pilih dua berkas yang masih berlaku dan tidak memuat data pribadi.',
+        'Tulis dulu tiga pertanyaan uji beserta jawabannya. Yang ketiga harus tidak ada di berkas.',
+        'Masukkan berkasnya, ajukan ketiganya, dan buka tiap sumber yang ditunjuk.',
+        'Betulkan satu hal di berkas, masukkan versi barunya, lalu ulangi ketiganya.',
       ],
-      contoh: 'Pertanyaanku: jam berapa balai tutup? Jawabannya pukul 21.00, Panduan balai 2026 halaman 2. Kubuka halaman itu dan jamnya cocok. Kutanya parkir gratis atau tidak. AI mengaku tidak menemukan aturan itu. Setelah pengurus memastikan aturannya, kutambahkan ke panduan dan mengulang pertanyaan.',
+      contoh:
+        'Berkasku aturan RT dan jadwal ronda. "Iuran berapa?" dijawab 20 ribu, dan sumbernya cocok. "Siapa ronda Jumat?" dijawab regu 3, tapi sumbernya jadwal bulan lalu. Jadwal itu kuhapus, lalu kuganti yang baru. "Boleh pasang tenda di jalan?" dijawab tidak ada di dokumen. Itu memang belum diatur.',
     },
   ],
 };
