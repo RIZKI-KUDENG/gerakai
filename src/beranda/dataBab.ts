@@ -82,4 +82,11 @@ export const IKON_BAB: Record<string, PathIkon[]> = {
     { className: 'p', d: 'M44 52H76M44 63H64' },
     { className: 't', d: 'M48 86V96' },
   ],
+  'tool-mcp': [
+    { className: 't', d: 'M48 0V96' },
+    { className: 'm', d: 'M28 2H68V30H28Z' },
+    { className: 'p', d: 'M38 9V20M48 9V20M58 9V20' },
+    { className: 'w', d: 'M36 26H60L72 41 60 56H36L24 41Z' },
+    { className: 'w', d: 'M42 54H54V74L62 80V91H34V80L42 74Z' },
+  ],
 };

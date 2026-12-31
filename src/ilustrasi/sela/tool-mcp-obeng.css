@@ -1,0 +1,105 @@
+/*
+ * Sela "Satu tool, banyak aplikasi": pangkal mata obeng dan lubang gagang.
+ * 0-26   gagang atas memutar sekrup, lalu mundur; matanya tertinggal
+ * 26-46  tangan membawa mata obeng ke gagang bawah, disodok dua kali, tidak masuk
+ * 46-60  semua lubang dan pangkal berganti menjadi segi enam
+ * 60-86  mata obeng masuk ke gagang bawah, sekrup kedua terpasang
+ * Selama dipegang, tangan dan mata obeng memakai jarak dan persen yang sama; selama terpasang,
+ * mata obeng mengikuti gagangnya, dan sekrup maju bersama keduanya.
+ */
+
+/* Pose akhir */
+.to .g-lama, .to .g-coret { transform: scale(0); }
+.to .g-tangan { transform: translate(-66px, -370px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .to.main .g-gagang-1 { animation-name: to-gagang-1; }
+  .to.main .g-gagang-2 { animation-name: to-gagang-2; }
+  .to.main .g-gagang-1 .g-alur { animation-name: to-alur-1; }
+  .to.main .g-gagang-2 .g-alur { animation-name: to-alur-2; }
+  .to.main .g-sekrup-1 { animation-name: to-sekrup-1; }
+  .to.main .g-sekrup-2 { animation-name: to-sekrup-2; }
+  .to.main .g-mata { animation-name: to-mata; }
+  .to.main .g-tangan { animation-name: to-tangan; }
+  .to.main .g-coret { animation-name: to-coret; }
+  .to.main .g-lama { animation-name: to-lama; }
+  .to.main .g-baru { animation-name: to-baru; }
+}
+
+@keyframes to-gagang-1 {
+  0%, 3% { transform: none; }
+  8%, 10% { transform: translateX(42px); }
+  20%, 22% { transform: translateX(66px); }
+  26% { transform: none; }
+}
+@keyframes to-gagang-2 {
+  0%, 70% { transform: translateX(-66px); }
+  74%, 75% { transform: translateX(-24px); }
+  84% { transform: none; }
+}
+@keyframes to-alur-1 {
+  0%, 10% { transform: none; }
+  12% { transform: translateY(5px); }
+  14% { transform: translateY(-5px); }
+  16% { transform: translateY(5px); }
+  18% { transform: translateY(-5px); }
+  20% { transform: none; }
+}
+@keyframes to-alur-2 {
+  0%, 75% { transform: none; }
+  77% { transform: translateY(5px); }
+  79% { transform: translateY(-5px); }
+  81% { transform: translateY(5px); }
+  83% { transform: translateY(-5px); }
+  85% { transform: none; }
+}
+@keyframes to-sekrup-1 {
+  0%, 10% { transform: translateX(-24px); }
+  20% { transform: none; }
+}
+@keyframes to-sekrup-2 {
+  0%, 75% { transform: translateX(-24px); }
+  84% { transform: none; }
+}
+@keyframes to-mata {
+  0%, 3% { transform: translate(-66px, -200px); }
+  8%, 10% { transform: translate(-24px, -200px); }
+  20%, 31% { transform: translateY(-200px); }
+  36%, 37% { transform: translate(-26px, 0); }
+  38.5% { transform: translate(-32px, 0); }
+  40% { transform: translate(-26px, 0); }
+  41.5% { transform: translate(-32px, 0); }
+  43%, 46% { transform: translate(-26px, 0); }
+  50%, 60% { transform: translate(-20px, -100px); }
+  64% { transform: translate(-26px, 0); }
+  67%, 70% { transform: translate(-66px, 0); }
+  74%, 75% { transform: translate(-24px, 0); }
+  84% { transform: none; }
+}
+@keyframes to-tangan {
+  0%, 26% { transform: translateY(-370px); }
+  30%, 31% { transform: translateY(-200px); }
+  36%, 37% { transform: translate(-26px, 0); }
+  38.5% { transform: translate(-32px, 0); }
+  40% { transform: translate(-26px, 0); }
+  41.5% { transform: translate(-32px, 0); }
+  43%, 46% { transform: translate(-26px, 0); }
+  50%, 60% { transform: translate(-20px, -100px); }
+  64% { transform: translate(-26px, 0); }
+  67%, 68% { transform: translate(-66px, 0); }
+  72% { transform: translate(-66px, -370px); }
+}
+@keyframes to-coret {
+  0%, 42% { transform: scale(0); }
+  44%, 47% { transform: none; }
+  49% { transform: scale(0); }
+}
+@keyframes to-lama {
+  0%, 51% { transform: none; }
+  53% { transform: scale(0); }
+}
+@keyframes to-baru {
+  0%, 53% { transform: scale(0); }
+  56% { transform: scale(1.15); }
+  58% { transform: none; }
+}

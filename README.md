@@ -24,6 +24,10 @@ Pengelompokan jenjang (`Dasar`, `Menengah`, `Lanjut`) diatur dari satu sumber di
 11. **Embedding** — Bagaimana komputer tahu dua hal mirip, walaupun kata-katanya berbeda.
 12. **RAG: cari dulu, baru jawab** — Supaya AI menjawab dari dokumenmu, dan kamu bisa mengecek sumbernya.
 
+### Lanjut
+
+13. **Tool dan MCP: alat kerja untuk AI** — Cara AI mengecek cuaca atau mengisi kalender, padahal ia hanya menulis.
+
 ## Menjalankan
 
 ```bash

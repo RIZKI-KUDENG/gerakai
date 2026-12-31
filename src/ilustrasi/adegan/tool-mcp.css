@@ -1,0 +1,94 @@
+/*
+ * Pembuka "Tool dan MCP": jemuran kerupuk.
+ * 0-26   pembaca bertanya apakah nanti hujan
+ * 26-46  AI menebak cerah, padahal awan mulai masuk dari kiri
+ * 46-60  teropong mendongak ke awan, kartu jawaban berbalik menjadi hujan
+ * 60-86  tampah dipindah ke teras, baru hujan turun
+ * Tangan dan tampah memakai jarak dan persen yang sama.
+ */
+
+/* Pose akhir */
+.tm .g-tanya { transform: scale(0); }
+.tm .g-cerah { opacity: 0; }
+.tm .g-tabung { transform: rotate(-137deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tm.main .g-tanya { animation-name: tm-tanya; }
+  .tm.main .g-awan { animation-name: tm-awan; }
+  .tm.main .g-jawab { animation-name: tm-jawab; }
+  .tm.main .g-cerah { animation-name: tm-cerah; }
+  .tm.main .g-mendung { animation-name: tm-mendung; }
+  .tm.main .g-teropong { animation-name: tm-teropong; }
+  .tm.main .g-tabung { animation-name: tm-tabung; }
+  .tm.main .g-tangan { animation-name: tm-tangan; }
+  .tm.main .g-tampah { animation-name: tm-tampah; }
+  .tm.main .g-hujan { animation-name: tm-hujan; }
+  .tm.main .g-kepala { animation-name: tm-kepala; }
+  .tm.main .g-kaget { animation-name: tm-kaget; }
+  .tm.main .g-senyum { animation-name: tm-senyum; }
+}
+
+@keyframes tm-tanya {
+  0%, 4% { transform: scale(0); }
+  11%, 26% { transform: none; }
+  28% { transform: scale(0); }
+}
+@keyframes tm-awan {
+  0%, 32% { transform: translateX(-226px); }
+  43%, 47% { transform: translateX(-108px); }
+  54% { transform: none; }
+}
+@keyframes tm-jawab {
+  0%, 28% { transform: scale(0); }
+  33%, 55% { transform: none; }
+  56.5% { transform: scaleX(0); }
+  58% { transform: none; }
+}
+@keyframes tm-cerah {
+  0%, 56.4% { opacity: 1; }
+  56.6% { opacity: 0; }
+}
+@keyframes tm-mendung {
+  0%, 56.4% { opacity: 0; }
+  56.6% { opacity: 1; }
+}
+@keyframes tm-teropong {
+  0%, 46% { transform: translateY(240px); }
+  51% { transform: none; }
+}
+@keyframes tm-tabung {
+  0%, 50% { transform: rotate(-80deg); }
+  54% { transform: rotate(-137deg); }
+}
+@keyframes tm-tangan {
+  0%, 60% { transform: translate(-384px, 110px); }
+  65%, 66% { transform: translate(-384px, -66px); }
+  71% { transform: translate(-190px, -96px); }
+  76% { transform: none; }
+}
+@keyframes tm-tampah {
+  0%, 66% { transform: translate(-384px, -66px); }
+  71% { transform: translate(-190px, -96px); }
+  76% { transform: none; }
+}
+@keyframes tm-hujan {
+  0%, 78% { transform: translate(6px, -16px); opacity: 0; }
+  81% { transform: none; opacity: 1; }
+}
+@keyframes tm-kepala {
+  0%, 28% { transform: none; }
+  33%, 46% { transform: rotate(4deg); }
+  52%, 64% { transform: rotate(-7deg); }
+  76% { transform: rotate(5deg); }
+  84% { transform: none; }
+}
+@keyframes tm-kaget {
+  0%, 52% { opacity: 0; }
+  53%, 76% { opacity: 1; }
+  77% { opacity: 0; }
+}
+@keyframes tm-senyum {
+  0%, 52% { opacity: 1; }
+  53%, 76% { opacity: 0; }
+  77% { opacity: 1; }
+}

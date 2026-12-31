@@ -21,6 +21,7 @@ export default defineConfig({
         'bab-konteks': 'bab/konteks/index.html',
         'bab-embedding': 'bab/embedding/index.html',
         'bab-rag': 'bab/rag/index.html',
+        'bab-tool-mcp': 'bab/tool-mcp/index.html',
       },
       output: {
         manualChunks(id) {

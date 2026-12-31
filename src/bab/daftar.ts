@@ -133,6 +133,15 @@ export const daftarBab: InfoBab[] = [
     warna: '#962456',
     warnaTeks: '#8a2150',
   },
+  {
+    slug: 'tool-mcp',
+    nomor: 13,
+    judul: 'Tool dan MCP: alat kerja untuk AI',
+    ringkas: 'Cara AI mengecek cuaca atau mengisi kalender, padahal ia hanya menulis.',
+    jenjang: 'lanjut',
+    warna: '#0b5b69',
+    warnaTeks: '#0a5360',
+  },
 ];
 
 export type KelompokBab = InfoJenjang & {

@@ -1,0 +1,69 @@
+/*
+ * Sela "Membaca, mengubah, mengirim": papan harga soto dan kotak pos.
+ * 0-26   kaca pembesar melewati tulisan, harganya tetap
+ * 26-46  kapur mengganti 12 menjadi 21
+ * 46-60  tangan menghapusnya, 12 kembali
+ * 60-86  selebaran berhenti di mulut kotak pos, angkanya dicek dulu
+ */
+.tu .kapur { stroke: var(--kertas); }
+.tu .lensa { fill: none; stroke: var(--aksen); stroke-width: 12; }
+.tu .gagang { stroke: var(--aksen); stroke-width: 18; }
+/* Tepi putih: warna bab terlalu gelap di atas papan tulis */
+.tu .kapurnya { stroke: #fff; }
+.tu .lensa.alas { stroke: #fff; stroke-width: 20; }
+.tu .gagang.alas { stroke: #fff; stroke-width: 26; }
+
+/* Pose akhir */
+.tu .g-salah { opacity: 0; }
+.tu .g-kaca { transform: translate(450px, -6px); }
+.tu .g-kapur { transform: translate(60px, 270px); }
+.tu .g-hapus { transform: translate(90px, 330px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tu.main .g-kaca { animation-name: tu-kaca; }
+  .tu.main .g-kapur { animation-name: tu-kapur; }
+  .tu.main .g-harga { animation-name: tu-harga; }
+  .tu.main .g-salah { animation-name: tu-salah; }
+  .tu.main .g-hapus { animation-name: tu-hapus; }
+  .tu.main .g-selebaran { animation-name: tu-selebaran; }
+}
+
+@keyframes tu-kaca {
+  0%, 3% { transform: translate(-172px, 340px); }
+  9%, 11% { transform: translate(-172px, 0); }
+  18%, 22% { transform: none; }
+  26% { transform: translateY(340px); }
+  26.1%, 72% { transform: translate(450px, -6px); }
+  77%, 82% { transform: translate(250px, -6px); }
+  86% { transform: translate(450px, -6px); }
+}
+@keyframes tu-kapur {
+  0%, 26% { transform: translate(60px, 270px); }
+  30%, 31% { transform: translate(-62px, -40px); }
+  33% { transform: translate(-40px, 6px); }
+  35% { transform: translate(-22px, -40px); }
+  37%, 41% { transform: translate(8px, 8px); }
+  46% { transform: translate(60px, 270px); }
+}
+@keyframes tu-harga {
+  0%, 31% { opacity: 1; }
+  32%, 55% { opacity: 0; }
+  57% { opacity: 1; }
+}
+@keyframes tu-salah {
+  0%, 32% { opacity: 0; }
+  36%, 51% { opacity: 1; }
+  53% { opacity: 0; }
+}
+@keyframes tu-hapus {
+  0%, 46% { transform: translate(90px, 330px); }
+  49% { transform: translate(26px, -14px); }
+  51% { transform: translate(-18px, -14px); }
+  53% { transform: translate(26px, 20px); }
+  55% { transform: translate(-18px, 20px); }
+  60% { transform: translate(90px, 330px); }
+}
+@keyframes tu-selebaran {
+  0%, 63% { transform: translateY(-230px); }
+  70% { transform: none; }
+}
