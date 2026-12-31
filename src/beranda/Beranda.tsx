@@ -5,22 +5,24 @@ import { KreditPembuat } from '../komponen/KreditPembuat';
 
 export function Beranda() {
   return (
-    <main>
+    <>
       <Navigasi />
-      <h1>
-        <span>Kerja bareng AI,</span> <span>kamu yang pegang benangnya</span>
-      </h1>
-      <p className="pengantar">
-        Panduan berbahasa Indonesia untuk mulai bekerja dengan AI, dari nol dan tanpa istilah yang
-        bikin pusing.
-      </p>
+      <main>
+        <h1>
+          <span>Kerja bareng AI,</span> <span>kamu yang pegang benangnya</span>
+        </h1>
+        <p className="pengantar">
+          Panduan berbahasa Indonesia untuk mulai bekerja dengan AI, dari nol dan tanpa istilah yang
+          bikin pusing.
+        </p>
 
-      <CeritaHalo />
+        <CeritaHalo />
 
-      <h2>Dibaca berurutan, dari dasar</h2>
-      <DaftarBab />
+        <h2>Dibaca berurutan, dari dasar</h2>
+        <DaftarBab />
 
-      <KreditPembuat />
-    </main>
+        <KreditPembuat />
+      </main>
+    </>
   );
 }

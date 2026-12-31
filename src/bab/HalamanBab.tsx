@@ -78,14 +78,15 @@ export function HalamanBab({ slug }: { slug: string }) {
   const Adegan = siap?.Adegan;
 
   return (
-    <div className="halaman-bab">
+    <>
       <a className="tautan-lewati" href="#isi-bab">
         Langsung ke isi bab
       </a>
 
       <Navigasi slug={slug} />
 
-      <main id="isi-bab" tabIndex={-1}>
+      <div className="halaman-bab">
+        <main id="isi-bab" tabIndex={-1}>
         <article className="artikel-bab">
           <header className="kepala-bab">
             {/* Hanya dari daftar.ts, supaya kepala bab tidak berubah saat isi selesai dimuat */}
@@ -152,6 +153,7 @@ export function HalamanBab({ slug }: { slug: string }) {
       </main>
 
       <KreditPembuat />
-    </div>
+      </div>
+    </>
   );
 }

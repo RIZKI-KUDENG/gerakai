@@ -23,6 +23,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -47,7 +48,7 @@ body {
   position: absolute;
   left: -9999px;
   top: 0;
-  z-index: 10;
+  z-index: 30;
   padding: 0.75rem 1rem;
   background: #fff;
   color: var(--tinta);
